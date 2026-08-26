@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FourFour 管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-brand">FourFour <span>管理端</span></div>
+    <nav class="admin-tabs" id="adminTabs">
+      <button class="admin-tab active" data-tab="rhythms">节奏</button>
+      <button class="admin-tab" data-tab="samples">采样与套件</button>
+      <button class="admin-tab" data-tab="export">导出</button>
+    </nav>
+    <div class="admin-header-actions">
+      <button class="admin-btn" id="saveStateBtn" type="button">保存会话</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- ============ 节奏 ============ -->
+    <section class="admin-panel active" id="tab-rhythms">
+      <div class="admin-column-left">
+        <h2 class="admin-section-title">节奏</h2>
+        <div class="rhythm-list" id="rhythmList"></div>
+        <div class="rhythm-list-tools">
+          <button class="admin-btn" id="addRhythmBtn" type="button">+ 新建节奏</button>
+          <button class="admin-btn danger" id="deleteRhythmBtn" type="button">删除</button>
+        </div>
+        <p class="admin-hint">已修改的节奏会包含在导出中，未改动的内置节奏保持原样。</p>
+      </div>
+
+      <div class="admin-column-main">
+        <div class="editor-toolbar admin-rhythm-toolbar" id="rhythmEditorToolbar">
+          <button class="admin-play-btn" id="adminPlayBtn" type="button" title="播放/停止">
+            <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+          <div class="admin-bpm">
+            <button class="bpm-step" id="bpmMinusBtn" type="button" title="减慢速度">−</button>
+            <input type="number" id="rhythmBpm" class="bpm-value" min="40" max="240" step="1" aria-label="BPM" />
+            <button class="bpm-step" id="bpmPlusBtn" type="button" title="加快速度">+</button>
+          </div>
+          <div class="editor-field admin-kit-field">
+            <label>默认套件</label>
+            <select id="rhythmKit"></select>
+          </div>
+          <button class="admin-btn" id="duplicateRhythmBtn" type="button">复制</button>
+          <button class="admin-btn" id="clearRhythmBtn" type="button">清空网格</button>
+          <span class="editor-status" id="rhythmStatus"></span>
+        </div>
+
+        <div class="rhythm-grid-wrap" id="rhythmGridWrap">
+          <div class="sequencer-col">
+            <div class="sequencer" id="rhythmGrid"></div>
+            <div class="accent-row">
+              <span class="accent-label">重音</span>
+              <div class="accent-steps" id="accentSteps"></div>
+            </div>
+          </div>
+          <div class="track-volumes" id="adminTrackVolumes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 采样与套件 ============ -->
+    <section class="admin-panel" id="tab-samples">
+      <div class="admin-column-left">
+        <h2 class="admin-section-title">采样库</h2>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="audio/*,video/mp4,audio/mpeg" multiple hidden />
+          <p>点击或拖入音频文件<br /><span class="admin-hint">导出前它们会保存在当前会话中</span></p>
+        </div>
+        <div class="library-list" id="libraryList"></div>
+        <button class="admin-btn danger" id="cleanupLibraryBtn" type="button">删除未分配</button>
+      </div>
+
+      <div class="admin-column-main">
+        <h2 class="admin-section-title">套件编辑器</h2>
+        <div class="editor-toolbar">
+          <div class="editor-field kitname-field">
+            <label>套件名称</label>
+            <input type="text" id="kitName" placeholder="例如：我的套件" autocomplete="off" />
+          </div>
+          <button class="admin-btn" id="newKitBtn" type="button">新建套件</button>
+          <button class="admin-btn" id="cloneKitBtn" type="button">克隆内置</button>
+          <span class="editor-status" id="kitStatus"></span>
+        </div>
+        <div class="kit-list" id="kitList"></div>
+        <div class="kit-editor" id="kitEditor"></div>
+      </div>
+    </section>
+
+    <!-- ============ 导出 ============ -->
+    <section class="admin-panel" id="tab-export">
+      <h2 class="admin-section-title">导出到客户端</h2>
+      <p class="admin-hint">
+        为项目根目录生成 <code>fourfour-admin-data.json</code>，并将上传的采样保存到
+        <code>samples/uploads/</code>。客户端启动时会读取该文件；生产环境仍会在这些相对路径前拼接 COS
+        域名。
+      </p>
+      <div class="export-summary" id="exportSummary"></div>
+      <div class="export-actions">
+        <button class="admin-btn primary big" id="exportJsonBtn" type="button">生成并下载 JSON</button>
+        <button class="admin-btn big" id="saveSamplesBtn" type="button">保存上传的采样</button>
+      </div>
+      <div class="export-log" id="exportLog"></div>
+      <div class="export-note">
+        <h3>手动放置（文件夹选择器不可用时）</h3>
+        <ol>
+          <li>点击 <em>保存上传的采样</em>，逐个下载音频文件。</li>
+          <li>把它们移到项目根目录下的 <code>samples/uploads/</code>。</li>
+          <li>把下载的 <code>fourfour-admin-data.json</code> 也放到项目根目录。</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal">
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="admin-btn" id="modalCancelBtn" type="button">取消</button>
+        <button class="admin-btn primary" id="modalOkBtn" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=2"></script>
+  <script src="admin.js?v=2"></script>
+</body>
+</html>

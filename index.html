@@ -4,53 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>FourFour 放肆 — Drum Machine</title>
-  <link rel="stylesheet" href="style.css?rev=118" />
+  <link rel="stylesheet" href="style.css?rev=134" />
 </head>
 <body>
+  <div id="pageLoader" class="page-loader">
+    <div class="bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </div>
   <div class="app-scaler">
     <main class="app">
     <section class="main-area">
+      <div class="speaker-strip" aria-hidden="true"></div>
       <header class="top-bar">
         <div class="brand">
           <h1>FourFour</h1>
           <span>beta</span>
         </div>
-        <button id="playBtn" class="play-btn" aria-label="播放/暂停">
-          <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-          <svg class="pause-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-          </svg>
-          <svg class="loading-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
-            <path d="M12 2a10 10 0 0 1 10 10" />
-          </svg>
-        </button>
-        <button id="restartBtn" class="play-btn restart-btn" aria-label="从头播放">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
-          </svg>
-        </button>
-        <button id="clearBtn" class="play-btn clear-btn" aria-label="清空">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-          </svg>
-        </button>
-        <button id="recordBtn" class="play-btn record-btn" aria-label="录制">
-          <svg class="record-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <circle cx="12" cy="12" r="7" />
-          </svg>
-          <svg class="stop-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <rect x="7" y="7" width="10" height="10" rx="2" />
-          </svg>
-        </button>
-        <div class="record-timer" id="recordTimer" aria-label="录制时长" hidden>
+        <div class="transport-grid">
+          <button id="playBtn" class="play-btn" data-i18n-attr="aria-label:playPause">
+            <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+            <svg class="loading-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+              <path d="M12 2a10 10 0 0 1 10 10" />
+            </svg>
+          </button>
+          <button id="restartBtn" class="play-btn restart-btn" data-i18n-attr="aria-label:restart">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
+            </svg>
+          </button>
+          <button id="clearBtn" class="play-btn clear-btn" data-i18n-attr="aria-label:clear">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+          <button id="recordBtn" class="play-btn record-btn" data-i18n-attr="aria-label:record">
+            <svg class="record-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <circle cx="12" cy="12" r="7" />
+            </svg>
+            <svg class="stop-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <rect x="7" y="7" width="10" height="10" rx="2" />
+            </svg>
+          </button>
+        </div>
+        <div class="record-timer" id="recordTimer" data-i18n-attr="aria-label:recordingDuration" hidden>
           <span class="t-digit-group" id="recordTimerDigits"></span>
         </div>
+        <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="View mode">
+          <button class="mode-btn active" data-mode="seq" type="button" role="tab" aria-selected="true" data-i18n-attr="aria-label:seqMode;title:seqMode">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2.5" />
+            </svg>
+          </button>
+          <button class="mode-btn" data-mode="pad" type="button" role="tab" aria-selected="false" data-i18n-attr="aria-label:padMode;title:padMode">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" />
+              <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" />
+            </svg>
+          </button>
+        </div>
         <div class="top-controls-right">
-          <div class="volume-control" id="volumeControl" aria-label="音量控制">
-            <button class="volume-icon-btn" id="volumeIconBtn" aria-label="静音/取消静音">
+          <div class="volume-control" id="volumeControl" data-i18n-attr="aria-label:volumeControl">
+            <button class="volume-icon-btn" id="volumeIconBtn" data-i18n-attr="aria-label:muteUnmute">
               <svg class="volume-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path class="volume-speaker" fill="currentColor" d="M11 5L6 9H2v6h4l5 4V5z" />
                 <path class="vol-wave vol-wave-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
@@ -59,31 +91,35 @@
                 <line class="volume-muted" x1="21" y1="3" x2="3" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               </svg>
             </button>
-            <div class="vol-track master-vol-track" id="volumeSlider" role="slider" aria-label="主音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" tabindex="0">
+            <div class="vol-track master-vol-track" id="volumeSlider" role="slider" data-i18n-attr="aria-label:masterVolume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" tabindex="0">
               <div class="vol-bar">
                 <div class="vol-fill"></div>
               </div>
               <div class="vol-thumb"></div>
             </div>
           </div>
-          <div class="top-bpm" id="topBpm" aria-label="顶部 BPM 控制">
+          <div class="top-bpm" id="topBpm" data-i18n-attr="aria-label:bpmControl">
             <span class="bpm-blob"></span>
-            <button class="step-btn" id="topBpmMinus" aria-label="减小 BPM">−</button>
+            <button class="step-btn" id="topBpmMinus" data-i18n-attr="aria-label:decreaseBpm">−</button>
             <input type="number" id="topBpmValue" class="bpm-value" value="110" min="40" max="220" aria-label="BPM">
-            <button class="step-btn" id="topBpmPlus" aria-label="增大 BPM">+</button>
+            <button class="step-btn" id="topBpmPlus" data-i18n-attr="aria-label:increaseBpm">+</button>
           </div>
         </div>
         <div class="bank-tabs" id="bankTabs">
-          <button class="bank-btn active" data-bank="0" aria-label="第 1 组 pad">A</button>
-          <button class="bank-btn" data-bank="1" aria-label="第 2 组 pad">B</button>
-          <button class="bank-btn" data-bank="2" aria-label="第 3 组 pad">C</button>
-          <button class="bank-btn" data-bank="3" aria-label="第 4 组 pad">D</button>
+          <button class="bank-btn active" data-bank="0" data-i18n-attr="aria-label:bankPattern" data-bank-n="1">A</button>
+          <button class="bank-btn" data-bank="1" data-i18n-attr="aria-label:bankPattern" data-bank-n="2">B</button>
+          <button class="bank-btn" data-bank="2" data-i18n-attr="aria-label:bankPattern" data-bank-n="3">C</button>
+          <button class="bank-btn bank-merge" data-bank="merge" type="button" data-i18n-attr="aria-label:mergedTimeline;title:mergedTimeline" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M4 8h11a5 5 0 0 1 0 10H4l3-3M20 16H9a5 5 0 0 1 0-10h11l-3 3" />
+            </svg>
+          </button>
         </div>
       </header>
 
       <div class="display-stage" id="displayStage">
         <div class="playhead-bar" id="playheadBar"></div>
-        <div class="viz-grid" id="vizGrid"></div>
+        <canvas class="spectrum-canvas" id="spectrumCanvas" data-i18n-attr="aria-label:audioSpectrum"></canvas>
         <div class="motion-layer" id="motionLayer"></div>
       </div>
 
@@ -99,57 +135,90 @@
 
       <div class="beat-markers" id="beatMarkers">
       </div>
+
+      <section class="pad-mode" id="padMode" aria-label="Drum pads">
+        <div class="dp-toolbar">
+          <span class="dp-mode-title">
+            <span class="dp-mode-icon" aria-hidden="true"></span>
+            <span data-i18n="padModeTitle">打击模式</span>
+          </span>
+          <div class="dp-step-dots" id="dpStepDots" aria-hidden="true"></div>
+          <div class="dp-toolbar-spacer"></div>
+          <button class="dp-pill dp-loop" id="dpLoopBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2l4 4-4 4" />
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+              <path d="M7 22l-4-4 4-4" />
+              <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+            </svg>
+            <span data-i18n="loop">Loop</span>
+            <span class="dp-loop-count" aria-hidden="true"></span>
+          </button>
+          <button class="dp-pill dp-clear" id="dpLoopClearBtn" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+            </svg>
+            <span data-i18n="loopClear">清空</span>
+          </button>
+          <button class="dp-pill dp-tap" id="dpTapBtn" type="button" data-i18n-attr="aria-label:tapTempo;title:tapTempo">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v6l4 2" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+            <span data-i18n="tapTempo">TAP</span>
+          </button>
+          <span class="dp-hint" id="dpLoopHint" aria-hidden="true"></span>
+          <button class="dp-pill dp-save" id="dpSaveBtn" type="button">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <path d="M17 21v-8H7v8M7 3v5h8" />
+            </svg>
+            <span data-i18n="saveToRhythm">保存到节奏</span>
+          </button>
+          <button class="dp-pill dp-keymap" id="dpKeymapBtn" type="button">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="12" rx="2.5" />
+              <path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10" />
+            </svg>
+            <span data-i18n="keyMap">键位</span>
+          </button>
+        </div>
+        <div class="pad-stage" id="padStage"></div>
+      </section>
     </section>
 
     <aside class="settings" id="settingsPanel">
       <div class="settings-header">
-        <h2>Settings</h2>
+        <h2 data-i18n="settings">Settings</h2>
       </div>
 
       <div class="settings-inner">
-        <div class="setting-section lighting-section">
-          <div class="section-header">
-            <label class="section-label">Lighting</label>
-            <label class="toggle lighting-toggle">
-              <input type="checkbox" id="lightingToggle" checked>
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-          <div class="chip-grid scheme-selector" role="radiogroup" aria-label="灯光方案" id="schemeSelector">
-            <button class="chip scheme-option active" data-scheme="aura" type="button" aria-pressed="true">Aura</button>
-            <button class="chip scheme-option" data-scheme="keylight" type="button" aria-pressed="false">Keylight</button>
+        <div class="setting-section">
+          <label class="section-label" data-i18n="rhythm">Rhythm</label>
+          <div class="chip-grid" id="rhythmChips"></div>
+          <div class="rhythm-actions" id="rhythmActions">
+            <button class="rhythm-action-btn primary" id="saveRhythmBtn" data-i18n="saveRhythm">Save Rhythm</button>
+            <button class="rhythm-action-btn" id="renameRhythmBtn" data-i18n="renameRhythm">Rename</button>
+            <button class="rhythm-action-btn danger" id="deleteRhythmBtn" data-i18n="deleteRhythm">Delete</button>
           </div>
         </div>
 
         <div class="setting-section">
-          <label class="section-label">Rhythm</label>
-          <div class="chip-grid" id="rhythmChips">
-            <button class="chip active">Rock</button>
-            <button class="chip">Funk</button>
-            <button class="chip">Techno</button>
-          </div>
-        </div>
-
-        <div class="setting-section">
-          <label class="section-label">Sample</label>
-          <div class="chip-grid" id="sampleChips">
-            <button class="chip active">Acoustic</button>
-            <button class="chip">Vinyl</button>
-            <button class="chip">808</button>
-          </div>
+          <label class="section-label" data-i18n="sample">Sample</label>
+          <div class="chip-grid" id="sampleChips"></div>
         </div>
 
         <div class="setting-section smart-drums-section">
-          <label class="section-label">Random</label>
+          <label class="section-label" data-i18n="random">Random</label>
           <div class="smart-drums">
             <div class="sd-controls">
-              <button class="sd-power active" id="sdPower" aria-label="智能鼓机开关" title="开关">
+              <button class="sd-power active" id="sdPower" data-i18n-attr="aria-label:smartDrumsToggle;title:smartDrumsToggle">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                   <path d="M12 3v7" />
                   <path d="M5.6 7a7 7 0 1 0 12.8 0" />
                 </svg>
               </button>
-              <button class="sd-dice" id="sdDice" aria-label="随机生成" title="随机">
+              <button class="sd-dice" id="sdDice" data-i18n-attr="aria-label:smartDrumsRandom;title:smartDrumsRandom">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                   <rect x="3" y="3" width="18" height="18" rx="3" />
                   <circle cx="8" cy="8" r="1.8" fill="#1a1a1a" />
@@ -160,10 +229,10 @@
               </button>
             </div>
             <div class="sd-pad" id="sdPad">
-              <span class="sd-label sd-top">响亮</span>
-              <span class="sd-label sd-bottom">安静</span>
-              <span class="sd-label sd-left">简单</span>
-              <span class="sd-label sd-right">复杂</span>
+              <span class="sd-label sd-top" data-i18n="loud">响亮</span>
+              <span class="sd-label sd-bottom" data-i18n="quiet">安静</span>
+              <span class="sd-label sd-left" data-i18n="simple">简单</span>
+              <span class="sd-label sd-right" data-i18n="complex">复杂</span>
               <div class="sd-axis sd-axis-x"></div>
               <div class="sd-axis sd-axis-y"></div>
             </div>
@@ -173,7 +242,7 @@
 
     </aside>
 
-    <button class="panel-toggle" id="panelToggle" aria-label="收起/展开设置">
+    <button class="panel-toggle" id="panelToggle" data-i18n-attr="aria-label:collapseExpandSettings">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M4 12h16M12 4l8 8-8 8" />
       </svg>
@@ -184,16 +253,33 @@
   <div class="confirm-modal" id="clearConfirmModal" role="dialog" aria-modal="true" aria-labelledby="clearConfirmTitle" hidden>
     <div class="confirm-modal-backdrop"></div>
     <div class="confirm-modal-panel">
-      <h3 id="clearConfirmTitle">确定要清空吗？</h3>
-      <p>这会清除所有已设置好的 pad 声音和重音标记。</p>
+      <h3 id="clearConfirmTitle" data-i18n="clearConfirmTitle">确定要清空吗？</h3>
+      <p data-i18n="clearConfirmText">这会清除所有已设置好的 pad 声音和重音标记。</p>
       <div class="confirm-modal-actions">
-        <button class="confirm-modal-btn cancel" id="cancelClearBtn">取消</button>
-        <button class="confirm-modal-btn confirm" id="confirmClearBtn">确定清空</button>
+        <button class="confirm-modal-btn cancel" id="cancelClearBtn" data-i18n="cancel">取消</button>
+        <button class="confirm-modal-btn confirm" id="confirmClearBtn" data-i18n="confirmClear">确定清空</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-modal" id="dialogModal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden>
+    <div class="dialog-modal-backdrop"></div>
+    <div class="dialog-modal-panel">
+      <h3 id="dialogTitle"></h3>
+      <p id="dialogMessage"></p>
+      <div class="dialog-modal-input-wrap" id="dialogInputWrap">
+        <input type="text" id="dialogInput" class="dialog-modal-input" autocomplete="off" />
+      </div>
+      <div class="dialog-modal-actions">
+        <button class="dialog-modal-btn cancel" id="dialogCancelBtn" data-i18n="cancel">取消</button>
+        <button class="dialog-modal-btn confirm" id="dialogConfirmBtn"></button>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-  <script src="script.js?rev=119"></script>
+  <script src="data.js"></script>
+  <script src="admin-loader.js"></script>
+  <script src="script.js?rev=130"></script>
 </body>
 </html>

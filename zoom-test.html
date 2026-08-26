@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zoom Coordinate Test</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { display: flex; justify-content: center; align-items: center; background: #333; overflow: hidden; }
+    .scaler { position: relative; width: 500px; height: 500px; background: #555; }
+    .app { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; background: #111; zoom: 0.5; }
+    .pad { position: absolute; left: 800px; top: 800px; width: 80px; height: 80px; background: #fff; }
+    #info {
+      position: fixed; left: 10px; top: 10px; width: 380px;
+      background: rgba(0,0,0,0.8); color: #0f0; font: 12px/1.4 monospace;
+      white-space: pre-wrap; padding: 10px; z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <div class="scaler">
+    <div class="app">
+      <div class="pad" id="pad"></div>
+    </div>
+  </div>
+  <div id="info">Move mouse over the white square</div>
+  <script>
+    const pad = document.getElementById('pad');
+    const info = document.getElementById('info');
+    function update(e) {
+      const rect = pad.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = e ? Math.hypot(e.clientX - cx, e.clientY - cy) : 'N/A';
+      info.textContent = [
+        'pad rect: ' + JSON.stringify({left: rect.left, top: rect.top, width: rect.width, height: rect.height}),
+        'pad center: ' + JSON.stringify({x: cx, y: cy}),
+        'mouse: ' + (e ? JSON.stringify({x: e.clientX, y: e.clientY}) : 'N/A'),
+        'distance: ' + dist,
+        'scaler rect: ' + JSON.stringify(document.querySelector('.scaler').getBoundingClientRect()),
+        'app rect: ' + JSON.stringify(document.querySelector('.app').getBoundingClientRect()),
+      ].join('\n');
+    }
+    document.addEventListener('mousemove', update);
+    setInterval(update, 100);
+    update();
+  </script>
+</body>
+</html>
