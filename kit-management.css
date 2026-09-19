@@ -1,0 +1,206 @@
+/* ============================================================
+   鼓组管理 Kit Management
+   ============================================================ */
+
+.sm-kits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.sm-kit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sm-kit-action-btn {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #242424;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sm-kit-action-btn:hover {
+  border-color: #444;
+  color: var(--text);
+  background: #2a2a2a;
+}
+
+.sm-kit {
+  background: #1a1a1a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+}
+
+.sm-kit:hover {
+  border-color: #444;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.sm-kit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sm-kit-info {
+  flex: 1;
+}
+
+.sm-kit-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.sm-kit-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sm-kit-actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sm-kit-action {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sm-kit-action:hover {
+  border-color: #444;
+  color: var(--text);
+  background: #242424;
+}
+
+.sm-kit-action.danger:hover {
+  border-color: #d32f2f;
+  color: #ff6b6b;
+  background: rgba(211, 47, 47, 0.1);
+}
+
+.sm-kit-channels {
+  margin-top: 12px;
+}
+
+.sm-kit-channel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: #242424;
+}
+
+.sm-kit-channel-name {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.sm-kit-channel-samples {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sm-kit-assign-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.sm-kit-select {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #242424;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.sm-kit-select:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.sm-kit-assign-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #242424;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sm-kit-assign-btn:hover {
+  border-color: #444;
+  background: #2a2a2a;
+}
+
+.sm-kit-assign-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 响应式设计 */
+@media (max-width: 640px) {
+  .sm-kits-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sm-kit-actions {
+    flex-wrap: wrap;
+  }
+
+  .sm-kit-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sm-kit-actions-row {
+    flex-wrap: wrap;
+  }
+
+  .sm-kit-channel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .sm-kit-assign-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sm-kit-select {
+    width: 100%;
+  }
+}

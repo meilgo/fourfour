@@ -56,6 +56,96 @@ const i18n = {
     tip: "Tip",
     ok: "OK",
     save: "Save",
+    // Sample manager
+    sampleManager: "Samples & Channels",
+    back: "Back",
+    smSave: "Save",
+    smRevertDefault: "Revert",
+    smLibraryTitle: "Sample Library",
+    smBuiltinSamples: "Built-in Samples",
+    smUploadedSamples: "My Uploads",
+    smNewFolder: "New Folder",
+    smFolderNamePrompt: "Folder name",
+    smRootFolder: "Root",
+    smKitEditorTitle: "Kit Editor",
+    smKitLabel: "Kit",
+    smSelectKit: "Please select a kit to start editing",
+    smCleanupLibrary: "Delete Unassigned",
+    smNewKit: "New Kit",
+    smCloneKit: "Clone Built-in",
+    smUploadMain: "Click or drop audio files",
+    smUploadHint: "Supports wav / mp3 / ogg / m4a / flac / aif",
+    smDone: "Done",
+    smNoSamples: "No samples uploaded yet",
+    smUnassigned: "Unassigned",
+    smPreview: "Preview",
+    smMissing: "Missing (re-upload)",
+    smRename: "Rename",
+    smAddKit: "Add Kit",
+    smCloneKit: "Clone Current Kit",
+    smKitNamePrompt: "Enter kit name",
+    smChannelNamePrompt: "Enter channel name",
+    smEditKitName: "Edit Kit Name",
+    smRenameKit: "Rename Kit",
+    smDeleteKit: "Delete Kit",
+    smKitChannelCount: " channels",
+    smKitSampleCount: " samples",
+    smNoChannelsInKit: "No channels in this kit",
+    smSamples: "samples",
+    smChannelLayers: "Channel Layers",
+    smAddLayer: "Add Layer",
+    smAssignSamplesToChannel: "Assign Samples to Channel",
+    smAssignToLayer: "Assign to Layer",
+    smUnassignedSamples: "Unassigned Samples",
+    smLayer: "Layer",
+    smDeleteLayerConfirm: "Are you sure you want to delete this layer?",
+    smLayerCountUpdated: "Layer count updated",
+    smLayerAdded: "Layer added",
+    smLayerDeleted: "Layer deleted",
+    smSampleAssignedToLayer: "Sample assigned to layer",
+    smChannelClonedInKit: "Channel cloned in kit",
+    smChannelDeletedFromKit: "Channel deleted from kit",
+    smRenameChannel: "Rename Channel",
+    smDeleteChannel: "Delete Channel",
+    smAssignToChannel: "Assign to Channel",
+    smCloneChannel: "Clone Channel",
+    smKitNameExists: "Kit name already exists",
+    smKitCreated: "Kit created",
+    smNoCurrentKit: "No current kit",
+    smKitCloned: "Kit cloned",
+    smKitRenamed: "Kit renamed",
+    smDeleteKitConfirm: "Are you sure you want to delete this kit?",
+    smKitDeleted: "Kit deleted",
+    smNoKits: "No kits yet",
+    smNoKitChannels: "No channels yet",
+    smSelectChannel: "Please select a channel",
+    smNoUnassignedSamples: "No unassigned samples",
+    smSampleAssigned: "Sample assigned",
+    smChannelRenamed: "Channel renamed",
+    smChannelCloned: "Channel cloned",
+    smChannelCreated: "Channel created",
+    smDeleteChannelConfirm: "Are you sure you want to delete this channel? Samples in the channel will be unassigned",
+    smRenamePlaceholder: "Rename",
+    smDelete: "Delete",
+    smDeleteConfirm: "Delete this sample?",
+    smSaved: "Samples saved to this browser",
+    smRemoved: "Sample deleted",
+    smDecodeFail: "Could not decode this audio",
+    smFileRejected: "Unsupported file type",
+    smAssigned: "Assigned to {ch}",
+    sampleCategory: "Category",
+    smAddChannel: "New Channel",
+    smChannelNamePrompt: "Channel name",
+    smChannelNameExists: "This name is already used by another channel",
+    smChannelEmpty: "No samples yet — add some below",
+    smNoChannels: "No channels yet. Add one above, or assign a sample to a new channel in the Samples tab",
+    smNewChannelOption: "New channel…",
+    smDeleteChannel: "Delete channel",
+    smDeleteChannelConfirm: "Delete this channel? Its samples will become unassigned.",
+    smChannelDeleted: "Channel deleted",
+    smAssignTo: "Assign to channel",
+    smRemoveLayer: "Remove layer",
+    smAddLayer: "Add",
     // Drum pad mode
     seqMode: "Seq",
     padMode: "Pads",
@@ -162,6 +252,96 @@ const i18n = {
     tip: "提示",
     ok: "确定",
     save: "保存",
+    // 采样 & 通道管理
+    sampleManager: "采样 & 鼓组管理",
+    back: "返回",
+    smSave: "保存",
+    smRevertDefault: "恢复默认",
+    smLibraryTitle: "采样库",
+    smBuiltinSamples: "内置采样",
+    smUploadedSamples: "我的上传",
+    smNewFolder: "新建文件夹",
+    smFolderNamePrompt: "文件夹名称",
+    smRootFolder: "根目录",
+    smKitEditorTitle: "鼓组编辑器",
+    smKitLabel: "鼓组",
+    smSelectKit: "请选择一个鼓组开始编辑",
+    smCleanupLibrary: "删除未分配",
+    smNewKit: "新建鼓组",
+    smCloneKit: "克隆内置",
+    smUploadMain: "点击或拖入音频文件",
+    smUploadHint: "支持 wav / mp3 / ogg / m4a / flac / aif",
+    smDone: "完成",
+    smNoSamples: "还没有上传的采样",
+    smUnassigned: "未分配",
+    smPreview: "试听",
+    smMissing: "缺失（需重新上传）",
+    smRename: "重命名",
+    smAddKit: "新增鼓组",
+    smCloneKit: "克隆当前鼓组",
+    smKitNamePrompt: "输入鼓组名称",
+    smChannelNamePrompt: "输入通道名称",
+    smEditKitName: "编辑鼓组名",
+    smRenameKit: "重命名鼓组",
+    smDeleteKit: "删除鼓组",
+    smKitChannelCount: " 个通道",
+    smKitSampleCount: " 个采样",
+    smNoChannelsInKit: "该鼓组还没有通道",
+    smSamples: "采样",
+    smChannelLayers: "通道层级",
+    smAddLayer: "添加层级",
+    smAssignSamplesToChannel: "分配采样到通道",
+    smAssignToLayer: "分配到层级",
+    smUnassignedSamples: "未分配采样",
+    smLayer: "层级",
+    smDeleteLayerConfirm: "确定要删除这个层级吗？",
+    smLayerCountUpdated: "层级数量已更新",
+    smLayerAdded: "层级已添加",
+    smLayerDeleted: "层级已删除",
+    smSampleAssignedToLayer: "采样已分配到层级",
+    smChannelClonedInKit: "通道已在鼓组中克隆",
+    smChannelDeletedFromKit: "通道已从鼓组中删除",
+    smRenameChannel: "重命名通道",
+    smDeleteChannel: "删除通道",
+    smAssignToChannel: "分配到通道",
+    smCloneChannel: "克隆通道",
+    smKitNameExists: "鼓组名称已存在",
+    smKitCreated: "鼓组已创建",
+    smNoCurrentKit: "没有当前鼓组",
+    smKitCloned: "鼓组已克隆",
+    smKitRenamed: "鼓组已重命名",
+    smDeleteKitConfirm: "确定要删除这个鼓组吗？",
+    smKitDeleted: "鼓组已删除",
+    smNoKits: "还没有鼓组",
+    smNoKitChannels: "还没有通道",
+    smSelectChannel: "请选择通道",
+    smNoUnassignedSamples: "没有未分配的采样",
+    smSampleAssigned: "采样已分配",
+    smChannelRenamed: "通道已重命名",
+    smChannelCloned: "通道已克隆",
+    smChannelCreated: "通道已创建",
+    smDeleteChannelConfirm: "确定要删除这个通道吗？通道中的采样将被设为未分配",
+    smRenamePlaceholder: "重命名",
+    smDelete: "删除",
+    smDeleteConfirm: "确定要删除这个采样吗？",
+    smSaved: "采样已保存到本机浏览器",
+    smRemoved: "采样已删除",
+    smDecodeFail: "无法解码该音频",
+    smFileRejected: "不支持的文件类型",
+    smAssigned: "已分配到 {ch}",
+    sampleCategory: "分类",
+    smAddChannel: "新增通道",
+    smChannelNamePrompt: "通道名称",
+    smChannelNameExists: "该名称已被其他通道使用",
+    smChannelEmpty: "暂无音频，请从下方添加采样",
+    smNoChannels: "还没有通道，点击上方新增通道，或在采样库把采样分配到新通道",
+    smNewChannelOption: "新建通道…",
+    smDeleteChannel: "删除通道",
+    smDeleteChannelConfirm: "确定删除该通道？其中的采样将变为未分配。",
+    smChannelDeleted: "通道已删除",
+    smAssignTo: "分配到通道",
+    smRemoveLayer: "移除该层",
+    smAddLayer: "添加",
     // Drum pad mode
     seqMode: "音序",
     padMode: "打击",
@@ -458,6 +638,97 @@ function prefixSamples() {
 
 prefixSamples();
 
+/* ---------- 鼓组（套件）持久化 ---------- */
+const KIT_STORAGE_KEY = "fourfour_kits_v1";
+const KIT_STORAGE_VERSION = 2;
+
+// 内置鼓组的工厂快照：用于恢复被误删的内置鼓组，且保证改名不会销毁原内置
+const BUILTIN_KIT_NAMES = Object.keys(window.FOURFOUR_PRESETS.kits).slice();
+const BUILTIN_KIT_SNAPSHOT = JSON.parse(JSON.stringify(window.FOURFOUR_PRESETS.kits));
+// 被用户明确删除的内置鼓组名（记住删除，避免刷新后又"复活"）
+let smDeletedBuiltins = [];
+
+// 会话内（采样 & 鼓组管理打开时）改动只留在内存，点"保存"才落盘
+function writeKitsNow() {
+  try {
+    localStorage.setItem(
+      KIT_STORAGE_KEY,
+      JSON.stringify({ v: KIT_STORAGE_VERSION, kits, deleted: smDeletedBuiltins })
+    );
+  } catch (e) {}
+}
+
+function saveKits() {
+  if (smSession) {
+    smMarkDirty();
+    return;
+  }
+  writeKitsNow();
+}
+
+function loadKitOverrides() {
+  try {
+    const raw = localStorage.getItem(KIT_STORAGE_KEY);
+    let savedKits = null;
+    let deleted = [];
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.v === KIT_STORAGE_VERSION) {
+        savedKits = parsed.kits || null;
+        deleted = Array.isArray(parsed.deleted) ? parsed.deleted : [];
+      } else if (parsed && typeof parsed === "object") {
+        // 旧格式：整份鼓组集合，无删除记录
+        savedKits = parsed;
+      }
+    }
+    smDeletedBuiltins = deleted.filter((n) => BUILTIN_KIT_NAMES.includes(n));
+
+    // 1) 内置鼓组兜底恢复：缺失的（含被旧版本误删的）一律恢复为工厂状态
+    BUILTIN_KIT_NAMES.forEach((name) => {
+      if (smDeletedBuiltins.includes(name)) return;
+      if (!savedKits || !savedKits[name]) {
+        kits[name] = JSON.parse(JSON.stringify(BUILTIN_KIT_SNAPSHOT[name]));
+      }
+    });
+    // 2) 应用已保存的鼓组（对内置的修改 + 自定义鼓组）
+    if (savedKits) {
+      Object.keys(savedKits).forEach((name) => {
+        kits[name] = savedKits[name];
+      });
+    }
+    // 3) 执行用户明确删除过的内置鼓组
+    smDeletedBuiltins.forEach((name) => {
+      delete kits[name];
+    });
+  } catch (e) {}
+}
+
+// 一键恢复全部内置鼓组（清空删除记录）
+function restoreBuiltinKits() {
+  smDeletedBuiltins = [];
+  BUILTIN_KIT_NAMES.forEach((name) => {
+    kits[name] = JSON.parse(JSON.stringify(BUILTIN_KIT_SNAPSHOT[name]));
+  });
+  saveKits();
+  populateKitSelect();
+  renderSampleChips();
+  if (typeof currentKit !== "string" || !kits[currentKit]) {
+    currentKit = BUILTIN_KIT_NAMES[0] || Object.keys(kits)[0];
+  }
+  if (smKitSelect) smKitSelect.value = currentKit;
+  selectKit(currentKit);
+  setSmStatus("已恢复内置鼓组", false);
+}
+
+// 启动时恢复已保存的鼓组编辑（新建/克隆/改名/采样分配等）
+loadKitOverrides();
+// 若当前鼓组已被重命名/删除，回退到第一个可用鼓组，避免取到空对象
+if (typeof currentKit === "string" && !kits[currentKit]) {
+  currentKit = Object.keys(kits)[0] || currentKit;
+}
+// 恢复的采样若为相对路径（保存于 localhost 环境），需重新补上远端前缀
+prefixSamples();
+
 let audioCtx = null;
 let masterOut = null;
 let spectrumAnalyser = null;
@@ -466,6 +737,56 @@ let spectrumDataArray = null;
 let spectrumRafId = null;
 let sampleBuffers = {};
 let loadPromise = null;
+// 采样管理：用户自定义采样加载完成前的门控 Promise（见文件末尾的采样管理模块）
+let userSamplesReadyPromise = null;
+
+/* ---------- 采样管理状态与元素引用（顶部声明，避免 init 时 TDZ） ---------- */
+const USER_SAMPLE_KEY = "fourfour_user_samples_v1";
+const USER_SAMPLE_DB = "fourfour_user_samples";
+const USER_SAMPLE_STORE = "blobs";
+let userSampleLib = []; // [{ id, name, size, rel, url, missing, folder }]
+let userSampleFolders = []; // [{ id, name }] 用户采样文件夹；folder:'' 表示根目录
+let userFolderCounter = 0;
+let userSampleCounter = 0;
+let userSampleChannels = []; // [{ key, label, labelZh, samples: [id...] }]
+let userChannelCounter = 0;
+let currentPreviewId = null; // 当前正在试听的采样 id
+let userPreviewSrc = null;
+let smStatusTimer = null;
+let smSession = null; // 采样 & 鼓组管理的编辑会话（快照 + 脏标记）
+let idbPromise = null;
+// —— 全屏"采样 & 鼓组管理"界面元素引用 ——
+const fullscreenSampleManager = document.getElementById("fullscreenSampleManager");
+const smUploadZone = document.getElementById("smUploadZone");
+const smFileInput = document.getElementById("smFileInput");
+const smLibrary = document.getElementById("smLibrary");
+const smStatus = document.getElementById("smStatus");
+const smKitEditor = document.getElementById("smKitEditor");
+const smKitSelect = document.getElementById("smKitSelect");
+const smNewKitBtn = document.getElementById("smNewKitBtn");
+const smCloneKitBtn = document.getElementById("smCloneKitBtn");
+const smCleanupLibraryBtn = document.getElementById("smCleanupLibraryBtn");
+const smBackBtn = document.getElementById("smBackBtn");
+const smSaveBtn = document.getElementById("smSaveBtn");
+const smRevertBtn = document.getElementById("smRevertBtn");
+const sampleManagerBtn = document.getElementById("sampleManagerBtn");
+// —— 旧版浮窗/分栏遗留引用（元素已移除，保留声明避免 ReferenceError）——
+const smModal = null;
+const smDoneBtn = null;
+const smCloseBtn = null;
+const smTabs = null;
+const smTabLibrary = null;
+const smAddChannelBtn = null;
+const smAddKitBtn = null;
+const smChannels = null;
+const smKits = null;
+const smTabCurrentKit = null;
+const smTabSampleLibrary = null;
+const smTabKitManager = null;
+const smCurrentKitName = null;
+const smKitChannelsContainer = null;
+const smEditKitNameBtn = null;
+const smAddKitChannelBtn = null;
 let scriptProcessor = null;
 let recordedBuffersL = [];
 let recordedBuffersR = [];
@@ -862,15 +1183,20 @@ function renderRhythmChips() {
 function renderSampleChips() {
   const container = document.getElementById("sampleChips");
   if (!container) return;
+  // 整体重建：鼓组重命名/新增/克隆/删除后需要同步最新的鼓组名列表
+  container.innerHTML = "";
   Object.keys(kits).forEach((name) => {
-    if (container.querySelector(`[data-kit="${CSS.escape(name)}"]`)) return;
     const btn = document.createElement("button");
     btn.className = "chip";
     btn.type = "button";
     btn.dataset.kit = name;
     btn.textContent = name;
-    if (currentKit === name) btn.classList.add("active");
     container.appendChild(btn);
+  });
+  // 同步当前鼓组高亮
+  const activeName = typeof currentKit === "string" ? currentKit : currentKit && currentKit.name;
+  container.querySelectorAll(".chip").forEach((c) => {
+    c.classList.toggle("active", c.textContent.trim() === activeName);
   });
 }
 
@@ -890,6 +1216,8 @@ async function ensureAudio() {
   if (loadPromise) return loadPromise;
   setAudioLoading(true);
   loadPromise = (async () => {
+    // 先等用户自定义采样加载完成并注入套件，确保首次采样解码包含自定义音层
+    if (userSamplesReadyPromise) await userSamplesReadyPromise;
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       audioCtx.onstatechange = () => {
@@ -1028,7 +1356,7 @@ async function loadChannelBuffers(channel) {
   const urls = channel.samples;
   if (!urls || sampleBuffers[key]) return;
 
-  const urlList = Array.isArray(urls) ? urls : [urls];
+  const urlList = (Array.isArray(urls) ? urls : [urls]).map(resolveSampleRef);
   sampleBuffers[key] = [];
   const jobs = urlList.map((url, i) =>
     (async () => {
@@ -1061,14 +1389,14 @@ function getAllChannelsForKit(kit) {
     const label = kit?.labels?.[idx] ?? key;
     const samples = kit?.samples?.[key];
     if (samples) {
-      map.set(key, { key, label, labelZh: kit?.labelsZh?.[idx] || "", samples });
+      map.set(key, { key, label, labelZh: kit?.labelsZh?.[idx] || "", samples, rowIdx: idx, isExtra: false });
     }
   });
   // Extra alternate channels (e.g. 808 Conga)
   Object.values(kit?.channels || {}).forEach((list) => {
     list.forEach((ch) => {
       if (!map.has(ch.key)) {
-        map.set(ch.key, { ...ch });
+        map.set(ch.key, { ...ch, rowIdx: -1, isExtra: true });
       }
     });
   });
@@ -1807,9 +2135,9 @@ window.addEventListener("touchend", () => {
 });
 
 function updatePlayhead(step) {
-  // 顶部扬声器已移到面板顶部，显示区为全宽频谱；播放头对齐下方音序列（80px 标签列 + 16 列）
-  playheadBar.style.width = "calc((100% - 176px) / 16)";
-  playheadBar.style.left = `calc(86px + ${step} * ((100% - 176px) / 16 + 6px))`;
+  // 显示区左缘已与第一列 pad 对齐，播放头直接按 16 列铺满（90px = 15 个 6px 列间距）
+  playheadBar.style.width = "calc((100% - 90px) / 16)";
+  playheadBar.style.left = `calc(${step} * ((100% - 90px) / 16 + 6px))`;
   if (dpPadModeActive) {
     updateDpStepDots(step);
     dpUpdateSoundingPads(step);
@@ -2335,7 +2663,7 @@ function handleDialogKeydown(e) {
  * @param {string} [options.cancelText] - 取消按钮文字
  * @returns {Promise<string|boolean|null>} prompt 返回输入值；confirm 返回 boolean；alert 返回 true
  */
-function openDialogModal({ title, message = "", type = "alert", defaultValue = "", confirmText, cancelText, confirmClass = "" }) {
+function openDialogModal({ title, message = "", type = "alert", defaultValue = "", confirmText, cancelText, confirmClass = "", cancelClass = "" }) {
   return new Promise((resolve, reject) => {
     if (!dialogModal || !dialogTitle || !dialogConfirmBtn) {
       resolve(null);
@@ -2364,6 +2692,7 @@ function openDialogModal({ title, message = "", type = "alert", defaultValue = "
 
     if (dialogCancelBtn) {
       dialogCancelBtn.textContent = cancelText || t("cancel");
+      dialogCancelBtn.className = "dialog-modal-btn cancel" + (cancelClass ? " " + cancelClass : "");
       dialogCancelBtn.hidden = type === "alert";
     }
     dialogConfirmBtn.textContent = confirmText || t("confirmClear");
@@ -3566,7 +3895,13 @@ function setupChips(container, isRhythm = false) {
 }
 
 function setKit(name) {
-  if (!kits[name] || currentKit === name) return;
+  // 鼓组可能被重命名/删除，传入的旧名字不存在时回退到第一个可用鼓组
+  if (!kits[name]) {
+    const fallback = Object.keys(kits)[0];
+    if (!fallback) return;
+    name = fallback;
+  }
+  if (currentKit === name) return;
   currentKit = name;
   loadPromise = null;
   sampleBuffers = {};
@@ -3786,6 +4121,7 @@ document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
 applyTranslations();
 updatePanelToggleAria();
 
+initUserSampleManager();
 loadCustomPatterns();
 renderRhythmChips();
 updateRhythmActions();
@@ -5302,3 +5638,3510 @@ if (mergedTimeline) {
     }
   });
 }
+
+/* ============================================================
+   采样管理 Sample Manager（自定义采样）
+   - 上传/试听/重命名/删除/分类（分类 = 分配到某个 pad 通道）
+   - 元数据存 localStorage，音频 Blob 存 IndexedDB（刷新后仍可用）
+   - 分类后的采样作为新音层注入所有套件对应通道，音序器直接可播放
+   （状态与元素引用在文件顶部声明）
+   ============================================================ */
+
+/* ---------- IndexedDB：存储采样音频 Blob ---------- */
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(USER_SAMPLE_DB, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(USER_SAMPLE_STORE)) {
+        db.createObjectStore(USER_SAMPLE_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function idb() {
+  if (!idbPromise) idbPromise = idbOpen();
+  return idbPromise;
+}
+function idbPutBlob(id, blob) {
+  return idb().then(
+    (db) =>
+      new Promise((resolve, reject) => {
+        const tx = db.transaction(USER_SAMPLE_STORE, "readwrite");
+        tx.objectStore(USER_SAMPLE_STORE).put(blob, id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      })
+  );
+}
+function idbGetBlob(id) {
+  return idb().then(
+    (db) =>
+      new Promise((resolve, reject) => {
+        const tx = db.transaction(USER_SAMPLE_STORE, "readonly");
+        const req = tx.objectStore(USER_SAMPLE_STORE).get(id);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      })
+  );
+}
+function idbDeleteBlob(id) {
+  return idb().then(
+    (db) =>
+      new Promise((resolve, reject) => {
+        const tx = db.transaction(USER_SAMPLE_STORE, "readwrite");
+        tx.objectStore(USER_SAMPLE_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      })
+  );
+}
+
+/* ---------- 持久化 ---------- */
+function writeUserSamplesNow() {
+  try {
+    localStorage.setItem(
+      USER_SAMPLE_KEY,
+      JSON.stringify({
+        library: userSampleLib.map((l) => ({
+          id: l.id,
+          name: l.name,
+          size: l.size,
+          rel: l.rel,
+          folder: l.folder || "",
+        })),
+        folders: userSampleFolders.map((f) => ({ id: f.id, name: f.name })),
+        folderCounter: userFolderCounter,
+        channels: userSampleChannels.map((c) => ({
+          key: c.key,
+          label: c.label,
+          labelZh: c.labelZh || "",
+          samples: c.samples,
+        })),
+        counter: userSampleCounter,
+        channelCounter: userChannelCounter,
+      })
+    );
+  } catch {}
+}
+
+// 会话内只标脏，"保存"时统一落盘
+function persistUserSamples() {
+  if (smSession) {
+    smMarkDirty();
+    return;
+  }
+  writeUserSamplesNow();
+}
+
+/* ---------- 注入音序器套件 ---------- */
+const isUserLayerUrl = (s) => typeof s === "string" && s.indexOf("blob:") === 0;
+
+function libEntryById(id) {
+  return userSampleLib.find((l) => l.id === id) || null;
+}
+
+// 将通道采样项解析为可播放 URL：内置是相对路径，用户层则存的是 "usN" id
+function resolveSampleRef(ref) {
+  if (typeof ref === "string" && /^us\d+$/.test(ref)) {
+    const e = libEntryById(ref);
+    return e && e.url ? e.url : ref;
+  }
+  return ref;
+}
+
+// 通道采样项的展示名：用户采样显示其上传名，内置层显示文件名
+function sampleRefName(ref) {
+  if (typeof ref === "string" && /^us\d+$/.test(ref)) {
+    const e = libEntryById(ref);
+    return e ? (e.missing ? e.name + "（缺失）" : e.name) : ref;
+  }
+  return String(ref).split("/").pop().split("?")[0] || ref;
+}
+
+// 采样重命名后，实时同步右侧鼓组编辑器中所有引用该采样的块名（不重建 DOM，保留滚动位置）
+function syncSampleNameInKitEditor(sampleId, name) {
+  if (!smKitEditor || !sampleId) return;
+  smKitEditor.querySelectorAll('.sm-kit-sample[data-sample-id="' + sampleId + '"]').forEach((chip) => {
+    const el = chip.querySelector(".sm-kit-sample-name");
+    if (el) {
+      el.textContent = name;
+      el.title = name;
+    }
+  });
+}
+
+// 从所有鼓组的通道（含内置基础通道与附加通道）移除某个用户采样引用
+function removeSampleIdFromKits(id) {
+  Object.values(kits).forEach((kit) => {
+    if (!kit) return;
+    Object.keys(kit.samples || {}).forEach((key) => {
+      const arr = kit.samples[key];
+      if (Array.isArray(arr)) kit.samples[key] = arr.filter((s) => s !== id);
+    });
+    Object.values(kit.channels || {}).forEach((list) => {
+      (list || []).forEach((ch) => {
+        if (Array.isArray(ch.samples)) ch.samples = ch.samples.filter((s) => s !== id);
+      });
+    });
+  });
+}
+
+// 将用户通道注入每个套件的 channels.user 分组，
+// 使自定义通道出现在通道选择菜单（morph 菜单）并可被音序器调用
+function syncUserSamplesToKits() {
+  // 1) 清理旧的"分类注入"残留（blob URL 直接塞进标准通道 samples）
+  Object.values(kits).forEach((kit) => {
+    if (!kit || !kit.samples) return;
+    Object.keys(kit.samples).forEach((key) => {
+      const arr = kit.samples[key];
+      if (Array.isArray(arr)) kit.samples[key] = arr.filter((s) => !isUserLayerUrl(s));
+    });
+  });
+  // 2) 重建用户通道分组（key 唯一，直接用 "user" 分组名覆盖旧注入）
+  //    层内保留 "usN" id（播放时由 resolveSampleRef 解析为 URL），内置采样层则保留原路径
+  const isLoadableLayer = (id) => {
+    if (typeof id !== "string" || !id) return false;
+    if (/^us\d+$/.test(id)) {
+      const e = libEntryById(id);
+      return !!(e && !e.missing && e.url);
+    }
+    return true;
+  };
+  const injected = userSampleChannels
+    .map((ch) => ({
+      key: ch.key,
+      label: ch.label || ch.key,
+      labelZh: ch.labelZh || ch.label || ch.key,
+      samples: (ch.samples || []).filter(isLoadableLayer),
+    }))
+    .filter((ch) => ch.samples.length > 0);
+  Object.values(kits).forEach((kit) => {
+    if (!kit) return;
+    if (!kit.channels) kit.channels = {};
+    kit.channels.user = injected;
+  });
+}
+
+function refreshUserSampleUI() {
+  syncDomToBank();
+  buildTrackVolumes();
+  dpRefreshPads();
+  updateVisualization();
+  refreshSelectedCenters();
+  scheduleRevealUpdate();
+}
+
+/* ---------- 启动加载 ---------- */
+// 旧版数据迁移：把按标准通道分类（cat）的采样转成用户通道，避免旧音层丢失
+function migrateOldCatData() {
+  const withCat = userSampleLib.filter((l) => l.cat);
+  if (!withCat.length || userSampleChannels.length) return;
+  const groups = {};
+  withCat.forEach((l) => {
+    (groups[l.cat] = groups[l.cat] || []).push(l.id);
+  });
+  Object.keys(groups).forEach((cat) => {
+    userSampleChannels.push({
+      key: "uc" + (++userChannelCounter),
+      label: t(cat),
+      labelZh: t(cat),
+      samples: groups[cat],
+    });
+  });
+  withCat.forEach((l) => {
+    l.cat = "";
+  });
+}
+
+async function loadUserSamples() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(USER_SAMPLE_KEY) || "null");
+    if (saved && Array.isArray(saved.library)) {
+      userSampleLib = saved.library.map((l) => ({
+        id: l.id,
+        name: l.name || "sample",
+        size: l.size || 0,
+        rel: l.rel || "user://" + l.id,
+        cat: l.cat || "", // 旧字段，迁移后清空
+        folder: l.folder || "",
+        url: "",
+        missing: true,
+      }));
+      userSampleCounter = saved.counter || userSampleLib.length;
+    }
+    if (saved && Array.isArray(saved.folders)) {
+      userSampleFolders = saved.folders
+        .filter((f) => f && f.id)
+        .map((f) => ({ id: String(f.id), name: f.name || "未命名文件夹" }));
+      userFolderCounter = saved.folderCounter || userSampleFolders.reduce(
+        (m, f) => Math.max(m, parseInt(String(f.id).replace(/^uf/, ""), 10) || 0), 0);
+      // 引用了不存在文件夹的采样归回根目录
+      const validIds = new Set(userSampleFolders.map((f) => f.id));
+      userSampleLib.forEach((l) => {
+        if (l.folder && !validIds.has(l.folder)) l.folder = "";
+      });
+    }
+    if (saved && Array.isArray(saved.channels)) {
+      userSampleChannels = saved.channels.map((c) => ({
+        key: c.key,
+        label: c.label || c.key,
+        labelZh: c.labelZh || "",
+        samples: Array.isArray(c.samples) ? c.samples.slice() : [],
+      }));
+      userChannelCounter = saved.channelCounter || userSampleChannels.length;
+    }
+    migrateOldCatData();
+    persistUserSamples();
+    await Promise.all(
+      userSampleLib.map(async (l) => {
+        try {
+          const blob = await idbGetBlob(l.id);
+          if (blob) {
+            l.url = URL.createObjectURL(blob);
+            l.missing = false;
+          }
+        } catch {}
+      })
+    );
+  } catch {}
+  syncUserSamplesToKits();
+  // 初始构建（同步）已完成后，刷新 pad 显示，让自定义通道生效
+  try {
+    refreshUserSampleUI();
+  } catch {}
+}
+
+/* ---------- 上传 ---------- */
+function sanitizeFilename(name) {
+  const base = name.replace(/\.[a-z0-9]+$/i, "");
+  const ext = (name.match(/\.[a-z0-9]+$/i) || [""])[0];
+  const safe = base.replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^_+|_+$/g, "");
+  return (safe || "sample") + ext.toLowerCase();
+}
+
+async function smAddFiles(files) {
+  const accepted = /\.(wav|mp3|ogg|m4a|aac|flac|mp4|aif|aiff)$/i;
+  let added = 0;
+  const list = Array.from(files || []);
+  for (const file of list) {
+    const ok = accepted.test(file.name) || (file.type && file.type.indexOf("audio/") === 0);
+    if (!ok) continue;
+    const id = "us" + (++userSampleCounter);
+    const entry = {
+      id,
+      name: file.name,
+      size: file.size,
+      rel: "user://" + sanitizeFilename(file.name),
+      url: URL.createObjectURL(file),
+      missing: false,
+      folder: "",
+    };
+    try {
+      await idbPutBlob(id, file);
+      added++;
+    } catch {}
+    userSampleLib.push(entry);
+    // 会话内新增：记录以便"恢复默认"时回滚
+    if (smSession) smSession.addedSampleIds.push(id);
+  }
+  persistUserSamples();
+  syncUserSamplesToKits();
+  renderUserSampleList();
+  refreshUserSampleUI();
+  if (added) setSmStatus(t("smSaved"), false);
+  else if (list.length) setSmStatus(t("smFileRejected"), true);
+}
+
+/* ---------- 试听 ---------- */
+// 通用单次音频试听：解码并播放一次，自动释放
+async function previewAudioUrl(url) {
+  if (!url) return;
+  await ensureAudio();
+  try {
+    const res = await fetch(url);
+    const arr = await res.arrayBuffer();
+    const buf = await audioCtx.decodeAudioData(arr);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.008);
+    src.connect(g);
+    g.connect(masterOut || audioCtx.destination);
+    src.start();
+  } catch (e) {
+    setSmStatus(t("smDecodeFail"), true);
+  }
+}
+
+function updateUserPreviewButtons() {
+  document.querySelectorAll(".sm-play").forEach((btn) => {
+    const isActive = currentPreviewId && btn.dataset.id === currentPreviewId;
+    btn.classList.toggle("playing", !!isActive);
+    btn.dataset.active = isActive ? "1" : "0";
+  });
+}
+
+async function toggleUserPreview(entry, btn) {
+  if (userPreviewSrc) {
+    try { userPreviewSrc.stop(); } catch {}
+    userPreviewSrc = null;
+    currentPreviewId = null;
+  }
+  if (btn.dataset.active === "1") {
+    updateUserPreviewButtons();
+    return;
+  }
+  if (entry.missing) {
+    setSmStatus(t("smMissing"), true);
+    return;
+  }
+  await ensureAudio();
+  try {
+    const res = await fetch(entry.url);
+    const arr = await res.arrayBuffer();
+    const buf = await audioCtx.decodeAudioData(arr);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.008);
+    src.connect(g);
+    g.connect(masterOut || audioCtx.destination);
+    src.onended = () => {
+      userPreviewSrc = null;
+      currentPreviewId = null;
+      updateUserPreviewButtons();
+    };
+    src.start();
+    userPreviewSrc = src;
+    currentPreviewId = entry.id;
+    updateUserPreviewButtons();
+  } catch (e) {
+    setSmStatus(t("smDecodeFail"), true);
+  }
+}
+
+/* ---------- 列表渲染 ---------- */
+
+// 枚举所有内置鼓组的采样音频（去重，保留首次出现的鼓组名作为来源标签）
+let builtinSamplesCache = null;
+function getBuiltinSamples() {
+  if (builtinSamplesCache) return builtinSamplesCache;
+  const map = new Map(); // url -> { url, name, kit }
+  Object.keys(BUILTIN_KIT_SNAPSHOT).forEach((kitName) => {
+    const kit = BUILTIN_KIT_SNAPSHOT[kitName];
+    getAllChannelsForKit(kit).forEach((ch) => {
+      (ch.samples || []).forEach((url) => {
+        if (typeof url !== "string" || map.has(url)) return;
+        map.set(url, {
+          url,
+          name: decodeURIComponent(String(url).split("/").pop().split("?")[0] || url),
+          kit: kitName,
+        });
+      });
+    });
+  });
+  builtinSamplesCache = Array.from(map.values());
+  return builtinSamplesCache;
+}
+
+// 内置采样试听（与用户采样共用停止/高亮逻辑）
+async function toggleBuiltinPreview(bItem, btn) {
+  if (userPreviewSrc) {
+    try { userPreviewSrc.stop(); } catch {}
+    userPreviewSrc = null;
+    currentPreviewId = null;
+  }
+  if (btn.dataset.active === "1") {
+    updateUserPreviewButtons();
+    return;
+  }
+  await ensureAudio();
+  try {
+    const res = await fetch(bItem.url);
+    const arr = await res.arrayBuffer();
+    const buf = await audioCtx.decodeAudioData(arr);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.008);
+    src.connect(g);
+    g.connect(masterOut || audioCtx.destination);
+    src.onended = () => {
+      userPreviewSrc = null;
+      currentPreviewId = null;
+      updateUserPreviewButtons();
+    };
+    src.start();
+    userPreviewSrc = src;
+    currentPreviewId = bItem.url;
+    updateUserPreviewButtons();
+  } catch (e) {
+    setSmStatus(t("smDecodeFail"), true);
+  }
+}
+
+function renderUserSampleList() {
+  if (!smLibrary) return;
+  const prevScroll = smLibrary.scrollTop;
+  smLibrary.innerHTML = "";
+
+  // —— 分区一：我的上传（文件夹 + 根目录采样） ——
+  const userSec = document.createElement("div");
+  userSec.className = "sm-lib-section user";
+  const userHead = document.createElement("h4");
+  userHead.className = "sm-section-title";
+  userHead.textContent = t("smUploadedSamples");
+  const newFolderBtn = document.createElement("button");
+  newFolderBtn.type = "button";
+  newFolderBtn.className = "sm-folder-add";
+  newFolderBtn.textContent = "+ " + t("smNewFolder");
+  newFolderBtn.title = t("smNewFolder");
+  newFolderBtn.addEventListener("click", () => promptNewFolder(userSec));
+  userHead.appendChild(newFolderBtn);
+  userSec.appendChild(userHead);
+
+  userSampleFolders.forEach((folder) => {
+    const items = userSampleLib.filter((l) => l.folder === folder.id);
+    userSec.appendChild(buildUserFolder(folder, items));
+  });
+
+  // 根目录：作为可接收拖回的"根文件夹"
+  const rootItems = userSampleLib.filter((l) => !l.folder || !userSampleFolders.some((f) => f.id === l.folder));
+  userSec.appendChild(buildUserRoot(rootItems));
+  smLibrary.appendChild(userSec);
+
+  // —— 分区二：内置采样（按鼓组分文件夹，可折叠；异常不影响上方上传区） ——
+  try {
+    const builtinSec = document.createElement("div");
+    builtinSec.className = "sm-lib-section builtin";
+    const builtinHead = document.createElement("h4");
+    builtinHead.className = "sm-section-title";
+    builtinHead.textContent = t("smBuiltinSamples");
+    builtinSec.appendChild(builtinHead);
+    const groups = new Map(); // kit 名 -> 采样数组
+    getBuiltinSamples().forEach((bItem) => {
+      if (!groups.has(bItem.kit)) groups.set(bItem.kit, []);
+      groups.get(bItem.kit).push(bItem);
+    });
+    groups.forEach((items, kitName) => {
+      builtinSec.appendChild(buildBuiltinFolder(kitName, items));
+    });
+    smLibrary.appendChild(builtinSec);
+  } catch (err) {
+    console.error("内置采样区渲染失败:", err);
+  }
+
+  smLibrary.scrollTop = prevScroll;
+  updateUserPreviewButtons();
+}
+
+/* ---------- 用户采样文件夹 ---------- */
+
+function folderById(id) {
+  return userSampleFolders.find((f) => f.id === id) || null;
+}
+
+function smMarkFolderDirty() {
+  if (smSession) smMarkDirty();
+  else writeUserSamplesNow();
+}
+
+// 行内输入通用提交逻辑：Enter 直接提交（不经 blur，避免竞态），失焦提交，Esc 取消；
+// isComposing 守卫防止中文输入法按 Enter 确认候选词时误提交空值
+function attachInlineCommit(input, onCommit) {
+  let done = false;
+  const commit = () => {
+    if (done) return;
+    done = true;
+    onCommit(input.value.trim());
+  };
+  input.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.keyCode === 229) return; // IME 合成中：Enter 是确认候选词，不提交
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commit();
+    } else if (e.key === "Escape") {
+      done = true;
+      onCommit("");
+    }
+  });
+  input.addEventListener("blur", commit);
+}
+
+// 新建文件夹：标题栏按钮点击后行内输入
+function promptNewFolder(container) {
+  if (container.querySelector(".sm-folder-new-input")) return;
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "sm-input sm-folder-new-input";
+  input.placeholder = t("smFolderNamePrompt");
+  input.autocomplete = "off";
+  attachInlineCommit(input, (name) => {
+    if (name) {
+      userSampleFolders.push({ id: "uf" + (++userFolderCounter), name });
+      smMarkFolderDirty();
+    }
+    renderUserSampleList();
+  });
+  const title = container.querySelector(".sm-section-title");
+  if (title) title.insertAdjacentElement("afterend", input);
+  else container.insertBefore(input, container.firstChild);
+  // 延迟聚焦：等按钮 click 事件链结束，防止浏览器把焦点移回按钮导致立即 blur
+  setTimeout(() => input.focus(), 0);
+}
+
+// 行内重命名文件夹
+function startFolderRename(folderEl, labelEl, folder) {
+  if (folderEl.querySelector("input.sm-input")) return;
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "sm-input";
+  input.value = folder.name;
+  input.autocomplete = "off";
+  labelEl.style.display = "none";
+  folderEl.insertBefore(input, labelEl.nextSibling);
+  input.focus();
+  input.select();
+  attachInlineCommit(input, (name) => {
+    if (name && name !== folder.name) {
+      folder.name = name;
+      smMarkFolderDirty();
+    }
+    renderUserSampleList();
+  });
+}
+
+// 删除文件夹：其中的采样移回根目录
+async function deleteFolder(folder) {
+  const cnt = userSampleLib.filter((l) => l.folder === folder.id).length;
+  const ok = await openDialogModal({
+    title: t("tip"),
+    message: cnt
+      ? "确定删除文件夹「" + folder.name + "」吗？其中的 " + cnt + " 个采样将移回根目录。"
+      : "确定删除文件夹「" + folder.name + "」吗？",
+    type: "confirm",
+    confirmText: t("smDelete"),
+    confirmClass: "danger",
+  });
+  if (!ok) return;
+  userSampleLib.forEach((l) => { if (l.folder === folder.id) l.folder = ""; });
+  userSampleFolders = userSampleFolders.filter((f) => f.id !== folder.id);
+  smMarkFolderDirty();
+  renderUserSampleList();
+}
+
+// 把用户采样移动到某文件夹（'' = 根目录）
+function moveSampleToFolder(sampleId, folderId) {
+  const entry = libEntryById(sampleId);
+  if (!entry) return false;
+  const target = folderId && folderById(folderId) ? folderId : "";
+  if ((entry.folder || "") === target) return false;
+  entry.folder = target;
+  smMarkFolderDirty();
+  return true;
+}
+
+// 用户采样文件夹：可折叠 + 重命名 + 删除 + 接收采样拖入
+function buildUserFolder(folder, items) {
+  const el = document.createElement("details");
+  el.className = "sm-folder user-folder";
+  el.dataset.folderId = folder.id;
+
+  const summary = document.createElement("summary");
+  summary.className = "sm-folder-summary";
+  const icon = document.createElement("span");
+  icon.className = "sm-folder-icon";
+  icon.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  label.className = "sm-folder-label";
+  label.textContent = folder.name;
+  label.title = folder.name;
+  const count = document.createElement("span");
+  count.className = "sm-folder-count";
+  count.textContent = String(items.length);
+
+  const renameBtn = document.createElement("button");
+  renameBtn.type = "button";
+  renameBtn.className = "sm-folder-action";
+  renameBtn.textContent = "\u270E";
+  renameBtn.title = t("smRename");
+  renameBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    startFolderRename(summary, label, folder);
+  });
+
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "sm-folder-action danger";
+  delBtn.textContent = "\u00D7";
+  delBtn.title = t("smDelete");
+  delBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    deleteFolder(folder);
+  });
+
+  summary.append(icon, label, count, renameBtn, delBtn);
+
+  // 拖入采样 → 移入该文件夹
+  summary.addEventListener("dragover", (e) => {
+    if (!e.dataTransfer) return;
+    const types = Array.from(e.dataTransfer.types || []);
+    if (!types.includes("userfolder/move")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.dataTransfer.dropEffect = "move";
+    summary.classList.add("drop-target");
+  });
+  summary.addEventListener("dragleave", () => summary.classList.remove("drop-target"));
+  summary.addEventListener("drop", (e) => {
+    const sid = e.dataTransfer.getData("userfolder/move");
+    summary.classList.remove("drop-target");
+    if (!sid) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (moveSampleToFolder(sid, folder.id)) renderUserSampleList();
+  });
+
+  el.appendChild(summary);
+
+  const body = document.createElement("div");
+  body.className = "sm-folder-body";
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "sm-empty sm-folder-empty";
+    empty.textContent = "空文件夹，把采样拖进来";
+    body.appendChild(empty);
+  }
+  items.forEach((entry) => body.appendChild(buildUserSampleItem(entry)));
+  el.appendChild(body);
+  return el;
+}
+
+// 根目录容器：展示未分文件夹的采样，可接收拖回
+function buildUserRoot(items) {
+  const wrap = document.createElement("div");
+  wrap.className = "sm-user-root";
+  wrap.dataset.folderId = "";
+
+  const head = document.createElement("div");
+  head.className = "sm-user-root-head";
+  const label = document.createElement("span");
+  label.textContent = t("smRootFolder");
+  const count = document.createElement("span");
+  count.className = "sm-folder-count";
+  count.textContent = String(items.length);
+  head.append(label, count);
+
+  head.addEventListener("dragover", (e) => {
+    if (!e.dataTransfer) return;
+    const types = Array.from(e.dataTransfer.types || []);
+    if (!types.includes("userfolder/move")) return;
+    e.preventDefault();
+    head.classList.add("drop-target");
+  });
+  head.addEventListener("dragleave", () => head.classList.remove("drop-target"));
+  head.addEventListener("drop", (e) => {
+    const sid = e.dataTransfer.getData("userfolder/move");
+    head.classList.remove("drop-target");
+    if (!sid) return;
+    e.preventDefault();
+    if (moveSampleToFolder(sid, "")) renderUserSampleList();
+  });
+
+  wrap.appendChild(head);
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "sm-empty";
+    empty.textContent = t("smNoSamples");
+    wrap.appendChild(empty);
+  }
+  items.forEach((entry) => wrap.appendChild(buildUserSampleItem(entry)));
+  return wrap;
+}
+
+// 内置采样文件夹：按鼓组分组的可折叠容器（默认收起）
+function buildBuiltinFolder(kitName, items) {
+  const folder = document.createElement("details");
+  folder.className = "sm-folder";
+
+  const summary = document.createElement("summary");
+  summary.className = "sm-folder-summary";
+  const icon = document.createElement("span");
+  icon.className = "sm-folder-icon";
+  icon.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  label.className = "sm-folder-label";
+  label.textContent = kitDisplayName(kitName);
+  const count = document.createElement("span");
+  count.className = "sm-folder-count";
+  count.textContent = String(items.length);
+  summary.append(icon, label, count);
+  folder.appendChild(summary);
+
+  const body = document.createElement("div");
+  body.className = "sm-folder-body";
+  items.forEach((bItem) => body.appendChild(buildBuiltinSampleItem(bItem)));
+  folder.appendChild(body);
+  return folder;
+}
+
+// 内置鼓组文件夹标题：中文界面下显示中文名
+function kitDisplayName(kitName) {
+  if (currentLang === "zh" && typeof KIT_LABELS_ZH === "object" && KIT_LABELS_ZH[kitName]) {
+    return KIT_LABELS_ZH[kitName];
+  }
+  return kitName;
+}
+
+// 内置采样条目：试听 + 分配（通道/层级），无重命名与删除
+function buildBuiltinSampleItem(bItem) {
+  const kit = kits[currentKit];
+  const item = document.createElement("div");
+  item.className = "sm-item builtin";
+  item.draggable = true;
+  item.dataset.sampleUrl = bItem.url;
+  item.title = bItem.name + " · " + bItem.kit + " · 拖拽到右侧通道即可分配";
+  item.addEventListener("dragstart", (e) => {
+    try {
+      e.dataTransfer.setData("sample/id", bItem.url);
+      e.dataTransfer.effectAllowed = "copy";
+    } catch (err) {}
+    item.classList.add("dragging");
+  });
+  item.addEventListener("dragend", () => item.classList.remove("dragging"));
+
+  const play = document.createElement("button");
+  play.type = "button";
+  play.className = "sm-play";
+  play.dataset.id = bItem.url;
+  play.title = t("smPreview");
+  play.textContent = "\u25B6";
+  play.addEventListener("click", () => toggleBuiltinPreview(bItem, play));
+
+  const info = document.createElement("div");
+  info.className = "sm-info";
+  const name = document.createElement("span");
+  name.className = "sm-name";
+  name.textContent = bItem.name;
+  name.title = bItem.name;
+  const meta = document.createElement("span");
+  meta.className = "sm-meta";
+  meta.textContent = bItem.kit;
+  info.append(name, meta);
+
+  // 分配到通道 + 层级（与用户采样同一套交互）
+  const assignWrap = document.createElement("div");
+  assignWrap.className = "sm-assign";
+
+  const chSel = document.createElement("select");
+  chSel.className = "sm-cat";
+  chSel.setAttribute("aria-label", t("smAssignTo"));
+  const noneOpt = document.createElement("option");
+  noneOpt.value = "";
+  noneOpt.textContent = t("smUnassigned");
+  chSel.appendChild(noneOpt);
+  (kit ? getAllChannelsForKit(kit) : []).forEach((ch) => {
+    const opt = document.createElement("option");
+    opt.value = ch.key;
+    opt.textContent = channelDisplayName(ch) || ch.label || ch.key;
+    chSel.appendChild(opt);
+  });
+
+  const layerSel = document.createElement("select");
+  layerSel.className = "sm-layer";
+  layerSel.setAttribute("aria-label", "选择层级");
+  layerSel.hidden = true;
+
+  const assignment = kit ? findSampleAssignment(kit, bItem.url) : null;
+
+  const refreshLayerOptions = (channelKey, selectedIndex) => {
+    const access = kit ? channelSampleAccess(kit, channelKey) : null;
+    const len = access ? access.arr.length : 0;
+    layerSel.innerHTML = "";
+    for (let i = 0; i <= len; i += 1) {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = i < len ? "第 " + (i + 1) + " 层" : "新增第 " + (i + 1) + " 层";
+      layerSel.appendChild(opt);
+    }
+    const safe = Number.isInteger(selectedIndex) ? Math.min(selectedIndex, len) : len;
+    layerSel.value = String(Math.max(0, safe));
+  };
+
+  if (assignment) {
+    chSel.value = assignment.channelKey;
+    refreshLayerOptions(assignment.channelKey, assignment.index);
+    layerSel.hidden = false;
+  } else {
+    chSel.value = "";
+  }
+
+  const commitAssign = (layerIndex) => {
+    if (!kit || !chSel.value) return;
+    if (assignSampleToLayer(kit, chSel.value, bItem.url, layerIndex)) {
+      saveKits();
+      renderUserSampleList();
+      renderKitEditor(kit);
+    }
+  };
+
+  chSel.addEventListener("change", () => {
+    if (!kit) return;
+    if (!chSel.value) {
+      layerSel.hidden = true;
+      if (unassignSampleFromKit(kit, bItem.url)) {
+        saveKits();
+        renderUserSampleList();
+        renderKitEditor(kit);
+      }
+      return;
+    }
+    const access = channelSampleAccess(kit, chSel.value);
+    const curIdx = access ? access.arr.indexOf(bItem.url) : -1;
+    refreshLayerOptions(chSel.value, curIdx === -1 ? Number.MAX_SAFE_INTEGER : curIdx);
+    layerSel.hidden = false;
+    commitAssign(Number(layerSel.value));
+  });
+  layerSel.addEventListener("change", () => commitAssign(Number(layerSel.value)));
+
+  assignWrap.appendChild(chSel);
+  assignWrap.appendChild(layerSel);
+
+  item.append(play, info, assignWrap);
+  return item;
+}
+
+// 用户上传采样条目：试听 + 分配 + 重命名 + 删除
+function buildUserSampleItem(entry) {
+  const kit = kits[currentKit];
+  const item = document.createElement("div");
+  item.className = "sm-item" + (entry.missing ? " missing" : "");
+  item.draggable = true;
+  item.dataset.sampleId = entry.id;
+  item.title = entry.name + (entry.missing ? "（缺失，需重新上传）" : " · 拖到右侧通道分配，或拖到左侧文件夹归类");
+  // 拖拽：sample/id 供右侧鼓组编辑器分配；userfolder/move 供左侧文件夹归类
+  item.addEventListener("dragstart", (e) => {
+    try {
+      e.dataTransfer.setData("sample/id", entry.id);
+      e.dataTransfer.setData("userfolder/move", entry.id);
+      e.dataTransfer.effectAllowed = "copyMove";
+    } catch (err) {}
+    item.classList.add("dragging");
+  });
+  item.addEventListener("dragend", () => item.classList.remove("dragging"));
+
+  const play = document.createElement("button");
+  play.type = "button";
+  play.className = "sm-play";
+  play.dataset.id = entry.id;
+  play.title = t("smPreview");
+  play.textContent = "\u25B6";
+  play.addEventListener("click", () => toggleUserPreview(entry, play));
+
+  const info = document.createElement("div");
+  info.className = "sm-info";
+  const name = document.createElement("span");
+  name.className = "sm-name";
+  name.textContent = entry.name;
+  name.title = entry.name;
+  const meta = document.createElement("span");
+  meta.className = "sm-meta";
+  meta.textContent = entry.missing ? t("smMissing") : (entry.size / 1024).toFixed(0) + " KB";
+  info.append(name, meta);
+
+  // 分配到通道 + 层级：列出当前鼓组的所有通道；选定通道后再选择具体层级
+  const assignWrap = document.createElement("div");
+  assignWrap.className = "sm-assign";
+
+  const chSel = document.createElement("select");
+  chSel.className = "sm-cat";
+  chSel.setAttribute("aria-label", t("smAssignTo"));
+  const noneOpt = document.createElement("option");
+  noneOpt.value = "";
+  noneOpt.textContent = t("smUnassigned");
+  chSel.appendChild(noneOpt);
+
+  const kitChannels = kit ? getAllChannelsForKit(kit) : [];
+  kitChannels.forEach((ch) => {
+    const opt = document.createElement("option");
+    opt.value = ch.key;
+    opt.textContent = channelDisplayName(ch) || ch.label || ch.key;
+    chSel.appendChild(opt);
+  });
+  const newOpt = document.createElement("option");
+  newOpt.value = "__new__";
+  newOpt.textContent = t("smNewChannelOption");
+  chSel.appendChild(newOpt);
+
+  // 第二层：层级选择（选通道后出现）
+  const layerSel = document.createElement("select");
+  layerSel.className = "sm-layer";
+  layerSel.setAttribute("aria-label", "选择层级");
+  layerSel.hidden = true;
+
+  const assignment = kit ? findSampleAssignment(kit, entry.id) : null;
+
+  const refreshLayerOptions = (channelKey, selectedIndex) => {
+    const access = kit ? channelSampleAccess(kit, channelKey) : null;
+    const len = access ? access.arr.length : 0;
+    layerSel.innerHTML = "";
+    for (let i = 0; i <= len; i += 1) {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = i < len ? "第 " + (i + 1) + " 层" : "新增第 " + (i + 1) + " 层";
+      layerSel.appendChild(opt);
+    }
+    const safe = Number.isInteger(selectedIndex) ? Math.min(selectedIndex, len) : len;
+    layerSel.value = String(Math.max(0, safe));
+  };
+
+  if (assignment) {
+    chSel.value = assignment.channelKey;
+    refreshLayerOptions(assignment.channelKey, assignment.index);
+    layerSel.hidden = false;
+  } else {
+    chSel.value = "";
+  }
+
+  const commitAssign = (layerIndex) => {
+    if (!kit || !chSel.value || chSel.value === "__new__") return;
+    if (assignSampleToLayer(kit, chSel.value, entry.id, layerIndex)) {
+      saveKits();
+      renderUserSampleList();
+      renderKitEditor(kit);
+    }
+  };
+
+  chSel.addEventListener("change", () => {
+    if (chSel.value === "__new__") {
+      chSel.value = assignment ? assignment.channelKey : "";
+      // 行内输入新通道名
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "sm-input";
+      input.placeholder = t("smChannelNamePrompt");
+      chSel.parentNode.replaceChild(input, chSel);
+      input.focus();
+      input.select();
+      let newChannelDone = false;
+      const saveNewChannel = () => {
+        if (newChannelDone) return; // 防止 Enter + blur 重复触发
+        newChannelDone = true;
+        const chName = input.value.trim();
+        if (chName) {
+          const ch = addUserChannel(chName);
+          if (ch && kit) {
+            assignSampleToLayer(kit, ch.key, entry.id, null);
+            saveKits();
+          }
+        }
+        renderUserSampleList();
+        if (kit) renderKitEditor(kit);
+      };
+      input.addEventListener("blur", saveNewChannel);
+      input.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") saveNewChannel();
+      });
+      return;
+    }
+    if (!kit) return;
+    if (!chSel.value) {
+      // 取消分配
+      layerSel.hidden = true;
+      if (unassignSampleFromKit(kit, entry.id)) {
+        saveKits();
+        renderUserSampleList();
+        renderKitEditor(kit);
+      }
+      return;
+    }
+    // 默认层级：若该采样已在此通道，则停留在它当前所在的层；否则追加到末尾
+    const access = kit ? channelSampleAccess(kit, chSel.value) : null;
+    const curIdx = access ? access.arr.indexOf(entry.id) : -1;
+    refreshLayerOptions(chSel.value, curIdx === -1 ? Number.MAX_SAFE_INTEGER : curIdx);
+    layerSel.hidden = false;
+    commitAssign(Number(layerSel.value));
+  });
+
+  layerSel.addEventListener("change", () => {
+    commitAssign(Number(layerSel.value));
+  });
+
+  assignWrap.appendChild(chSel);
+  assignWrap.appendChild(layerSel);
+
+  // 行内重命名：直接输入新名字，Enter 或失焦即生效，无需弹窗确认
+  const renameInput = document.createElement("input");
+  renameInput.type = "text";
+  renameInput.className = "sm-input";
+  renameInput.placeholder = t("smRenamePlaceholder");
+  renameInput.autocomplete = "off";
+  renameInput.setAttribute("aria-label", t("smRename"));
+  renameInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commitUserRename(entry, renameInput);
+    } else if (e.key === "Escape") {
+      renameInput.value = "";
+      renameInput.blur();
+    }
+  });
+  renameInput.addEventListener("blur", () => commitUserRename(entry, renameInput, "sample"));
+
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "sm-btn danger";
+  del.textContent = "\u00D7";
+  del.title = t("smDelete");
+  del.addEventListener("click", async () => {
+    const ok = await openDialogModal({
+      title: t("tip"),
+      message: t("smDeleteConfirm"),
+      type: "confirm",
+      confirmText: t("smDelete"),
+      confirmClass: "danger",
+    });
+    if (ok) {
+      removeUserSample(entry.id);
+    }
+  });
+
+  item.append(play, info, assignWrap, renameInput, del);
+  return item;
+}
+
+
+// 提交行内重命名：非空且改名时写入并持久化，只更新名称文本，不重建列表以免打断其他交互
+function commitUserRename(entry, input, type = "sample") {
+  const val = input.value.trim();
+  if (!val) {
+    input.value = "";
+    return;
+  }
+  
+  if (type === "sample") {
+    // 重命名采样
+    if (val !== entry.name) {
+      entry.name = val;
+      persistUserSamples();
+      const item = input.closest(".sm-item");
+      const nameEl = item ? item.querySelector(".sm-name") : null;
+      if (nameEl) nameEl.textContent = val;
+      // 实时同步右侧鼓组编辑器中引用该采样的块名
+      syncSampleNameInKitEditor(entry.id, val);
+    }
+  } else if (type === "channel") {
+    // 重命名通道
+    const channel = userSampleChannels.find(ch => ch.key === entry);
+    if (channel && channel.label !== val) {
+      channel.label = val;
+      channel.labelZh = val;
+      persistUserSamples();
+      syncUserSamplesToKits();
+      renderUserChannels();
+      renderUserSampleList();
+    }
+  } else if (type === "kit") {
+    // 重命名鼓组
+    if (entry && kits[entry] && kits[entry].name !== val) {
+      const oldName = entry;
+      kits[val] = kits[oldName];
+      delete kits[oldName];
+      kits[val].name = val;
+      
+      // 更新当前套件引用
+      if (currentKit && currentKit.name === oldName) {
+        currentKit.name = val;
+        // 如果在当前鼓组tab，更新显示
+        if (!smTabCurrentKit?.hidden) {
+          renderCurrentKit();
+        }
+      }
+      
+      saveKits();
+      renderKits();
+      renderUserSampleList();
+      renderSampleChips(); // 同步主界面套件按钮
+    }
+  }
+  
+  input.value = "";
+}
+
+async function removeUserSample(id) {
+  const entry = userSampleLib.find((l) => l.id === id);
+  if (!entry) return;
+  userSampleLib = userSampleLib.filter((l) => l.id !== id);
+  // 从所有用户通道的层中移除该采样
+  userSampleChannels.forEach((c) => {
+    const i = c.samples.indexOf(id);
+    if (i !== -1) c.samples.splice(i, 1);
+  });
+  // 同时清理鼓组通道里对该采样的引用（含内置基础通道拖入的自定义层）
+  removeSampleIdFromKits(id);
+  // 会话内先记账，"保存"时才真正删除文件；"恢复默认"可完整还原
+  await smDeleteSampleBlob(id, entry.url);
+  if (entry.url && !smSession) URL.revokeObjectURL(entry.url);
+  persistUserSamples();
+  saveKits();
+  syncUserSamplesToKits();
+  renderUserSampleList();
+  renderUserChannels();
+  refreshUserSampleUI();
+  // 同步刷新鼓组编辑器（采样下拉与通道采样块）
+  try {
+    const k = kits[currentKit];
+    if (k && fullscreenSampleManager && !fullscreenSampleManager.hidden) renderKitEditor(k);
+  } catch (e) {}
+  setSmStatus(t("smRemoved"), false);
+}
+
+/* ---------- 状态提示 ---------- */
+function setSmStatus(msg, isErr) {
+  if (!smStatus) return;
+  smStatus.textContent = msg;
+  smStatus.classList.toggle("err", !!isErr);
+  clearTimeout(smStatusTimer);
+  if (msg) {
+    smStatusTimer = setTimeout(() => {
+      smStatus.textContent = "";
+      smStatus.classList.remove("err");
+    }, 3200);
+  }
+}
+
+/* ---------- 通道管理 ---------- */
+function addUserChannel(label) {
+  const trimmed = (label || "").trim();
+  if (!trimmed) return null;
+  if (userSampleChannels.some((c) => c.label === trimmed)) {
+    setSmStatus(t("smChannelNameExists"), true);
+    return null;
+  }
+  const ch = {
+    key: "uc" + (++userChannelCounter),
+    label: trimmed,
+    labelZh: trimmed,
+    samples: [],
+  };
+  userSampleChannels.push(ch);
+  persistUserSamples();
+  syncUserSamplesToKits();
+  renderUserChannels();
+  renderUserSampleList();
+  return ch;
+}
+
+function renameUserChannel(ch, input) {
+  const val = (input.value || "").trim();
+  if (!val) {
+    input.value = ch.label;
+    return;
+  }
+  if (val !== ch.label) {
+    if (userSampleChannels.some((c) => c !== ch && c.label === val)) {
+      setSmStatus(t("smChannelNameExists"), true);
+      input.value = ch.label;
+      return;
+    }
+    ch.label = val;
+    ch.labelZh = val;
+    persistUserSamples();
+    syncUserSamplesToKits();
+    renderUserSampleList();
+    refreshUserSampleUI();
+  } else {
+    input.value = ch.label;
+  }
+}
+
+async function deleteUserChannel(ch) {
+  const ok = await openDialogModal({
+    title: t("tip"),
+    message: t("smDeleteChannelConfirm"),
+    type: "confirm",
+    confirmText: t("smDelete"),
+    confirmClass: "danger",
+  });
+  if (ok) {
+    userSampleChannels = userSampleChannels.filter((c) => c !== ch);
+    persistUserSamples();
+    syncUserSamplesToKits();
+    renderUserChannels();
+    renderUserSampleList();
+    refreshUserSampleUI();
+    setSmStatus(t("smChannelDeleted"), false);
+  }
+}
+
+// 把采样分配到通道（移动语义：从原通道移除，加入目标通道；空 key 表示未分配）
+function assignSampleToChannel(entry, channelKey) {
+  userSampleChannels.forEach((c) => {
+    const i = c.samples.indexOf(entry.id);
+    if (i !== -1) c.samples.splice(i, 1);
+  });
+  let target = null;
+  if (channelKey) {
+    target = userSampleChannels.find((c) => c.key === channelKey) || null;
+    if (target && !target.samples.includes(entry.id)) target.samples.push(entry.id);
+  }
+  persistUserSamples();
+  syncUserSamplesToKits();
+  refreshUserSampleUI();
+  renderUserChannels();
+  setSmStatus(target ? t("smAssigned", { ch: target.label }) : "", false);
+}
+
+function removeLayerFromChannel(ch, id) {
+  const i = ch.samples.indexOf(id);
+  if (i !== -1) ch.samples.splice(i, 1);
+  persistUserSamples();
+  syncUserSamplesToKits();
+  renderUserChannels();
+  refreshUserSampleUI();
+}
+
+function addLayerToChannel(ch, id) {
+  if (!libEntryById(id)) return;
+  // 移动语义：先从其他通道移除
+  userSampleChannels.forEach((c) => {
+    if (c !== ch) {
+      const i = c.samples.indexOf(id);
+      if (i !== -1) c.samples.splice(i, 1);
+    }
+  });
+  if (!ch.samples.includes(id)) ch.samples.push(id);
+  persistUserSamples();
+  syncUserSamplesToKits();
+  renderUserChannels();
+  renderUserSampleList();
+  refreshUserSampleUI();
+}
+
+function renderUserChannels() {
+  if (!smChannels) return;
+  smChannels.innerHTML = "";
+  if (!userSampleChannels.length) {
+    const empty = document.createElement("p");
+    empty.className = "sm-empty";
+    empty.textContent = t("smNoChannels");
+    smChannels.appendChild(empty);
+    return;
+  }
+  userSampleChannels.forEach((ch) => {
+    const card = document.createElement("div");
+    card.className = "sm-channel";
+
+    const head = document.createElement("div");
+    head.className = "sm-channel-head";
+
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.className = "sm-channel-name";
+    nameInput.value = ch.label;
+    nameInput.placeholder = t("smChannelNamePrompt");
+    nameInput.autocomplete = "off";
+    nameInput.title = t("smChannelNamePrompt");
+    nameInput.setAttribute("aria-label", t("smChannelNamePrompt"));
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        nameInput.blur();
+      } else if (e.key === "Escape") {
+        nameInput.value = ch.label;
+        nameInput.blur();
+      }
+    });
+    nameInput.addEventListener("blur", () => commitUserRename(ch.key, nameInput, "channel"));
+
+    const delCh = document.createElement("button");
+    delCh.type = "button";
+    delCh.className = "sm-btn danger";
+    delCh.textContent = "\u00D7";
+    delCh.title = t("smDeleteChannel");
+    delCh.addEventListener("click", () => deleteUserChannel(ch));
+
+    head.append(nameInput, delCh);
+    card.appendChild(head);
+
+    const layers = document.createElement("div");
+    layers.className = "sm-channel-layers";
+
+    ch.samples.forEach((id, idx) => {
+      const entry = libEntryById(id);
+      if (!entry) return;
+      const chip = document.createElement("div");
+      chip.className = "sm-layer" + (entry.missing ? " missing" : "");
+      const order = document.createElement("span");
+      order.className = "sm-layer-order";
+      order.textContent = idx + 1;
+      const play = document.createElement("button");
+      play.type = "button";
+      play.className = "sm-play sm-layer-play";
+      play.dataset.id = entry.id;
+      play.textContent = "\u25B6";
+      play.title = t("smPreview");
+      play.addEventListener("click", () => toggleUserPreview(entry, play));
+      const name = document.createElement("span");
+      name.className = "sm-layer-name";
+      name.textContent = entry.name;
+      name.title = entry.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "sm-btn danger sm-layer-remove";
+      remove.textContent = "\u00D7";
+      remove.title = t("smRemoveLayer");
+      remove.addEventListener("click", () => removeLayerFromChannel(ch, entry.id));
+      chip.append(order, play, name, remove);
+      layers.appendChild(chip);
+    });
+
+    if (!ch.samples.length) {
+      const hint = document.createElement("p");
+      hint.className = "sm-channel-hint";
+      hint.textContent = t("smChannelEmpty");
+      layers.appendChild(hint);
+    }
+
+    const addRow = document.createElement("div");
+    addRow.className = "sm-channel-add";
+    const sel = document.createElement("select");
+    sel.className = "sm-cat";
+    const candidates = userSampleLib.filter((l) => !ch.samples.includes(l.id));
+    if (!candidates.length) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "\u2014 " + t("smNoSamples") + " \u2014";
+      sel.appendChild(opt);
+    } else {
+      candidates.forEach((l) => {
+        const opt = document.createElement("option");
+        opt.value = l.id;
+        opt.textContent = l.name + (l.missing ? " \uFF08" + t("smMissing") + "\uFF09" : "");
+        sel.appendChild(opt);
+      });
+    }
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "sm-btn";
+    addBtn.textContent = t("smAddLayer");
+    addBtn.addEventListener("click", () => {
+      const id = sel.value;
+      if (id) addLayerToChannel(ch, id);
+    });
+    addRow.append(sel, addBtn);
+    card.append(layers, addRow);
+    smChannels.appendChild(card);
+  });
+  updateUserPreviewButtons();
+}
+
+/* ---------- 鼓组管理 ---------- */
+function addKitInline() {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = t("smKitNamePrompt");
+  input.className = "sm-input";
+  
+  const card = document.createElement("div");
+  card.className = "sm-kit";
+  card.innerHTML = `
+    <div class="sm-kit-header">
+      <div class="sm-kit-info">
+        <div class="sm-kit-name">${input.outerHTML}</div>
+        <div class="sm-kit-meta">新建鼓组</div>
+      </div>
+      <div class="sm-kit-actions-row">
+        <button class="sm-kit-action" onclick="this.closest('.sm-kit').remove(); renderKits();">${t("cancel")}</button>
+        <button class="sm-kit-action" onclick="saveNewKit(this.closest('.sm-kit'))">${t("ok")}</button>
+      </div>
+    </div>
+  `;
+  
+  const kitsContainer = document.getElementById("smKits");
+  if (kitsContainer) {
+    kitsContainer.insertBefore(card, kitsContainer.firstChild);
+  }
+  input.focus();
+}
+
+function saveNewKit(card) {
+  const input = card.querySelector(".sm-kit-name input");
+  const name = (input.value || "").trim();
+  
+  if (!name) {
+    input.focus();
+    return;
+  }
+  
+  // 检查名称是否已存在
+  if (kits[name]) {
+    setSmStatus(t("smKitNameExists"), true);
+    input.focus();
+    return;
+  }
+  
+  // 创建新鼓组
+  const newKit = {
+    name: name,
+    labels: instruments.slice(), // 复制默认乐器标签
+    labelsZh: instruments.map(i => t(i)), // 中文标签
+    samples: {}, // 空采样对象
+    channels: {
+      user: [] // 用户通道
+    }
+  };
+  
+  kits[name] = newKit;
+  saveKits();
+  renderKits();
+  setSmStatus(t("smKitCreated"), false);
+}
+
+function cloneCurrentKit() {
+  if (!currentKit) {
+    setSmStatus(t("smNoCurrentKit"), true);
+    return;
+  }
+  
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = t("smKitNamePrompt");
+  input.className = "sm-input";
+  
+  const card = document.createElement("div");
+  card.className = "sm-kit";
+  card.innerHTML = `
+    <div class="sm-kit-header">
+      <div class="sm-kit-info">
+        <div class="sm-kit-name">${input.outerHTML}</div>
+        <div class="sm-kit-meta">克隆自: ${currentKit.name}</div>
+      </div>
+      <div class="sm-kit-actions-row">
+        <button class="sm-kit-action" onclick="this.closest('.sm-kit').remove(); renderKits();">${t("cancel")}</button>
+        <button class="sm-kit-action" onclick="saveClonedKit(this.closest('.sm-kit'))">${t("ok")}</button>
+      </div>
+    </div>
+  `;
+  
+  const kitsContainer = document.getElementById("smKits");
+  if (kitsContainer) {
+    kitsContainer.insertBefore(card, kitsContainer.firstChild);
+  }
+  input.focus();
+}
+
+function saveClonedKit(sourceKitName, card) {
+  const input = card.querySelector(".sm-kit-name input");
+  const name = (input.value || "").trim();
+  
+  if (!name) {
+    input.focus();
+    return;
+  }
+  
+  // 检查名称是否已存在
+  if (kits[name]) {
+    setSmStatus(t("smKitNameExists"), true);
+    input.focus();
+    return;
+  }
+  
+  // 深度克隆源鼓组
+  const clonedKit = JSON.parse(JSON.stringify(kits[sourceKitName]));
+  clonedKit.name = name;
+  
+  kits[name] = clonedKit;
+  saveKits();
+  renderKits();
+  setSmStatus(t("smKitCloned"), false);
+}
+
+function renameKit(kitName) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = kitName;
+  input.placeholder = t("smRenamePlaceholder");
+  input.className = "sm-input";
+  
+  const card = document.querySelector(`[data-kit-name="${kitName}"] .sm-kit-name`);
+  if (card) {
+    card.innerHTML = input.outerHTML;
+    input.focus();
+    input.select();
+    
+    input.addEventListener("blur", () => saveKitRename(kitName, input));
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        saveKitRename(kitName, input);
+      }
+    });
+  }
+}
+
+function saveKitRename(oldName, input) {
+  const newName = (input.value || "").trim();
+  
+  if (!newName || newName === oldName) {
+    renderKits();
+    return;
+  }
+  
+  if (kits[newName]) {
+    setSmStatus(t("smKitNameExists"), true);
+    renderKits();
+    return;
+  }
+  
+  // 重命名鼓组
+  kits[newName] = kits[oldName];
+  delete kits[oldName];
+  
+  // 更新当前套件引用
+  if (currentKit && currentKit.name === oldName) {
+    currentKit.name = newName;
+  }
+  
+  saveKits();
+  renderKits();
+  setSmStatus(t("smKitRenamed"), false);
+}
+
+function cloneKit(kitName) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = t("smKitNamePrompt");
+  input.className = "sm-input";
+  
+  const card = document.createElement("div");
+  card.className = "sm-kit";
+  card.innerHTML = `
+    <div class="sm-kit-header">
+      <div class="sm-kit-info">
+        <div class="sm-kit-name">${input.outerHTML}</div>
+        <div class="sm-kit-meta">克隆自: ${kitName}</div>
+      </div>
+      <div class="sm-kit-actions-row">
+        <button class="sm-kit-action" onclick="this.closest('.sm-kit').remove(); renderKits();">${t("cancel")}</button>
+        <button class="sm-kit-action" onclick="saveClonedKit('${kitName}', this.closest('.sm-kit'))">${t("ok")}</button>
+      </div>
+    </div>
+  `;
+  
+  const kitsContainer = document.getElementById("smKits");
+  if (kitsContainer) {
+    kitsContainer.insertBefore(card, kitsContainer.firstChild);
+  }
+  input.focus();
+}
+
+async function deleteKit(kitName) {
+  const ok = await openDialogModal({
+    title: t("tip"),
+    message: t("smDeleteKitConfirm"),
+    type: "confirm",
+    confirmText: t("smDelete"),
+    confirmClass: "danger",
+  });
+  if (!ok) return;
+  
+  delete kits[kitName];
+  
+  // 如果删除的是当前套件，切换到第一个套件
+  if (currentKit && currentKit.name === kitName) {
+    const kitNames = Object.keys(kits);
+    if (kitNames.length > 0) {
+      currentKit.name = kitNames[0];
+      loadKit(currentKit.name);
+    } else {
+      currentKit = null;
+    }
+  }
+  
+  saveKits();
+  renderKits();
+  setSmStatus(t("smKitDeleted"), false);
+}
+
+/* ---------- 当前鼓组管理 ---------- */
+function renderCurrentKit() {
+  if (!smCurrentKitName || !smKitChannelsContainer || !currentKit) return;
+  
+  // 更新鼓组名称
+  smCurrentKitName.value = currentKit.name;
+  
+  // 更新统计信息
+  const totalChannels = getAllChannelsForKit(currentKit).length;
+  const totalSamples = Object.values(currentKit.samples || {}).flat().length;
+  
+  document.getElementById("smKitChannelCount").textContent = `${totalChannels} ${t("smKitChannelCount")}`;
+  document.getElementById("smKitSampleCount").textContent = `${totalSamples} ${t("smKitSampleCount")}`;
+  
+  // 渲染通道列表
+  smKitChannelsContainer.innerHTML = "";
+  const channels = getAllChannelsForKit(currentKit);
+  
+  channels.forEach(channel => {
+    const channelCard = createKitChannelCard(channel);
+    smKitChannelsContainer.appendChild(channelCard);
+  });
+  
+  if (!channels.length) {
+    const empty = document.createElement("div");
+    empty.className = "sm-empty";
+    empty.textContent = t("smNoChannelsInKit");
+    smKitChannelsContainer.appendChild(empty);
+  }
+}
+
+function createKitChannelCard(channel) {
+  const card = document.createElement("div");
+  card.className = "sm-kit-channel";
+  card.dataset.channelKey = channel.key;
+  
+  // 通道头部
+  const header = document.createElement("div");
+  header.className = "sm-kit-channel-header";
+  
+  const info = document.createElement("div");
+  info.className = "sm-kit-channel-info";
+  
+  const nameContainer = document.createElement("div");
+  nameContainer.className = "sm-kit-channel-name";
+  
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.value = channel.label;
+  nameInput.placeholder = t("smRenamePlaceholder");
+  nameInput.addEventListener("blur", () => commitUserRename(channel.key, nameInput, "channel"));
+  nameInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      nameInput.blur();
+    }
+  });
+  
+  nameContainer.appendChild(nameInput);
+  info.appendChild(nameContainer);
+  
+  const meta = document.createElement("div");
+  meta.className = "sm-kit-channel-meta";
+  meta.textContent = `${channel.samples ? channel.samples.length : 0} ${t("smSamples")}`;
+  info.appendChild(meta);
+  
+  const actions = document.createElement("div");
+  actions.className = "sm-kit-channel-actions";
+  
+  const cloneBtn = document.createElement("button");
+  cloneBtn.className = "sm-kit-layer-action";
+  cloneBtn.textContent = t("smClone");
+  cloneBtn.title = t("smCloneChannel");
+  cloneBtn.addEventListener("click", () => cloneChannelInKit(channel.key));
+  
+  const deleteBtn = document.createElement("button");
+  deleteBtn.className = "sm-kit-layer-action danger";
+  deleteBtn.textContent = t("smDelete");
+  deleteBtn.title = t("smDeleteChannel");
+  deleteBtn.addEventListener("click", () => deleteChannelFromKit(channel.key));
+  
+  actions.appendChild(cloneBtn);
+  actions.appendChild(deleteBtn);
+  
+  header.appendChild(info);
+  header.appendChild(actions);
+  
+  // 通道层级控制
+  const layerControls = document.createElement("div");
+  layerControls.className = "sm-kit-layer-controls";
+  
+  const layerHeader = document.createElement("div");
+  layerHeader.className = "sm-kit-layer-header";
+  
+  const layerTitle = document.createElement("div");
+  layerTitle.className = "sm-kit-layer-title";
+  layerTitle.textContent = t("smChannelLayers");
+  
+  const layerCount = document.createElement("div");
+  layerCount.className = "sm-kit-layer-count";
+  
+  const layerCountInput = document.createElement("input");
+  layerCountInput.type = "number";
+  layerCountInput.value = channel.layers ? channel.layers.length : 1;
+  layerCountInput.min = "1";
+  layerCountInput.max = "10";
+  layerCountInput.addEventListener("change", (e) => updateChannelLayerCount(channel.key, parseInt(e.target.value)));
+  
+  const addLayerBtn = document.createElement("button");
+  addLayerBtn.className = "sm-kit-layer-add";
+  addLayerBtn.textContent = t("smAddLayer");
+  addLayerBtn.addEventListener("click", () => addLayerToChannel(channel.key));
+  
+  layerCount.appendChild(layerCountInput);
+  layerCount.appendChild(addLayerBtn);
+  
+  layerHeader.appendChild(layerTitle);
+  layerHeader.appendChild(layerCount);
+  
+  layerControls.appendChild(layerHeader);
+  
+  // 渲染层级
+  const layers = document.createElement("div");
+  layers.className = "sm-kit-layers";
+  
+  const layerCountValue = channel.layers ? channel.layers.length : 1;
+  for (let i = 0; i < layerCountValue; i++) {
+    const layer = channel.layers && channel.layers[i] || { samples: [] };
+    const layerCard = createKitLayerCard(channel.key, i, layer);
+    layers.appendChild(layerCard);
+  }
+  
+  layerControls.appendChild(layers);
+  
+  // 采样分配控制
+  const assignControls = document.createElement("div");
+  assignControls.className = "sm-kit-assign-controls";
+  
+  const assignHeader = document.createElement("div");
+  assignHeader.className = "sm-kit-assign-header";
+  assignHeader.textContent = t("smAssignSamplesToChannel");
+  assignControls.appendChild(assignHeader);
+  
+  const assignSelect = document.createElement("select");
+  assignSelect.className = "sm-kit-assign-select";
+  
+  // 添加未分配的采样选项
+  const unassignedSamples = getUnassignedSamples();
+  unassignedSamples.forEach(sample => {
+    const option = document.createElement("option");
+    option.value = sample.id;
+    option.textContent = sample.name;
+    assignSelect.appendChild(option);
+  });
+  
+  const assignBtn = document.createElement("button");
+  assignBtn.className = "sm-kit-assign-btn";
+  assignBtn.textContent = t("smAssignToLayer");
+  assignBtn.disabled = !unassignedSamples.length;
+  assignBtn.addEventListener("click", () => assignSampleToChannelLayer(channel.key, assignSelect.value));
+  
+  assignControls.appendChild(assignSelect);
+  assignControls.appendChild(assignBtn);
+  
+  // 未分配采样列表
+  if (unassignedSamples.length > 0) {
+    const unassignedSection = document.createElement("div");
+    unassignedSection.className = "sm-unassigned-samples";
+    
+    const unassignedTitle = document.createElement("div");
+    unassignedTitle.className = "sm-unassigned-samples-title";
+    unassignedTitle.textContent = t("smUnassignedSamples");
+    unassignedSection.appendChild(unassignedTitle);
+    
+    const unassignedList = document.createElement("div");
+    unassignedList.className = "sm-unassigned-samples-list";
+    
+    unassignedSamples.forEach(sample => {
+      const sampleItem = document.createElement("div");
+      sampleItem.className = "sm-unassigned-sample";
+      
+      const sampleName = document.createElement("div");
+      sampleName.className = "sm-unassigned-sample-name";
+      sampleName.textContent = sample.name;
+      
+      const assignSampleBtn = document.createElement("button");
+      assignSampleBtn.className = "sm-unassigned-sample-action";
+      assignSampleBtn.textContent = t("smAssignToChannel");
+      assignSampleBtn.addEventListener("click", () => assignSampleToChannel(sample.id, channel.key));
+      
+      sampleItem.appendChild(sampleName);
+      sampleItem.appendChild(assignSampleBtn);
+      unassignedList.appendChild(sampleItem);
+    });
+    
+    unassignedSection.appendChild(unassignedList);
+    assignControls.appendChild(unassignedSection);
+  }
+  
+  card.appendChild(header);
+  card.appendChild(layerControls);
+  card.appendChild(assignControls);
+  
+  return card;
+}
+
+function createKitLayerCard(channelKey, layerIndex, layer) {
+  const card = document.createElement("div");
+  card.className = "sm-kit-layer";
+  card.dataset.channelKey = channelKey;
+  card.dataset.layerIndex = layerIndex;
+  
+  const info = document.createElement("div");
+  info.className = "sm-kit-layer-info";
+  
+  const name = document.createElement("div");
+  name.className = "sm-kit-layer-name";
+  name.textContent = t("smLayer") + " " + (layerIndex + 1);
+  
+  const samples = document.createElement("div");
+  samples.className = "sm-kit-layer-samples";
+  samples.textContent = `${layer.samples ? layer.samples.length : 0} ${t("smSamples")}`;
+  
+  info.appendChild(name);
+  info.appendChild(samples);
+  
+  const actions = document.createElement("div");
+  actions.className = "sm-kit-layer-actions";
+  
+  const playBtn = document.createElement("button");
+  playBtn.className = "sm-kit-layer-action";
+  playBtn.textContent = t("smPreview");
+  playBtn.addEventListener("click", () => previewLayerSamples(channelKey, layerIndex));
+  
+  const deleteBtn = document.createElement("button");
+  deleteBtn.className = "sm-kit-layer-action danger";
+  deleteBtn.textContent = t("smDelete");
+  deleteBtn.addEventListener("click", () => deleteLayerFromChannel(channelKey, layerIndex));
+  
+  actions.appendChild(playBtn);
+  actions.appendChild(deleteBtn);
+  
+  card.appendChild(info);
+  card.appendChild(actions);
+  
+  return card;
+}
+
+function updateChannelLayerCount(channelKey, newCount) {
+  const channel = getAllChannelsForKit(currentKit).find(ch => ch.key === channelKey);
+  if (!channel) return;
+  
+  // 确保layers数组存在
+  if (!channel.layers) channel.layers = [];
+  
+  // 调整层级数量
+  if (newCount > channel.layers.length) {
+    // 添加新层级
+    for (let i = channel.layers.length; i < newCount; i++) {
+      channel.layers.push({ samples: [] });
+    }
+  } else {
+    // 删除多余层级
+    channel.layers = channel.layers.slice(0, newCount);
+  }
+  
+  saveKits();
+  renderCurrentKit();
+  setSmStatus(t("smLayerCountUpdated"), false);
+}
+
+function addLayerToChannel(channelKey) {
+  const channel = getAllChannelsForKit(currentKit).find(ch => ch.key === channelKey);
+  if (!channel) return;
+  
+  if (!channel.layers) channel.layers = [];
+  channel.layers.push({ samples: [] });
+  
+  saveKits();
+  renderCurrentKit();
+  setSmStatus(t("smLayerAdded"), false);
+}
+
+async function deleteLayerFromChannel(channelKey, layerIndex) {
+  const ok = await openDialogModal({
+    title: t("tip"),
+    message: t("smDeleteLayerConfirm"),
+    type: "confirm",
+    confirmText: t("smDelete"),
+    confirmClass: "danger",
+  });
+  if (!ok) return;
+  
+  const channel = getAllChannelsForKit(currentKit).find(ch => ch.key === channelKey);
+  if (!channel || !channel.layers) return;
+  
+  channel.layers.splice(layerIndex, 1);
+  saveKits();
+  renderCurrentKit();
+  setSmStatus(t("smLayerDeleted"), false);
+}
+
+function assignSampleToChannelLayer(channelKey, sampleId) {
+  if (!sampleId) return;
+  
+  const channel = getAllChannelsForKit(currentKit).find(ch => ch.key === channelKey);
+  if (!channel) return;
+  
+  // 确保layers数组存在
+  if (!channel.layers) channel.layers = [];
+  
+  // 将采样添加到第一个层级
+  if (!channel.layers[0]) channel.layers[0] = { samples: [] };
+  
+  if (!channel.layers[0].samples.includes(sampleId)) {
+    channel.layers[0].samples.push(sampleId);
+  }
+  
+  saveKits();
+  renderCurrentKit();
+  setSmStatus(t("smSampleAssignedToLayer"), false);
+}
+
+function cloneChannelInKit(channelKey) {
+  const channel = getAllChannelsForKit(currentKit).find(ch => ch.key === channelKey);
+  if (!channel) return;
+  
+  const newChannel = {
+    ...channel,
+    key: `${channel.key}-clone-${Date.now()}`,
+    label: `${channel.label} (克隆)`
+  };
+  
+  // 添加到当前鼓组
+  if (!currentKit.channels) currentKit.channels = {};
+  if (!currentKit.channels.user) currentKit.channels.user = [];
+  
+  currentKit.channels.user.push(newChannel);
+  
+  saveKits();
+  renderCurrentKit();
+  setSmStatus(t("smChannelClonedInKit"), false);
+}
+
+async function deleteChannelFromKit(channelKey) {
+  const ok = await openDialogModal({
+    title: t("tip"),
+    message: t("smDeleteChannelConfirm"),
+    type: "confirm",
+    confirmText: t("smDelete"),
+    confirmClass: "danger",
+  });
+  if (!ok) return;
+  
+  if (currentKit.channels && currentKit.channels.user) {
+    currentKit.channels.user = currentKit.channels.user.filter(ch => ch.key !== channelKey);
+  }
+  
+  saveKits();
+  renderCurrentKit();
+  setSmStatus(t("smChannelDeletedFromKit"), false);
+}
+
+function previewLayerSamples(channelKey, layerIndex) {
+  const channel = getAllChannelsForKit(currentKit).find(ch => ch.key === channelKey);
+  if (!channel || !channel.layers || !channel.layers[layerIndex]) return;
+  
+  const layer = channel.layers[layerIndex];
+  if (!layer.samples || layer.samples.length === 0) return;
+  
+  // 播放第一个采样作为预览
+  const sampleId = layer.samples[0];
+  const sample = libEntryById(sampleId);
+  if (sample && sample.url) {
+    previewAudioUrl(sample.url);
+  }
+}
+
+function renderSampleLibrary() {
+  // 统一复用完善的渲染器（试听/重命名/分配到用户通道 + 可拖拽）
+  renderUserSampleList();
+}
+
+function renderKitEditor(kit) {
+  if (!smKitEditor) return;
+  
+  // 创建鼓组编辑器工具栏
+  const toolbar = document.createElement("div");
+  toolbar.className = "sm-kit-editor-toolbar";
+  
+  const nameField = document.createElement("div");
+  nameField.className = "sm-kit-name-field";
+  
+  const nameLabel = document.createElement("label");
+  nameLabel.textContent = "鼓组名称";
+  
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.className = "sm-kit-name-input";
+  nameInput.value = kit.name;
+  nameInput.addEventListener("change", () => {
+    const newName = nameInput.value.trim();
+    if (!newName || newName === kit.name) {
+      nameInput.value = kit.name;
+      return;
+    }
+    if (kits[newName] && kits[newName] !== kit) {
+      nameInput.value = kit.name;
+      setSmStatus("已有同名鼓组，无法重命名", true);
+      return;
+    }
+    const oldName = kits[kit.name] === kit ? kit.name : Object.keys(kits).find((k) => kits[k] === kit);
+    if (!oldName) {
+      nameInput.value = kit.name;
+      return;
+    }
+    if (BUILTIN_KIT_NAMES.includes(oldName)) {
+      // 内置鼓组改名 = 另存为新鼓组，原内置鼓组保留（避免内置被"改名后消失"）
+      const copy = JSON.parse(JSON.stringify(kit));
+      copy.name = newName;
+      kits[newName] = copy;
+      kits[oldName] = JSON.parse(JSON.stringify(BUILTIN_KIT_SNAPSHOT[oldName]));
+      if (currentKit === oldName) currentKit = newName;
+      if (kitChannelAssignments[oldName]) {
+        kitChannelAssignments[newName] = kitChannelAssignments[oldName];
+      }
+      saveKits();
+      populateKitSelect();
+      renderSampleChips();
+      if (smKitSelect) smKitSelect.value = newName;
+      selectKit(newName);
+      setSmStatus(`已另存为新鼓组"${newName}"，内置"${oldName}"保留`, false);
+      return;
+    }
+    // 自定义鼓组：直接改名（移动键）
+    kits[newName] = kit;
+    delete kits[oldName];
+    kit.name = newName;
+    if (currentKit === oldName) currentKit = newName;
+    if (kitChannelAssignments[oldName]) {
+      kitChannelAssignments[newName] = kitChannelAssignments[oldName];
+      delete kitChannelAssignments[oldName];
+    }
+    saveKits();
+    populateKitSelect();
+    if (smKitSelect) smKitSelect.value = newName;
+    renderSampleChips(); // 同步主界面"Sample"套件按钮
+    renderKitEditor(kit);
+  });
+  
+  nameField.appendChild(nameLabel);
+  nameField.appendChild(nameInput);
+  
+  toolbar.appendChild(nameField);
+  
+  // 添加操作按钮
+  const actions = document.createElement("div");
+  actions.className = "sm-kit-actions";
+  
+  const addChannelBtn = document.createElement("button");
+  addChannelBtn.className = "sm-btn";
+  addChannelBtn.textContent = "新增通道";
+  addChannelBtn.addEventListener("click", () => addChannelToKit(kit));
+
+  const deleteKitBtn = document.createElement("button");
+  deleteKitBtn.className = "sm-btn danger";
+  deleteKitBtn.textContent = "删除鼓组";
+  deleteKitBtn.title = "删除当前鼓组";
+  deleteKitBtn.addEventListener("click", () => deleteKitFromEditor(kit));
+
+  const restoreBuiltinBtn = document.createElement("button");
+  restoreBuiltinBtn.className = "sm-btn";
+  restoreBuiltinBtn.textContent = "恢复内置鼓组";
+  restoreBuiltinBtn.title = "把出厂内置鼓组全部恢复回来";
+  restoreBuiltinBtn.addEventListener("click", restoreBuiltinKits);
+
+  actions.appendChild(addChannelBtn);
+  actions.appendChild(restoreBuiltinBtn);
+  actions.appendChild(deleteKitBtn);
+  toolbar.appendChild(actions);
+  
+  // 创建编辑器内容
+  const content = document.createElement("div");
+  content.className = "sm-kit-editor-content";
+  
+  // 渲染所有通道：自定义/附加通道置顶，方便新增后立即配置
+  const channels = getAllChannelsForKit(kit);
+  const ordered = [...channels.filter((ch) => ch.isExtra), ...channels.filter((ch) => !ch.isExtra)];
+  ordered.forEach(channel => {
+    content.appendChild(buildKitRow(kit, channel));
+  });
+  
+  // 添加新通道行
+  const addRow = document.createElement("div");
+  addRow.className = "sm-kit-row-add";
+  
+  const addSelect = document.createElement("select");
+  addSelect.innerHTML = `
+    <option value="">选择要添加的采样</option>
+    ${userSampleLib.filter(sample => 
+      !channels.some(ch => ch.samples.includes(sample.id))
+    ).map(sample => 
+      `<option value="${sample.id}">${sample.name}</option>`
+    ).join("")}
+  `;
+  
+  const addBtn = document.createElement("button");
+  addBtn.textContent = "添加到通道";
+  addBtn.addEventListener("click", () => {
+    const sampleId = addSelect.value;
+    if (!sampleId) return;
+    
+    // 添加到第一个通道
+    if (channels.length > 0) {
+      const firstChannel = channels[0];
+      if (!firstChannel.samples) firstChannel.samples = [];
+      firstChannel.samples.push(sampleId);
+      saveKits();
+      renderKitEditor(kit);
+    }
+  });
+  
+  addRow.appendChild(addSelect);
+  addRow.appendChild(addBtn);
+  
+  // 清空并重新渲染
+  smKitEditor.innerHTML = "";
+  smKitEditor.appendChild(toolbar);
+  smKitEditor.appendChild(content);
+  smKitEditor.appendChild(addRow);
+}
+
+function buildKitRow(kit, channel) {
+  const row = document.createElement("div");
+  row.className = "sm-kit-row";
+  
+  // 通道标签部分
+  const labelWrap = document.createElement("div");
+  labelWrap.className = "sm-kit-row-label";
+  
+  const header = document.createElement("div");
+  header.className = "sm-kit-row-header";
+  
+  const nameContainer = document.createElement("div");
+  nameContainer.className = "sm-kit-row-name";
+  
+  // 通道名：只保留一个输入框，按当前界面语言编辑对应名称
+  const isZh = typeof currentLang !== "undefined" && currentLang === "zh";
+  // 中文模式下没有自定义中文名时，回退到内置中文翻译
+  const currentName = isZh
+    ? (channel.labelZh || t(channel.label) || channel.label)
+    : (channel.label || channel.labelZh);
+
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.className = "sm-kit-row-name-input";
+  nameInput.value = currentName || channel.key;
+  nameInput.placeholder = isZh ? "通道名称" : "Channel name";
+  nameInput.addEventListener("change", () => {
+    const val = nameInput.value.trim() || channel.key;
+    if (channel.isExtra) {
+      const ch = findExtraChannel(kit, channel.key);
+      if (ch) {
+        if (isZh) {
+          ch.labelZh = val;
+          if (!ch.label || ch.label === ch.key) ch.label = val;
+        } else {
+          ch.label = val;
+          if (!ch.labelZh) ch.labelZh = val;
+        }
+      }
+      // 用户通道注入自 userSampleChannels，改名需回写源数据以免被下次同步覆盖
+      const uc = userSampleChannels.find((c) => c.key === channel.key);
+      if (uc) {
+        if (isZh) {
+          uc.labelZh = val;
+          if (!uc.label || uc.label === uc.key) uc.label = val;
+        } else {
+          uc.label = val;
+          if (!uc.labelZh) uc.labelZh = val;
+        }
+        persistUserSamples();
+      }
+    } else {
+      if (!Array.isArray(kit.labels)) kit.labels = [];
+      if (!Array.isArray(kit.labelsZh)) kit.labelsZh = [];
+      const idx = channel.rowIdx;
+      // 内置通道：只写当前语言字段，保留原始 key 以免影响 i18n 回退
+      if (isZh) {
+        kit.labelsZh[idx] = val;
+      } else {
+        kit.labels[idx] = val;
+        if (!kit.labelsZh[idx]) kit.labelsZh[idx] = val;
+      }
+    }
+    saveKits();
+    renderKitEditor(kit);
+  });
+
+  nameContainer.appendChild(nameInput);
+  
+  const actions = document.createElement("div");
+  actions.className = "sm-kit-row-actions";
+
+  // 仅附加通道（自定义/用户通道）可整行删除；内置基础通道不可删
+  if (channel.isExtra) {
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "sm-kit-row-action danger";
+    deleteBtn.textContent = "删除通道";
+    deleteBtn.addEventListener("click", async () => {
+      const ok = await openDialogModal({
+        title: t("tip"),
+        message: t("smDeleteChannelConfirm"),
+        type: "confirm",
+        confirmText: t("smDelete"),
+        confirmClass: "danger",
+      });
+      if (ok) {
+        deleteChannelFromKit(kit, channel.key);
+        renderKitEditor(kit);
+      }
+    });
+    actions.appendChild(deleteBtn);
+  }
+
+  header.appendChild(nameContainer);
+  header.appendChild(actions);
+  labelWrap.appendChild(header);
+  
+  // 采样显示部分
+  const samplesWrap = document.createElement("div");
+  samplesWrap.className = "sm-kit-row-samples";
+  samplesWrap.dataset.channelKey = channel.key;
+  
+  // 拖放：既接收左侧采样库的新采样，也支持通道/层级之间互相拖动
+  const clearDropMarks = () => {
+    samplesWrap.querySelectorAll(".drop-before, .drop-after").forEach((el) => {
+      el.classList.remove("drop-before", "drop-after");
+    });
+  };
+  samplesWrap.addEventListener("dragover", (e) => {
+    if (!e.dataTransfer) return;
+    const types = Array.from(e.dataTransfer.types || []);
+    if (!types.includes("sample/id") && !types.includes("sample/move")) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = types.includes("sample/move") ? "move" : "copy";
+    samplesWrap.classList.add("dragover");
+    // 显示插入位置指示
+    clearDropMarks();
+    const chips = Array.from(samplesWrap.querySelectorAll(":scope > .sm-kit-sample"));
+    const idx = computeDropIndex(samplesWrap, e);
+    if (idx >= chips.length) {
+      if (chips.length) chips[chips.length - 1].classList.add("drop-after");
+    } else if (chips[idx]) {
+      chips[idx].classList.add("drop-before");
+    }
+  });
+  samplesWrap.addEventListener("dragleave", (e) => {
+    if (samplesWrap.contains(e.relatedTarget)) return;
+    samplesWrap.classList.remove("dragover");
+    clearDropMarks();
+  });
+  samplesWrap.addEventListener("drop", (e) => {
+    e.preventDefault();
+    samplesWrap.classList.remove("dragover");
+    clearDropMarks();
+    const insertIndex = computeDropIndex(samplesWrap, e);
+    const moveRaw = e.dataTransfer.getData("sample/move");
+    const libId = e.dataTransfer.getData("sample/id");
+
+    if (moveRaw) {
+      let payload = null;
+      try { payload = JSON.parse(moveRaw); } catch (err) {}
+      if (payload && payload.ref && moveSampleRef(kit, payload.fromKey, payload.ref, channel.key, insertIndex)) {
+        saveKits();
+        refreshKitChannelBuffers(payload.fromKey, channel.key);
+        renderKitEditor(kit);
+      }
+      return;
+    }
+    if (libId) {
+      if (addLibrarySampleToChannel(kit, channel.key, libId, insertIndex)) {
+        saveKits();
+        refreshKitChannelBuffers(channel.key);
+        renderKitEditor(kit);
+      }
+    }
+  });
+  
+  // 渲染采样（内置项为 URL 字符串；用户拖入分配的项存 "usN" id）
+  const channelSamples = channel.samples || [];
+  channelSamples.forEach((ref, index) => {
+    const isUserLayer = typeof ref === "string" && /^us\d+$/.test(ref);
+    const url = isUserLayer ? resolveSampleRef(ref) : ref;
+    if (!url) return;
+
+    const chip = document.createElement("div");
+    chip.className = "sm-kit-sample" + (isUserLayer ? " user-layer" : "");
+    chip.draggable = true;
+    chip.dataset.sampleId = ref;
+
+    // 拖动该采样块 → 可移动到其他通道，或在本通道内改变层级顺序
+    chip.addEventListener("dragstart", (e) => {
+      try {
+        e.dataTransfer.setData(
+          "sample/move",
+          JSON.stringify({ ref, fromKey: channel.key })
+        );
+        e.dataTransfer.effectAllowed = "move";
+      } catch (err) {}
+      chip.classList.add("dragging");
+    });
+    chip.addEventListener("dragend", () => chip.classList.remove("dragging"));
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "sm-kit-sample-name";
+    nameEl.textContent = sampleRefName(ref);
+    nameEl.title = nameEl.textContent;
+
+    const slot = document.createElement("span");
+    slot.className = "sm-kit-sample-slot";
+    slot.textContent = isUserLayer ? "自定义·第" + (index + 1) + "层" : "第 " + (index + 1) + " 层";
+
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "sm-kit-sample-play";
+    play.textContent = "▶";
+    play.addEventListener("click", () => previewAudioUrl(url));
+
+    chip.appendChild(play);
+    chip.appendChild(nameEl);
+    chip.appendChild(slot);
+
+    // 仅用户拖入的层可单独移除，避免误删内置基础采样
+    if (isUserLayer) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "sm-kit-sample-play";
+      remove.textContent = "✕";
+      remove.title = "移除该采样层";
+      remove.addEventListener("click", () => {
+        if (removeChannelSample(kit, channel.key, ref)) {
+          saveKits();
+          refreshKitChannelBuffers(channel.key);
+          renderKitEditor(kit);
+        }
+      });
+      chip.appendChild(remove);
+    }
+
+    samplesWrap.appendChild(chip);
+  });
+  
+  row.appendChild(labelWrap);
+  row.appendChild(samplesWrap);
+  
+  return row;
+}
+
+function findExtraChannel(kit, key) {
+  if (!kit.channels) return null;
+  
+  for (const group of Object.keys(kit.channels)) {
+    const channel = kit.channels[group].find(ch => ch.key === key);
+    if (channel) return channel;
+  }
+  return null;
+}
+
+function addChannelToKit(kit) {
+  const group = "custom";
+  if (!kit.channels[group]) kit.channels[group] = [];
+  
+  let n = 1;
+  while (kit.channels[group].some((c) => c.key === "custom-" + n)) n++;
+  
+  // 放到组首：新通道排在编辑器最顶部，用户无需下滑即可配置
+  kit.channels[group].unshift({
+    key: "custom-" + n,
+    label: "新通道 " + n,
+    labelZh: "",
+    samples: []
+  });
+  
+  saveKits();
+  renderKitEditor(kit);
+  // 滚动编辑器到顶部，确保新通道可见
+  if (smKitEditor) {
+    smKitEditor.scrollTop = 0;
+    const content = smKitEditor.querySelector(".sm-kit-editor-content");
+    if (content) content.scrollTop = 0;
+  }
+}
+
+function deleteChannelFromKit(kit, channelKey) {
+  if (!kit.channels) return;
+  
+  for (const group of Object.keys(kit.channels)) {
+    kit.channels[group] = kit.channels[group].filter(ch => ch.key !== channelKey);
+  }
+  
+  saveKits();
+  renderKitEditor(kit);
+}
+
+/* ---------- 采样块的拖放（跨通道 / 改层级） ---------- */
+// 取某通道的采样数组：内置基础通道在 kit.samples[key]，附加通道在各 channels 分组里
+function getKitChannelSamples(kit, key) {
+  if (kit && kit.samples && Array.isArray(kit.samples[key])) return kit.samples[key];
+  if (kit && kit.channels) {
+    for (const list of Object.values(kit.channels)) {
+      const ch = (list || []).find((c) => c.key === key);
+      if (ch) {
+        if (!Array.isArray(ch.samples)) ch.samples = [];
+        return ch.samples;
+      }
+    }
+  }
+  return null;
+}
+
+function userChannelByKey(key) {
+  return userSampleChannels.find((c) => c.key === key) || null;
+}
+
+// 某通道"可写"的采样数组：用户通道以 userSampleChannels 为源数据，其余写当前鼓组
+function channelSampleAccess(kit, key) {
+  const uc = userChannelByKey(key);
+  if (uc) {
+    if (!Array.isArray(uc.samples)) uc.samples = [];
+    return { arr: uc.samples, uc };
+  }
+  const arr = getKitChannelSamples(kit, key);
+  return arr ? { arr, uc: null } : null;
+}
+
+// 查询某采样在当前鼓组中被分配到哪个通道的第几层
+function findSampleAssignment(kit, sampleId) {
+  const channels = getAllChannelsForKit(kit || {});
+  for (const ch of channels) {
+    const access = channelSampleAccess(kit, ch.key);
+    if (!access) continue;
+    const i = access.arr.indexOf(sampleId);
+    if (i !== -1) return { channelKey: ch.key, index: i };
+  }
+  return null;
+}
+
+// 把采样分配到通道的第 layerIndex 层（0 基 = 最终所处的层；越界则追加）
+function assignSampleToLayer(kit, channelKey, sampleId, layerIndex) {
+  const access = channelSampleAccess(kit, channelKey);
+  if (!access) return false;
+  const { arr, uc } = access;
+  const cur = arr.indexOf(sampleId);
+  if (cur !== -1) {
+    // 已存在：layerIndex 表示"最终落在第几层"，直接按最终下标插入
+    const target = Math.min(
+      Number.isInteger(layerIndex) ? layerIndex : arr.length - 1,
+      arr.length - 1
+    );
+    if (target === cur) return false;
+    arr.splice(cur, 1);
+    arr.splice(target, 0, sampleId);
+  } else {
+    const idx = Math.min(Number.isInteger(layerIndex) ? layerIndex : arr.length, arr.length);
+    arr.splice(idx, 0, sampleId);
+  }
+  if (uc) {
+    persistUserSamples();
+    syncUserSamplesToKits();
+  }
+  return true;
+}
+
+// 取消某采样在当前鼓组中的所有分配
+function unassignSampleFromKit(kit, sampleId) {
+  let changed = false;
+  getAllChannelsForKit(kit || {}).forEach((ch) => {
+    const access = channelSampleAccess(kit, ch.key);
+    if (!access) return;
+    const i = access.arr.indexOf(sampleId);
+    if (i !== -1) {
+      access.arr.splice(i, 1);
+      if (access.uc) persistUserSamples();
+      changed = true;
+    }
+  });
+  if (changed) syncUserSamplesToKits();
+  return changed;
+}
+
+// 计算插入位置：按指针 X 与各采样块中点比较
+function computeDropIndex(container, e) {
+  const chips = Array.from(container.querySelectorAll(":scope > .sm-kit-sample"));
+  for (let i = 0; i < chips.length; i++) {
+    const r = chips[i].getBoundingClientRect();
+    if (e.clientX < r.left + r.width / 2) return i;
+  }
+  return chips.length;
+}
+
+// 把一个采样引用从来源通道移动到目标通道的指定层级位置
+function moveSampleRef(kit, fromKey, ref, toKey, insertIndex) {
+  const from = channelSampleAccess(kit, fromKey);
+  const to = channelSampleAccess(kit, toKey);
+  if (!from || !to) return false;
+  const i = from.arr.indexOf(ref);
+  if (i === -1) return false;
+
+  let idx = Number.isInteger(insertIndex) ? insertIndex : to.arr.length;
+  if (from.arr === to.arr && i < idx) idx -= 1; // 同一数组内前移时补偿下标
+  from.arr.splice(i, 1);
+  idx = Math.max(0, Math.min(idx, to.arr.length));
+  if (from.arr === to.arr && idx === i) {
+    from.arr.splice(i, 0, ref); // 位置未变，原样放回
+    return false;
+  }
+  to.arr.splice(idx, 0, ref);
+  if (from.uc || to.uc) {
+    persistUserSamples();
+    syncUserSamplesToKits();
+  }
+  return true;
+}
+
+// 从左侧采样库拖入：把用户采样作为该通道的一层插入到指定位置
+function addLibrarySampleToChannel(kit, channelKey, sampleId, insertIndex) {
+  const access = channelSampleAccess(kit, channelKey);
+  if (!access) return false;
+  const { arr, uc } = access;
+  if (arr.includes(sampleId)) return false;
+  const idx = Number.isInteger(insertIndex) ? Math.min(insertIndex, arr.length) : arr.length;
+  arr.splice(idx, 0, sampleId);
+  if (uc) {
+    persistUserSamples();
+    syncUserSamplesToKits();
+  }
+  return true;
+}
+
+// 移除通道中的某一层
+function removeChannelSample(kit, channelKey, ref) {
+  const access = channelSampleAccess(kit, channelKey);
+  if (!access) return false;
+  const i = access.arr.indexOf(ref);
+  if (i === -1) return false;
+  access.arr.splice(i, 1);
+  if (access.uc) {
+    persistUserSamples();
+    syncUserSamplesToKits();
+  }
+  return true;
+}
+
+// 移动后清掉相关通道的音频缓存，回到鼓机时重新加载
+function refreshKitChannelBuffers(...keys) {
+  try {
+    keys.forEach((k) => {
+      if (k && sampleBuffers[k]) delete sampleBuffers[k];
+    });
+  } catch (e) {}
+}
+
+function renderKits() {
+  if (!smKits) return;
+  smKits.innerHTML = "";
+  
+  const kitNames = Object.keys(kits);
+  if (!kitNames.length) {
+    const empty = document.createElement("p");
+    empty.className = "sm-empty";
+    empty.textContent = t("smNoKits");
+    smKits.appendChild(empty);
+    return;
+  }
+  
+  kitNames.forEach(kitName => {
+    const kit = kits[kitName];
+    const card = document.createElement("div");
+    card.className = "sm-kit";
+    card.dataset.kitName = kitName;
+    
+    const isCurrentKit = currentKit && currentKit.name === kitName;
+    
+    card.innerHTML = `
+      <div class="sm-kit-header">
+        <div class="sm-kit-info">
+          <div class="sm-kit-name">${kitName}</div>
+          <div class="sm-kit-meta">
+            ${isCurrentKit ? "当前鼓组" : ""}
+            ${kit.channels?.user?.length ? `• ${kit.channels.user.length} 用户通道` : ""}
+          </div>
+        </div>
+        <div class="sm-kit-actions-row">
+          <button class="sm-kit-action" onclick="renameKit('${kitName}')" title="${t("smRenameKit")}">${t("smRename")}</button>
+          <button class="sm-kit-action" onclick="cloneKit('${kitName}')" title="${t("smCloneKit")}">${t("smClone")}</button>
+          ${kitName !== "default" ? `<button class="sm-kit-action danger" onclick="deleteKit('${kitName}')" title="${t("smDeleteKit")}">${t("smDelete")}</button>` : ""}
+        </div>
+      </div>
+      <div class="sm-kit-channels">
+        ${renderKitChannels(kit)}
+      </div>
+      <div class="sm-kit-assign-controls">
+        <select class="sm-kit-select" id="assignSelect-${kitName}">
+          <option value="">选择采样分配到通道</option>
+          ${renderChannelOptions(kit)}
+        </select>
+        <button class="sm-kit-assign-btn" onclick="assignSampleToKit('${kitName}')" ${!getUnassignedSamples().length ? "disabled" : ""}>
+          ${t("smAssignToChannel")}
+        </button>
+      </div>
+    `;
+    
+    smKits.appendChild(card);
+  });
+}
+
+function renderKitChannels(kit) {
+  if (!kit.channels || !Object.keys(kit.channels).length) {
+    return `<p class="sm-kit-empty">${t("smNoKitChannels")}</p>`;
+  }
+  
+  let html = "";
+  Object.entries(kit.channels).forEach(([groupName, channels]) => {
+    channels.forEach(channel => {
+      const sampleCount = channel.samples ? channel.samples.length : 0;
+      html += `
+        <div class="sm-kit-channel">
+          <div>
+            <div class="sm-kit-channel-name">${channel.label || channel.key}</div>
+            <div class="sm-kit-channel-samples">${sampleCount} 个采样</div>
+          </div>
+          <div class="sm-kit-channel-actions">
+            <button class="sm-kit-action" onclick="renameKitChannel('${groupName}', '${channel.key}')" title="${t("smRenameChannel")}">${t("smRename")}</button>
+            <button class="sm-kit-action" onclick="cloneKitChannel('${groupName}', '${channel.key}')" title="${t("smCloneChannel")}">${t("smClone")}</button>
+          </div>
+        </div>
+      `;
+    });
+  });
+  return html;
+}
+
+function renderChannelOptions(kit) {
+  const channels = getAllChannelsForKit(kit);
+  return channels.map(ch => 
+    `<option value="${ch.key}">${ch.label}</option>`
+  ).join("");
+}
+
+function getUnassignedSamples() {
+  return userSampleLib.filter(entry => !userSampleChannels.some(ch => ch.samples.includes(entry.id)));
+}
+
+function assignSampleToKit(kitName) {
+  const select = document.getElementById(`assignSelect-${kitName}`);
+  const channelKey = select.value;
+  
+  if (!channelKey) {
+    setSmStatus(t("smSelectChannel"), true);
+    return;
+  }
+  
+  const unassignedSamples = getUnassignedSamples();
+  if (!unassignedSamples.length) {
+    setSmStatus(t("smNoUnassignedSamples"), true);
+    return;
+  }
+  
+  // 简化实现：分配第一个未分配的采样到指定通道
+  const sample = unassignedSamples[0];
+  assignSampleToChannel(sample.id, channelKey);
+  
+  // 更新选择框
+  select.value = "";
+  
+  // 重新渲染
+  renderKits();
+  renderUserSampleList();
+  setSmStatus(t("smSampleAssigned"), false);
+}
+
+function renameKitChannel(groupName, channelKey) {
+  const channel = kits[currentKit.name].channels[groupName].find(ch => ch.key === channelKey);
+  if (!channel) return;
+  
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = channel.label;
+  input.placeholder = t("smRenamePlaceholder");
+  input.className = "sm-input";
+  
+  const card = document.querySelector(`[data-kit-name="${currentKit.name}"] .sm-kit-channel[data-channel-key="${channelKey}"] .sm-kit-channel-name`);
+  if (card) {
+    card.innerHTML = input.outerHTML;
+    input.focus();
+    input.select();
+    
+    input.addEventListener("blur", () => saveKitChannelRename(groupName, channelKey, input));
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        saveKitChannelRename(groupName, channelKey, input);
+      }
+    });
+  }
+}
+
+function saveKitChannelRename(groupName, channelKey, input) {
+  const newName = (input.value || "").trim();
+  
+  if (!newName) {
+    renderKits();
+    return;
+  }
+  
+  const channel = kits[currentKit.name].channels[groupName].find(ch => ch.key === channelKey);
+  if (channel) {
+    channel.label = newName;
+    saveKits();
+    renderKits();
+    setSmStatus(t("smChannelRenamed"), false);
+  }
+}
+
+function cloneKitChannel(groupName, channelKey) {
+  const kit = kits[currentKit.name];
+  const originalChannel = kit.channels[groupName].find(ch => ch.key === channelKey);
+  if (!originalChannel) return;
+  
+  const newChannel = {
+    ...originalChannel,
+    key: `${channelKey}-clone-${Date.now()}`,
+    label: `${originalChannel.label} (克隆)`
+  };
+  
+  if (!kit.channels[groupName]) {
+    kit.channels[groupName] = [];
+  }
+  
+  kit.channels[groupName].push(newChannel);
+  saveKits();
+  renderKits();
+  setSmStatus(t("smChannelCloned"), false);
+}
+
+function addUserChannelInline() {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = t("smChannelNamePrompt");
+  input.className = "sm-input";
+  
+  const card = document.createElement("div");
+  card.className = "sm-channel";
+  card.innerHTML = `
+    <div class="sm-channel-head">
+      <div class="sm-channel-name">${input.outerHTML}</div>
+      <div class="sm-channel-actions">
+        <button class="sm-btn" onclick="this.closest('.sm-channel').remove(); renderUserChannels();">${t("cancel")}</button>
+        <button class="sm-btn" onclick="saveNewChannel(this.closest('.sm-channel'))">${t("ok")}</button>
+      </div>
+    </div>
+  `;
+  
+  const channelsContainer = document.getElementById("smChannels");
+  if (channelsContainer) {
+    channelsContainer.insertBefore(card, channelsContainer.firstChild);
+  }
+  input.focus();
+}
+
+function saveNewChannel(card) {
+  const input = card.querySelector(".sm-channel-name input");
+  const name = (input.value || "").trim();
+  
+  if (!name) {
+    input.focus();
+    return;
+  }
+  
+  if (addUserChannel(name)) {
+    renderUserChannels();
+    setSmStatus(t("smChannelCreated"), false);
+  }
+}
+
+// 重建通道选择下拉框
+function rebuildChannelSelect(select, entry) {
+  select.innerHTML = "";
+  
+  // 添加用户通道选项
+  userSampleChannels.forEach((ch) => {
+    const opt = document.createElement("option");
+    opt.value = ch.key;
+    opt.textContent = ch.label;
+    if (ch.samples.includes(entry.id)) {
+      opt.selected = true;
+    }
+    select.appendChild(opt);
+  });
+  
+  // 添加新建通道选项
+  const newOpt = document.createElement("option");
+  newOpt.value = "__new__";
+  newOpt.textContent = t("smNewChannelOption");
+  select.appendChild(newOpt);
+  
+  const currentCh = userSampleChannels.find((c) => c.samples.includes(entry.id));
+  select.value = currentCh ? currentCh.key : "";
+  
+  // 重新添加事件监听器
+  select.addEventListener("change", () => {
+    if (select.value === "__new__") {
+      select.value = currentCh ? currentCh.key : "";
+      // 创建行内输入框
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "sm-input";
+      input.placeholder = t("smChannelNamePrompt");
+      
+      // 替换下拉框为输入框
+      select.parentNode.replaceChild(input, select);
+      input.focus();
+      input.select();
+      
+      const saveNewChannel = () => {
+        const chName = input.value.trim();
+        if (chName) {
+          addUserChannel(chName);
+          const ch = userSampleChannels.find((c) => c.label === chName);
+          if (ch) assignSampleToChannel(entry, ch.key);
+        }
+        // 恢复下拉框
+        const newSelect = document.createElement("select");
+        newSelect.className = "sm-chip-select";
+        rebuildChannelSelect(newSelect, entry);
+        input.parentNode.replaceChild(newSelect, input);
+      };
+      
+      input.addEventListener("blur", saveNewChannel);
+      input.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          saveNewChannel();
+        }
+      });
+      return;
+    }
+    assignSampleToChannel(entry, select.value);
+  });
+}
+
+// 新增的鼓组管理函数
+function editCurrentKitName() {
+  if (!currentKit || !smCurrentKitName) return;
+  
+  smCurrentKitName.readOnly = false;
+  smCurrentKitName.classList.add("editable");
+  smCurrentKitName.focus();
+  smCurrentKitName.select();
+  
+  const saveName = () => {
+    const newName = smCurrentKitName.value.trim();
+    if (newName && newName !== currentKit.name) {
+      commitUserRename(currentKit.name, smCurrentKitName, "kit");
+    } else {
+      smCurrentKitName.value = currentKit.name;
+    }
+    smCurrentKitName.readOnly = true;
+    smCurrentKitName.classList.remove("editable");
+  };
+  
+  smCurrentKitName.addEventListener("blur", saveName);
+  smCurrentKitName.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      saveName();
+    }
+  });
+}
+
+function addChannelToCurrentKit() {
+  if (!currentKit) return;
+  
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = t("smChannelNamePrompt");
+  input.className = "sm-input";
+  
+  const card = document.createElement("div");
+  card.className = "sm-channel";
+  card.innerHTML = `
+    <div class="sm-channel-head">
+      <div class="sm-channel-name">${input.outerHTML}</div>
+      <div class="sm-channel-actions">
+        <button class="sm-btn" onclick="this.closest('.sm-channel').remove(); renderCurrentKit();">${t("cancel")}</button>
+        <button class="sm-btn" onclick="saveNewKitChannel(this.closest('.sm-channel'))">${t("ok")}</button>
+      </div>
+    </div>
+  `;
+  
+  const container = document.getElementById("smKitChannelsContainer");
+  if (container) {
+    container.insertBefore(card, container.firstChild);
+  }
+  input.focus();
+}
+
+function saveNewKitChannel(card) {
+  const input = card.querySelector(".sm-channel-name input");
+  const name = (input.value || "").trim();
+  
+  if (!name) {
+    input.focus();
+    return;
+  }
+  
+  // 创建新通道
+  const newChannel = {
+    key: "uc" + (++userChannelCounter),
+    label: name,
+    labelZh: name,
+    samples: [],
+    layers: [{ samples: [] }] // 默认一个层级
+  };
+  
+  // 添加到当前鼓组
+  if (!currentKit.channels) currentKit.channels = {};
+  if (!currentKit.channels.user) currentKit.channels.user = [];
+  
+  currentKit.channels.user.push(newChannel);
+  
+  saveKits();
+  renderCurrentKit();
+  setSmStatus(t("smChannelCreated"), false);
+}
+
+// 全局函数声明，供HTML内联事件使用
+window.saveNewKit = saveNewKit;
+window.saveClonedKit = saveClonedKit;
+window.renderKits = renderKits;
+window.renameKit = renameKit;
+window.cloneKit = cloneKit;
+window.deleteKit = deleteKit;
+window.assignSampleToKit = assignSampleToKit;
+window.renameKitChannel = renameKitChannel;
+window.cloneKitChannel = cloneKitChannel;
+window.saveKitChannelRename = saveKitChannelRename;
+window.editCurrentKitName = editCurrentKitName;
+window.addChannelToCurrentKit = addChannelToCurrentKit;
+
+/* ---------- Tab 切换 ---------- */
+// 现在使用左右分栏布局，不需要tabs切换
+function initializeKitEditor() {
+  // 初始化鼓组选择器
+  populateKitSelect();
+  
+  // 鼓组选择器事件
+  if (smKitSelect) {
+    smKitSelect.addEventListener("change", (e) => {
+      const kitName = e.target.value;
+      if (kitName) {
+        selectKit(kitName);
+      } else {
+        showEmptyKitEditor();
+      }
+    });
+  }
+  
+  // 新建鼓组按钮
+  if (smNewKitBtn) {
+    smNewKitBtn.addEventListener("click", createNewKit);
+  }
+  
+  // 克隆内置鼓组按钮
+  if (smCloneKitBtn) {
+    smCloneKitBtn.addEventListener("click", cloneBuiltInKit);
+  }
+  
+  // 清理未分配采样按钮
+  if (smCleanupLibraryBtn) {
+    smCleanupLibraryBtn.addEventListener("click", cleanupUnassignedSamples);
+  }
+}
+
+function populateKitSelect() {
+  if (!smKitSelect) return;
+  // 只放真实鼓组；"选择鼓组"改为静态标题，不作为可选项
+  const prev = smKitSelect.value;
+  smKitSelect.innerHTML = "";
+  Object.keys(kits).forEach(kitName => {
+    const option = document.createElement("option");
+    option.value = kitName;
+    option.textContent = kitName;
+    smKitSelect.appendChild(option);
+  });
+  if (prev && kits[prev]) smKitSelect.value = prev;
+}
+
+function selectKit(kitName) {
+  const kit = kits[kitName] || window.FOURFOUR_PRESETS.kits[kitName];
+  if (!kit) return;
+  // 内置鼓组 preset 常缺少 name 字段，用其键名兜底
+  if (!kit.name) kit.name = kitName;
+  renderKitEditor(kit);
+}
+
+function showEmptyKitEditor() {
+  if (!smKitEditor) return;
+  smKitEditor.innerHTML = `
+    <div class="sm-empty" data-i18n="smSelectKit">请选择一个鼓组开始编辑</div>
+  `;
+}
+
+// 在编辑器顶部挂一个行内小表单（无弹窗），用于新建/克隆鼓组命名
+function mountKitForm(opts) {
+  if (!smKitEditor) return;
+  const form = document.createElement("div");
+  form.className = "sm-inline-form";
+  let inner = "";
+  if (opts.select) {
+    inner += `<select class="sm-inline-select">${opts.options || ""}</select>`;
+  }
+  inner += `<input type="text" class="sm-inline-input" placeholder="${opts.placeholder || ""}" maxlength="40" autocomplete="off">`;
+  inner += `<button type="button" class="sm-btn ok">${opts.okText || "确定"}</button>`;
+  inner += `<button type="button" class="sm-btn cancel">取消</button>`;
+  form.innerHTML = inner;
+  const input = form.querySelector(".sm-inline-input");
+  const sel = form.querySelector(".sm-inline-select");
+  const finish = (confirmed) => {
+    if (!confirmed) { form.remove(); return; }
+    const name = (input.value || "").trim();
+    const keep = opts.onOk ? opts.onOk(name, sel ? sel.value : null) : false;
+    if (keep !== false) form.remove();
+  };
+  form.querySelector(".ok").addEventListener("click", () => finish(true));
+  form.querySelector(".cancel").addEventListener("click", () => finish(false));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); finish(true); }
+    else if (e.key === "Escape") finish(false);
+  });
+  smKitEditor.prepend(form);
+  input.focus();
+}
+
+// 删除当前鼓组（至少保留一个；改动仍遵循"保存"才落盘）
+async function deleteKitFromEditor(kit) {
+  const names = Object.keys(kits);
+  const key = kits[kit.name] === kit ? kit.name : names.find((n) => kits[n] === kit);
+  if (!key) return;
+  if (names.length <= 1) {
+    setSmStatus("至少需要保留一个鼓组", true);
+    return;
+  }
+  const ok = await openDialogModal({
+    title: "删除鼓组",
+    message: `确定要删除鼓组"${key}"吗？该操作不可撤销。`,
+    type: "confirm",
+    confirmText: "删除",
+    confirmClass: "danger",
+  });
+  if (ok !== true) return;
+
+  // 内置鼓组：记录删除，避免刷新后又被工厂快照恢复
+  if (BUILTIN_KIT_NAMES.includes(key) && !smDeletedBuiltins.includes(key)) {
+    smDeletedBuiltins.push(key);
+  }
+  delete kits[key];
+  delete kitChannelAssignments[key];
+  const next = Object.keys(kits)[0];
+  if (currentKit === key) {
+    // 先置为被删名字，使 setKit 能正常执行切换与重新加载
+    currentKit = key;
+    setKit(next);
+  }
+  saveKits();
+  populateKitSelect();
+  renderSampleChips();
+  const cur = typeof currentKit === "string" && kits[currentKit] ? currentKit : next;
+  if (smKitSelect) smKitSelect.value = cur;
+  selectKit(cur);
+  setSmStatus("已删除鼓组：" + key, false);
+}
+
+function createNewKit() {
+  mountKitForm({
+    placeholder: "新鼓组名称",
+    okText: "创建",
+    onOk: (name) => {
+      if (!name) { setSmStatus("请输入鼓组名称", true); return false; }
+      if (kits[name]) { setSmStatus("鼓组名称已存在", true); return false; }
+      // 空鼓组：8 条基础通道均为空，可自行添加采样层
+      const samples = {};
+      instruments.forEach((inst) => { samples[inst] = []; });
+      const newKit = {
+        name,
+        samples,
+        labels: instruments.slice(),
+        labelsZh: instruments.map((i) => t(i)),
+        channels: { custom: [] },
+      };
+      kits[name] = newKit;
+      saveKits();
+      populateKitSelect();
+      renderSampleChips();
+      if (smKitSelect) smKitSelect.value = name;
+      selectKit(name);
+      setSmStatus("已创建鼓组：" + name, false);
+      return true;
+    },
+  });
+}
+
+function cloneBuiltInKit() {
+  const srcNames = Object.keys(window.FOURFOUR_PRESETS.kits);
+  mountKitForm({
+    select: true,
+    options: srcNames
+      .map((n) => `<option value="${n}">${n}</option>`)
+      .join(""),
+    placeholder: "新鼓组名称",
+    okText: "克隆",
+    onOk: (name, source) => {
+      if (!source) { setSmStatus("请选择要克隆的内置鼓组", true); return false; }
+      if (!name) { setSmStatus("请输入新鼓组名称", true); return false; }
+      if (kits[name]) { setSmStatus("鼓组名称已存在", true); return false; }
+      const src = window.FOURFOUR_PRESETS.kits[source];
+      if (!src) return false;
+      const clone = JSON.parse(JSON.stringify(src));
+      clone.name = name;
+      clone.channels = clone.channels || { custom: [] };
+      kits[name] = clone;
+      saveKits();
+      populateKitSelect();
+      renderSampleChips();
+      if (smKitSelect) smKitSelect.value = name;
+      selectKit(name);
+      setSmStatus("已从 " + source + " 克隆鼓组：" + name, false);
+      return true;
+    },
+  });
+}
+
+async function cleanupUnassignedSamples() {
+  const ok = await openDialogModal({
+    title: t("tip"),
+    message: "确定要删除所有未分配的采样吗？",
+    type: "confirm",
+    confirmText: t("smDelete"),
+    confirmClass: "danger",
+  });
+  if (!ok) return;
+
+  // 计算哪些采样仍被引用：用户通道或任意鼓组的通道
+  const used = new Set();
+  userSampleChannels.forEach((c) => (c.samples || []).forEach((id) => used.add(id)));
+  Object.values(kits).forEach((kit) => {
+    if (!kit) return;
+    Object.keys(kit.samples || {}).forEach((key) => {
+      (kit.samples[key] || []).forEach((s) => used.add(s));
+    });
+    Object.values(kit.channels || {}).forEach((list) => {
+      (list || []).forEach((ch) => (ch.samples || []).forEach((s) => used.add(s)));
+    });
+  });
+
+  const removed = userSampleLib.filter((l) => !used.has(l.id));
+  removed.forEach((l) => {
+    smDeleteSampleBlob(l.id, l.url);
+    if (!smSession && l.url) {
+      try { URL.revokeObjectURL(l.url); } catch (e) {}
+    }
+  });
+  userSampleLib = userSampleLib.filter((l) => used.has(l.id));
+
+  persistUserSamples();
+  saveKits();
+  syncUserSamplesToKits();
+  renderUserSampleList();
+  try {
+    const k = kits[currentKit];
+    if (k && fullscreenSampleManager && !fullscreenSampleManager.hidden) renderKitEditor(k);
+  } catch (e) {}
+  setSmStatus(removed.length ? "已删除 " + removed.length + " 个未分配采样" : "没有未分配的采样", false);
+}
+
+/* ---------- 编辑会话：保存 / 恢复默认 / 未保存提示 ---------- */
+function smDeepClone(v) {
+  try { return JSON.parse(JSON.stringify(v)); } catch (e) { return null; }
+}
+
+function smUpdateSessionButtons() {
+  const dirty = !!(smSession && smSession.dirty);
+  if (smSaveBtn) smSaveBtn.disabled = !dirty;
+  if (smRevertBtn) smRevertBtn.disabled = !dirty;
+}
+
+function smMarkDirty() {
+  if (!smSession || smSession.dirty) return;
+  smSession.dirty = true;
+  smUpdateSessionButtons();
+}
+
+function smIsDirty() {
+  return !!(smSession && smSession.dirty);
+}
+
+// 打开管理界面时建立快照：用于"恢复默认"与"未保存退出"
+function startSmSession() {
+  smSession = {
+    kits: smDeepClone(kits) || {},
+    channels: smDeepClone(userSampleChannels) || [],
+    lib: userSampleLib.map((l) => ({ ...l })),
+    folders: userSampleFolders.map((f) => ({ ...f })),
+    folderCounter: userFolderCounter,
+    currentKitName: typeof currentKit === "string" ? currentKit : null,
+    deletedBuiltins: smDeletedBuiltins.slice(),
+    addedSampleIds: [], // 会话内新上传的采样
+    pendingDeletes: [], // 会话内删除的采样 [{id,url}]，保存时才真正删除
+    dirty: false,
+  };
+  smUpdateSessionButtons();
+}
+
+function endSmSession() {
+  smSession = null;
+  smUpdateSessionButtons();
+}
+
+// 会话内删除采样：先记账，保存时才删除 IndexedDB 并释放 URL（保证可回滚）
+function smDeleteSampleBlob(id, url) {
+  if (smSession) {
+    smSession.pendingDeletes.push({ id, url: url || "" });
+    return Promise.resolve();
+  }
+  return idbDeleteBlob(id).catch(() => {});
+}
+
+// 保存：把内存改动落盘，并执行本次会话内累积的删除
+async function saveSmSession() {
+  if (!smSession) return;
+  const sess = smSession;
+  for (const item of sess.pendingDeletes) {
+    try { await idbDeleteBlob(item.id); } catch (e) {}
+    if (item.url) { try { URL.revokeObjectURL(item.url); } catch (e) {} }
+  }
+  sess.pendingDeletes = [];
+
+  const keep = smSession;
+  smSession = null;
+  try {
+    writeKitsNow();
+    writeUserSamplesNow();
+  } finally {
+    smSession = keep;
+  }
+
+  // 以当前状态作为新的"修改前"基线
+  sess.kits = smDeepClone(kits) || {};
+  sess.channels = smDeepClone(userSampleChannels) || [];
+  sess.lib = userSampleLib.map((l) => ({ ...l }));
+  sess.folders = userSampleFolders.map((f) => ({ ...f }));
+  sess.folderCounter = userFolderCounter;
+  sess.deletedBuiltins = smDeletedBuiltins.slice();
+  sess.addedSampleIds = [];
+  sess.dirty = false;
+  smUpdateSessionButtons();
+  setSmStatus("已保存", false);
+}
+
+// 恢复默认：回到打开管理界面时的状态（新上传的采样也会被清除）
+async function restoreSmSnapshot(opts = {}) {
+  if (!smSession) return;
+  const sess = smSession;
+
+  const addedIds = sess.addedSampleIds.slice();
+  const addedSet = new Set(addedIds);
+  for (const id of addedIds) {
+    try { await idbDeleteBlob(id); } catch (e) {}
+  }
+  userSampleLib.forEach((l) => {
+    if (addedSet.has(l.id) && l.url) {
+      try { URL.revokeObjectURL(l.url); } catch (e) {}
+    }
+  });
+
+  // 恢复鼓组（保持 kits 对象引用不变）
+  Object.keys(kits).forEach((k) => delete kits[k]);
+  Object.assign(kits, smDeepClone(sess.kits) || {});
+
+  // 恢复用户通道
+  userSampleChannels.length = 0;
+  (smDeepClone(sess.channels) || []).forEach((c) => userSampleChannels.push(c));
+
+  // 恢复采样库（保留原来名称与可播放 URL）
+  userSampleLib.length = 0;
+  sess.lib.forEach((l) => userSampleLib.push({ ...l }));
+
+  // 恢复文件夹
+  userSampleFolders = (sess.folders || []).map((f) => ({ ...f }));
+  userFolderCounter = sess.folderCounter || userSampleFolders.reduce(
+    (m, f) => Math.max(m, parseInt(String(f.id).replace(/^uf/, ""), 10) || 0), 0);
+
+  // 回退自增计数器
+  userSampleCounter = userSampleLib.reduce(
+    (m, l) => Math.max(m, parseInt(String(l.id).replace(/^us/, ""), 10) || 0), 0);
+  userChannelCounter = userSampleChannels.reduce(
+    (m, c) => Math.max(m, parseInt(String(c.key).replace(/^uc/, ""), 10) || 0), 0);
+
+  // 当前鼓组名若被改名，一并回滚
+  if (sess.currentKitName && kits[sess.currentKitName]) {
+    currentKit = sess.currentKitName;
+  } else if (typeof currentKit === "string" && !kits[currentKit]) {
+    currentKit = Object.keys(kits)[0] || currentKit;
+  }
+  smDeletedBuiltins = (sess.deletedBuiltins || []).slice();
+
+  sess.pendingDeletes = [];
+  sess.addedSampleIds = [];
+  sess.dirty = false;
+
+  syncUserSamplesToKits();
+  renderUserSampleList();
+  populateKitSelect();
+  renderSampleChips();
+  const cur =
+    typeof currentKit === "string" && kits[currentKit]
+      ? currentKit
+      : smKitSelect && kits[smKitSelect.value]
+        ? smKitSelect.value
+        : Object.keys(kits)[0];
+  if (cur) {
+    if (smKitSelect) smKitSelect.value = cur;
+    selectKit(cur);
+  } else {
+    showEmptyKitEditor();
+  }
+  smUpdateSessionButtons();
+  if (!opts.silent) setSmStatus("已恢复到修改前的状态", false);
+}
+
+/* ---------- 打开/关闭 ---------- */
+function openSampleManager() {
+  if (!fullscreenSampleManager) return;
+
+  // 建立编辑会话快照：本次改动在点"保存"前不写入本地存储
+  startSmSession();
+
+  // 渲染采样库
+  renderSampleLibrary();
+  
+  // 初始化鼓组选择器（保留当前选中值）
+  populateKitSelect();
+  
+  // 默认选中"当前正在使用的鼓组"并展开其全部配置
+  let chosenKit = null;
+  const kitNames = smKitSelect ? Array.from(smKitSelect.options).map((o) => o.value).filter(Boolean) : [];
+  if (typeof currentKit === "string" && kitNames.includes(currentKit)) {
+    chosenKit = currentKit;
+  } else if (currentKit && typeof currentKit === "object" && currentKit.name && kitNames.includes(currentKit.name)) {
+    chosenKit = currentKit.name;
+  } else {
+    chosenKit = kitNames[0] || null;
+  }
+
+  if (smKitSelect) {
+    if (chosenKit) {
+      smKitSelect.value = chosenKit;
+      try {
+        selectKit(chosenKit);
+      } catch (e) {
+        console.error("渲染鼓组编辑器失败:", e);
+        showEmptyKitEditor();
+      }
+    } else {
+      showEmptyKitEditor();
+    }
+  }
+  
+  // 整个界面切换：隐藏鼓机主体，显示全屏管理界面
+  if (appEl) appEl.hidden = true;
+  fullscreenSampleManager.hidden = false;
+  document.addEventListener("keydown", smKeydown);
+}
+
+function closeSampleManager() {
+  if (!fullscreenSampleManager) return;
+  if (userPreviewSrc) {
+    try { userPreviewSrc.stop(); } catch {}
+    userPreviewSrc = null;
+  }
+  fullscreenSampleManager.hidden = true;
+  if (appEl) appEl.hidden = false;
+  document.removeEventListener("keydown", smKeydown);
+  updateUserPreviewButtons();
+  endSmSession();
+  // 同步主界面的套件按钮（改名/新增/克隆/恢复默认后都生效）
+  renderSampleChips();
+  // 回到鼓机前，重载当前鼓组采样缓冲，让拖入的自定义层/改动即时生效
+  try {
+    const k = kits[currentKit];
+    if (k && audioCtx) {
+      getAllChannelsForKit(k).forEach((ch) => {
+        if (sampleBuffers[ch.key]) delete sampleBuffers[ch.key];
+      });
+      loadSamples();
+    }
+  } catch (e) {}
+}
+
+// 返回入口：有未保存改动时先询问"保存并返回"还是"直接退出"
+async function requestCloseSampleManager() {
+  if (!smIsDirty()) {
+    closeSampleManager();
+    return;
+  }
+  const choice = await openDialogModal({
+    title: "有未保存的修改",
+    message: '是否保存本次修改后返回？选择"直接退出"将放弃本次修改。',
+    type: "confirm",
+    confirmText: "保存并返回",
+    cancelText: "直接退出",
+    cancelClass: "danger",
+  });
+  if (choice === true) {
+    await saveSmSession();
+    closeSampleManager();
+  } else if (choice === false) {
+    await restoreSmSnapshot({ silent: true });
+    closeSampleManager();
+  }
+  // choice 为 null（弹窗不可用）时保持当前界面，不关闭
+}
+
+function smKeydown(e) {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    requestCloseSampleManager();
+  }
+}
+
+/* ---------- 初始化 ---------- */
+function setupSmUpload() {
+  if (!smUploadZone || !smFileInput) return;
+  smUploadZone.addEventListener("click", () => smFileInput.click());
+  smFileInput.addEventListener("change", () => {
+    smAddFiles(smFileInput.files);
+    smFileInput.value = "";
+  });
+  ["dragenter", "dragover"].forEach((ev) => {
+    smUploadZone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      smUploadZone.classList.add("dragover");
+    });
+  });
+  ["dragleave", "drop"].forEach((ev) => {
+    smUploadZone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      smUploadZone.classList.remove("dragover");
+    });
+  });
+  smUploadZone.addEventListener("drop", (e) => smAddFiles(e.dataTransfer.files));
+}
+
+function initUserSampleManager() {
+  if (sampleManagerBtn) sampleManagerBtn.addEventListener("click", openSampleManager);
+  if (smBackBtn) smBackBtn.addEventListener("click", requestCloseSampleManager);
+  if (smSaveBtn) smSaveBtn.addEventListener("click", saveSmSession);
+  if (smRevertBtn) smRevertBtn.addEventListener("click", () => restoreSmSnapshot());
+  smUpdateSessionButtons();
+  
+  // 初始化全屏鼓组编辑器
+  initializeKitEditor();
+  
+  setupSmUpload();
+  userSamplesReadyPromise = loadUserSamples();
+}
+

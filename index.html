@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>FourFour 放肆 — Drum Machine</title>
-  <link rel="stylesheet" href="style.css?rev=134" />
+  <link rel="stylesheet" href="style.css?rev=135" />
+<link rel="stylesheet" href="kit-management.css" />
+<link rel="stylesheet" href="hierarchical-kit-management.css" />
+<link rel="stylesheet" href="client-kit-editor.css" />
+<link rel="stylesheet" href="fullscreen-sample-manager.css?rev=17" />
 </head>
 <body>
   <div id="pageLoader" class="page-loader">
@@ -24,7 +28,6 @@
   <div class="app-scaler">
     <main class="app">
     <section class="main-area">
-      <div class="speaker-strip" aria-hidden="true"></div>
       <header class="top-bar">
         <div class="brand">
           <h1>FourFour</h1>
@@ -206,6 +209,14 @@
         <div class="setting-section">
           <label class="section-label" data-i18n="sample">Sample</label>
           <div class="chip-grid" id="sampleChips"></div>
+          <button class="sample-manager-btn" id="sampleManagerBtn" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span data-i18n="sampleManager">采样 & 鼓组管理</span>
+          </button>
         </div>
 
         <div class="setting-section smart-drums-section">
@@ -248,7 +259,66 @@
       </svg>
     </button>
   </main>
-</div>
+
+    <!-- 全屏采样管理界面 -->
+    <div class="fullscreen-sample-manager" id="fullscreenSampleManager" hidden>
+      <div class="sm-shell">
+        <div class="sm-header">
+        <button class="sm-back-btn" id="smBackBtn" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span data-i18n="back">返回</span>
+        </button>
+        <h2 data-i18n="sampleManager">采样 & 鼓组管理</h2>
+        <div class="sm-header-actions">
+          <button class="sm-btn" id="smRevertBtn" type="button" data-i18n="smRevertDefault">恢复默认</button>
+          <button class="sm-btn primary" id="smSaveBtn" type="button" data-i18n="smSave">保存</button>
+        </div>
+        <p class="sm-status" id="smStatus"></p>
+      </div>
+      
+      <div class="sm-container">
+        <!-- 左右分栏布局 -->
+        <div class="sm-two-column-layout">
+          <!-- 左侧：采样库 -->
+          <div class="sm-column-left">
+            <div class="sm-upload-zone" id="smUploadZone">
+              <input type="file" id="smFileInput" accept="audio/*" multiple hidden />
+              <p class="sm-upload-main" data-i18n="smUploadMain">点击或拖入音频文件</p>
+              <p class="sm-upload-hint" data-i18n="smUploadHint">支持 wav / mp3 / ogg / m4a / flac / aif</p>
+            </div>
+            <div class="sm-library-header">
+              <h3 data-i18n="smLibraryTitle">采样库</h3>
+              <button class="sm-btn danger" id="smCleanupLibraryBtn" type="button" data-i18n="smCleanupLibrary">删除未分配</button>
+            </div>
+            <div class="sm-library" id="smLibrary"></div>
+          </div>
+
+          <!-- 右侧：鼓组编辑器 -->
+          <div class="sm-column-right">
+            <div class="sm-kit-editor-header">
+              <h3 data-i18n="smKitEditorTitle">鼓组编辑器</h3>
+              <div class="sm-kit-selector">
+                <span class="sm-kit-select-label" data-i18n="smKitLabel">鼓组</span>
+                <select id="smKitSelect" class="sm-kit-select"></select>
+              </div>
+              <div class="sm-kit-actions">
+                <button class="sm-btn" id="smNewKitBtn" type="button" data-i18n="smNewKit">新建鼓组</button>
+                <button class="sm-btn" id="smCloneKitBtn" type="button" data-i18n="smCloneKit">克隆内置</button>
+              </div>
+            </div>
+            
+            <div class="sm-kit-editor" id="smKitEditor">
+              <!-- 鼓组编辑器内容 -->
+              <div class="sm-empty" data-i18n="smSelectKit">请选择一个鼓组开始编辑</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="confirm-modal" id="clearConfirmModal" role="dialog" aria-modal="true" aria-labelledby="clearConfirmTitle" hidden>
     <div class="confirm-modal-backdrop"></div>
@@ -279,7 +349,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <script src="data.js"></script>
-  <script src="admin-loader.js"></script>
-  <script src="script.js?rev=130"></script>
+  <script src="script.js?rev=153"></script>
 </body>
 </html>
