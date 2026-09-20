@@ -2473,6 +2473,7 @@ async function start() {
   playheadBar.classList.add("on");
   dpPerfStart = null; // 播放开始后打击量化改由音序网格时间轴驱动
   refreshSelectedCenters();
+  schedulePlaySourceFade();
   scheduleRevealUpdate();
   // 让第一拍在极短的缓冲后响起，并把 currentStep 重置到第一拍之前
   // 合并时间线：置于终点，使首次 advanceStep 回绕到起点（绿点）
@@ -2521,6 +2522,11 @@ function stop() {
   activeSources.clear();
   // 暂停时不重新扫描全部 active 元素，只剔除已失效的光源，防止新光源在暂停瞬间造成闪光
   pruneSelectedCenters();
+  // 效果层兜底：暂停立即熄灭播放按钮光源（不走淡出），并在 1s 内屏蔽
+  // 传输按钮的所有 Reveal 高光，避免暂停后鼠标移动时上边缘出现突兀光源。
+  playSourceFade = 0;
+  playSourceFadeTarget = 0;
+  transportRevealBlockUntil = performance.now() + 1000;
   scheduleRevealUpdate();
   if (schedulerTimer) clearTimeout(schedulerTimer);
   schedulerTimer = null;
@@ -3158,6 +3164,49 @@ let revealItems = []; // 缓存元素中心点，避免 mousemove 时强制重�
 let revealRaf = null;
 let lastMouseX = -9999;
 let lastMouseY = -9999;
+// 播放按钮光源的淡入淡出系数（0..1）：播放/暂停时让相邻传输按钮的高光
+// 在约 260ms 内渐变，而不是单帧硬跳变。
+let playSourceFade = 0;
+let playSourceFadeTarget = 0;
+let playSourceFadeRaf = null;
+let playSourceFadeLast = 0;
+// 键盘暂停后的效果层兜底：在该时间戳之前，强制传输按钮不产生任何 Reveal 高光
+// （避免暂停瞬间上边缘出现突兀光源）。
+let transportRevealBlockUntil = 0;
+
+function tickPlaySourceFade(now) {
+  playSourceFadeRaf = null;
+  if (lightingScheme !== "aura" || !lightingEnabled || lightingTier !== "full") {
+    playSourceFade = playSourceFadeTarget;
+    return;
+  }
+  const dt = playSourceFadeLast ? now - playSourceFadeLast : 16;
+  playSourceFadeLast = now;
+  const step = dt / 260; // 全程约 260ms
+  if (playSourceFade < playSourceFadeTarget) playSourceFade = Math.min(playSourceFadeTarget, playSourceFade + step);
+  else if (playSourceFade > playSourceFadeTarget) playSourceFade = Math.max(playSourceFadeTarget, playSourceFade - step);
+  updateRevealHighlights();
+  if (playSourceFade !== playSourceFadeTarget) {
+    playSourceFadeRaf = requestAnimationFrame(tickPlaySourceFade);
+  } else if (playSourceFade === 0) {
+    // 淡出完成：移除残留的播放按钮光源
+    selectedCenters = selectedCenters.filter(
+      (c) => !c.isPlay || c.el.classList.contains("playing")
+    );
+    updateRevealHighlights();
+  }
+}
+
+function schedulePlaySourceFade() {
+  playSourceFadeTarget = isPlaying ? 1 : 0;
+  if (lightingTier !== "full" || lightingScheme !== "aura" || !lightingEnabled) {
+    playSourceFade = playSourceFadeTarget;
+    return;
+  }
+  if (playSourceFadeRaf) return;
+  playSourceFadeLast = 0;
+  playSourceFadeRaf = requestAnimationFrame(tickPlaySourceFade);
+}
 let lastHighlightFrame = 0;
 let selectedCenters = []; // 已选中按钮（active pad / 播放中按钮 / active chip / active bank）的中心点
 let revealMaxDist = 220; // 高亮影响距离，随 pad 间距动态缩放
@@ -3352,6 +3401,7 @@ function refreshSelectedCenters() {
         cx: rect.left + rect.width / 2,
         cy: rect.top + rect.height / 2,
         isPad,
+        isPlay: el.classList.contains("play-btn"),
         isSmallBtn: el.classList.contains("track-btn"),
         // 命中（打击/重音）的 pad 是强光源：层级比率保底 0.9，让光晕足够扩散到周围
         layerRatio: isPad
@@ -3386,6 +3436,8 @@ function pruneSelectedCenters() {
       const el = center.el;
       if (!el.isConnected) return false;
       if (isCollapsed && settingsEl && settingsEl.contains(el)) return false;
+      // 播放按钮光源在淡出期间保留，让相邻按钮高光平滑消失
+      if (center.isPlay && playSourceFade > 0) return true;
       return el.matches(
         ".pad.active, .play-btn.playing, .chip.active, .bank-btn.active, .track-btn.active, .dp-pad.hit, .dp-loop.recording"
       );
@@ -3401,6 +3453,7 @@ function pruneSelectedCenters() {
         cx: rect.left + rect.width / 2,
         cy: rect.top + rect.height / 2,
         isPad,
+        isPlay: el.classList.contains("play-btn"),
         isSmallBtn: el.classList.contains("track-btn"),
         layerRatio: isPad
           ? isHit
@@ -3537,6 +3590,14 @@ function updateRevealHighlights() {
 	    : null;
 
 	  revealItems.forEach((item) => {
+	    // 效果层兜底：键盘暂停后短暂屏蔽传输按钮的所有高光
+	    if (
+	      item.el.classList.contains("play-btn") &&
+      performance.now() < transportRevealBlockUntil
+    ) {
+      item.el.style.setProperty("--h-opacity", "0");
+      return;
+    }
 	    const strokeSources = [];
 
 	    // 鼠标作为高光源；reduced 设备仅在拖拽音量条时响应光标
@@ -3553,10 +3614,13 @@ function updateRevealHighlights() {
 		    if (lightingTier === "full") {
 	      selectedCenters.forEach((center) => {
 	        if (center.el === item.el) return;
+	        // 播放按钮光源带淡入淡出系数，避免播放/暂停瞬间硬跳变
+	        const fade = center.isPlay ? playSourceFade : 1;
+	        if (fade <= 0) return;
 	        const dx = center.cx - item.cx;
 	        const dy = center.cy - item.cy;
 	        const dist = Math.hypot(dx, dy);
-	        const ratio = center.layerRatio ?? 1;
+	        const ratio = (center.layerRatio ?? 1) * fade;
 	        const sourceMaxDist = (center.isSmallBtn ? maxDist * 0.5 : maxDist) * ratio;
 	        const weightMul = (center.isSmallBtn ? 0.5 : 1) * ratio;
 	        if (dist < sourceMaxDist && dist > 0) {
