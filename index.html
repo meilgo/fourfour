@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>FourFour 放肆 — Drum Machine</title>
-  <link rel="stylesheet" href="style.css?rev=135" />
+  <link rel="stylesheet" href="style.css?rev=139" />
 <link rel="stylesheet" href="kit-management.css" />
 <link rel="stylesheet" href="hierarchical-kit-management.css" />
 <link rel="stylesheet" href="client-kit-editor.css" />
@@ -120,9 +120,10 @@
         </div>
       </header>
 
-      <div class="display-stage" id="displayStage">
+      <div class="display-stage is-idle" id="displayStage">
         <div class="playhead-bar" id="playheadBar"></div>
         <canvas class="spectrum-canvas" id="spectrumCanvas" data-i18n-attr="aria-label:audioSpectrum"></canvas>
+        <div class="screen-idle" aria-hidden="true"></div>
         <div class="motion-layer" id="motionLayer"></div>
       </div>
 
@@ -349,6 +350,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <script src="data.js"></script>
-  <script src="script.js?rev=157"></script>
+  <script src="script.js?rev=162"></script>
 </body>
 </html>

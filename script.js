@@ -484,6 +484,7 @@ const lightingToggle = document.getElementById("lightingToggle");
 const pageLoader = document.getElementById("pageLoader");
 const motionLayer = document.getElementById("motionLayer");
 const spectrumCanvas = document.getElementById("spectrumCanvas");
+const displayStage = document.getElementById("displayStage");
 const sdPad = document.getElementById("sdPad");
 const sdPower = document.getElementById("sdPower");
 const sdDice = document.getElementById("sdDice");
@@ -735,6 +736,13 @@ let spectrumAnalyser = null;
 let spectrumCtx = null;
 let spectrumDataArray = null;
 let spectrumRafId = null;
+let spectrumWaking = false; // 频谱渲染循环是否在跑（按需唤醒，能量归零后停靠）
+let spectrumBars = []; // 每条状态：value=惯性电平（快攻慢放），peak=峰值保持帽
+let spectrumCssW = 0;
+let spectrumCssH = 0;
+let spectrumBarGrad = null; // 基线锚定的共享垂直渐变（尺寸变化时惰性重建）
+let spectrumLastFrame = 0;
+let spectrumLastActive = 0;
 let sampleBuffers = {};
 let loadPromise = null;
 // 采样管理：用户自定义采样加载完成前的门控 Promise（见文件末尾的采样管理模块）
@@ -1256,21 +1264,54 @@ async function ensureAudio() {
 function initSpectrumAnalyser() {
   if (!audioCtx || !masterOut || spectrumAnalyser) return;
   spectrumAnalyser = audioCtx.createAnalyser();
-  spectrumAnalyser.fftSize = 64;
-  spectrumAnalyser.smoothingTimeConstant = 0.6;
+  // 1024 点 FFT → 512 个 bin，改善左侧低频条的分辨率；
+  // 0.68 平滑保留鼓点瞬态，条形惯性由渲染层自己负责
+  spectrumAnalyser.fftSize = 1024;
+  spectrumAnalyser.smoothingTimeConstant = 0.68;
   masterOut.connect(spectrumAnalyser);
 
   if (spectrumCanvas) {
     spectrumCtx = spectrumCanvas.getContext("2d");
     resizeSpectrumCanvas();
-    drawSpectrum();
+    // 待机画面由纯 CSS 承担（.screen-idle），频谱渲染等首次播放/试听再唤醒
   }
+}
+
+/* ---------- 频谱渲染引擎：对数频率轴 + 惯性，按需唤醒 ---------- */
+const SPECTRUM_MIN_BARS = 40;
+const SPECTRUM_MAX_BARS = 80;
+const SPECTRUM_PITCH = 12; // 目标条距（条宽 + 间隙，px）
+const SPECTRUM_GAP = 2; // 条间隙（px）
+const SPECTRUM_RELEASE_TAU = 0.14; // 释放惯性时间常数（秒）：快攻慢放
+const SPECTRUM_LOW_MIN_BINS = 2.4; // 左侧低频的最小采样带宽，避免多根条重复读同一个 bin
+const SPECTRUM_PARK_ENERGY = 0.004; // 平均能量低于该值视为静默
+const SPECTRUM_PARK_DELAY = 700; // 静默持续该时长后停靠渲染循环（毫秒）
+
+function spectrumAverageRange(data, start, end) {
+  const len = data.length;
+  if (!len) return 0;
+  const from = Math.max(0, Math.min(len - 1, start));
+  const to = Math.max(from + 0.001, Math.min(len, end));
+  const first = Math.floor(from);
+  const last = Math.min(len - 1, Math.ceil(to) - 1);
+  let sum = 0;
+  let weight = 0;
+
+  for (let b = first; b <= last; b++) {
+    const left = Math.max(from, b);
+    const right = Math.min(to, b + 1);
+    const w = Math.max(0, right - left);
+    sum += data[b] * w;
+    weight += w;
+  }
+
+  return weight > 0 ? sum / weight : data[first];
 }
 
 function resizeSpectrumCanvas() {
   if (!spectrumCanvas || !spectrumCtx) return;
   const rect = spectrumCanvas.getBoundingClientRect();
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
   // 显式固定 CSS 尺寸，避免 canvas 按固有（attribute）尺寸渲染，
   // 防止高分屏下画布把右侧扬声器挤出 display-stage 而被裁剪
   spectrumCanvas.style.width = rect.width + "px";
@@ -1278,6 +1319,32 @@ function resizeSpectrumCanvas() {
   spectrumCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
   spectrumCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
   spectrumCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  spectrumCssW = rect.width;
+  spectrumCssH = rect.height;
+  spectrumBarGrad = null; // 基线位置随尺寸变化，渲染帧内惰性重建
+  spectrumSyncBars();
+}
+
+// 条数随宽度自适应（目标间距 12px，限制在 40–80 之间），数量变化时重建状态数组
+function spectrumSyncBars() {
+  if (!spectrumCssW) return;
+  const usable = Math.max(0, spectrumCssW - 12);
+  const count = Math.max(
+    SPECTRUM_MIN_BARS,
+    Math.min(SPECTRUM_MAX_BARS, Math.round(usable / SPECTRUM_PITCH))
+  );
+  if (spectrumBars.length !== count) {
+    spectrumBars = Array.from({ length: count }, () => ({ value: 0 }));
+  }
+}
+
+// 播放或试听发出声音时唤醒渲染循环；停靠由 drawSpectrum 内按能量自动完成
+function wakeSpectrum() {
+  if (!spectrumCtx || spectrumWaking) return;
+  spectrumWaking = true;
+  spectrumLastFrame = performance.now();
+  spectrumLastActive = spectrumLastFrame;
+  drawSpectrum();
 }
 
 function drawSpectrum() {
@@ -1288,67 +1355,98 @@ function drawSpectrum() {
 
   function frame() {
     if (!spectrumAnalyser || !spectrumCtx || !spectrumCanvas) {
-      spectrumRafId = requestAnimationFrame(frame);
+      parkSpectrum();
       return;
     }
 
-    const bufferLength = spectrumAnalyser.frequencyBinCount;
-    if (!spectrumDataArray || spectrumDataArray.length !== bufferLength) {
-      spectrumDataArray = new Uint8Array(bufferLength);
+    const now = performance.now();
+    const dt = Math.min(0.1, Math.max(0.001, (now - spectrumLastFrame) / 1000));
+    spectrumLastFrame = now;
+
+    const binCount = spectrumAnalyser.frequencyBinCount;
+    if (!spectrumDataArray || spectrumDataArray.length !== binCount) {
+      spectrumDataArray = new Uint8Array(binCount);
     }
     spectrumAnalyser.getByteFrequencyData(spectrumDataArray);
 
-    const cssWidth = spectrumCanvas.width / (window.devicePixelRatio || 1);
-    const cssHeight = spectrumCanvas.height / (window.devicePixelRatio || 1);
+    // 对数频率轴 40Hz–16kHz：每条用浮点 bin 区间加权取样；
+    // 左侧低频额外保留最小采样带宽，避免前排条读到同一 bin 而整块跳动。
+    // 高频做 +tilt 补偿（鼓机采样高频能量天然衰减，否则右侧常年扒底）
+    const fMin = 40;
+    const nyquist = audioCtx.sampleRate / 2;
+    const fMax = Math.min(16000, nyquist * 0.95);
+    const n = spectrumBars.length;
+    const logSpan = Math.log(fMax / fMin);
 
-    // 默认黑灰色玻璃屏背景
-    spectrumCtx.fillStyle = "#181818";
-    spectrumCtx.fillRect(0, 0, cssWidth, cssHeight);
+    let energy = 0;
+    for (let i = 0; i < n; i++) {
+      const f0 = fMin * Math.exp((logSpan * i) / n);
+      const f1 = fMin * Math.exp((logSpan * (i + 1)) / n);
+      const b0 = (f0 / nyquist) * binCount;
+      const b1 = (f1 / nyquist) * binCount;
+      const lowBias = 1 - i / Math.max(1, n - 1);
+      const minBins = 1 + (SPECTRUM_LOW_MIN_BINS - 1) * lowBias * lowBias;
+      const center = (b0 + b1) / 2;
+      const halfWidth = Math.max((b1 - b0) / 2, minBins / 2);
+      const avg = spectrumAverageRange(spectrumDataArray, center - halfWidth, center + halfWidth);
+      const tilt = 0.65 + 0.55 * (i / Math.max(1, n - 1));
+      const level = Math.min(1, (avg / 255) * tilt);
 
-    if (!isPlaying) {
-      spectrumRafId = requestAnimationFrame(frame);
+      const bar = spectrumBars[i];
+      // 惯性：攻击瞬时跟随，释放按 τ 指数回落
+      bar.value = level > bar.value ? level : bar.value * Math.exp(-dt / SPECTRUM_RELEASE_TAU);
+      energy += bar.value;
+    }
+    energy /= n;
+
+    // 绘制：画布透明（凹陷屏幕底色透出），纯 fillRect 无 shadowBlur
+    spectrumCtx.clearRect(0, 0, spectrumCssW, spectrumCssH);
+    const baseY = spectrumCssH - 3; // 底部基线
+    const maxH = spectrumCssH - 6; // 顶部留 3px 呼吸空间 + 3px 基线
+    const usable = Math.max(0, spectrumCssW - 12);
+    const barW = (usable - (n - 1) * SPECTRUM_GAP) / n;
+    if (maxH > 0 && barW > 0) {
+      if (!spectrumBarGrad) {
+        // 共享垂直渐变锚定满刻度：条底恒为深灰，条顶随高度趋向纯白
+        spectrumBarGrad = spectrumCtx.createLinearGradient(0, baseY, 0, baseY - maxH);
+        spectrumBarGrad.addColorStop(0, "#4b4b4f");
+        spectrumBarGrad.addColorStop(0.55, "#a9a9ae");
+        spectrumBarGrad.addColorStop(0.85, "#e2e2e4");
+        spectrumBarGrad.addColorStop(1, "#ffffff");
+      }
+      for (let i = 0; i < n; i++) {
+        const bar = spectrumBars[i];
+        const x = 6 + i * (barW + SPECTRUM_GAP);
+        const bh = bar.value * maxH;
+        if (bh > 0.5) {
+          spectrumCtx.fillStyle = spectrumBarGrad;
+          spectrumCtx.fillRect(x, baseY - bh, barW, bh);
+        }
+      }
+    }
+
+    // 生命周期：有能量即续帧；静默超过阈值则停靠，避免 60fps 空转
+    if (energy > SPECTRUM_PARK_ENERGY) {
+      spectrumLastActive = now;
+    } else if (now - spectrumLastActive > SPECTRUM_PARK_DELAY) {
+      parkSpectrum();
       return;
     }
-
-    const barCount = Math.min(16, bufferLength);
-    const padding = 6;
-    const usableWidth = cssWidth - padding * 2;
-    const gapRatio = 0.35;
-    const barWidth = usableWidth / (barCount + (barCount - 1) * gapRatio);
-    const gap = barWidth * gapRatio;
-
-    for (let i = 0; i < barCount; i++) {
-      const value = spectrumDataArray[i] || 0;
-      const intensity = value / 255;
-      const barHeight = intensity * cssHeight * 0.92;
-      const x = padding + i * (barWidth + gap);
-      const y = cssHeight - barHeight;
-
-      // 低=蓝，中=绿，高=红
-      let r, g, b;
-      if (intensity < 0.5) {
-        const t = intensity * 2;
-        r = 30;
-        g = Math.round(80 + 120 * t);
-        b = Math.round(220 + 35 * (1 - t));
-      } else {
-        const t = (intensity - 0.5) * 2;
-        r = Math.round(80 + 175 * t);
-        g = Math.round(200 * (1 - t));
-        b = 50;
-      }
-
-      spectrumCtx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-      spectrumCtx.shadowBlur = 6;
-      spectrumCtx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.55)`;
-      spectrumCtx.fillRect(x, y, barWidth, barHeight);
-    }
-    spectrumCtx.shadowBlur = 0;
-
     spectrumRafId = requestAnimationFrame(frame);
   }
 
   frame();
+}
+
+function parkSpectrum() {
+  spectrumWaking = false;
+  if (spectrumRafId) {
+    cancelAnimationFrame(spectrumRafId);
+    spectrumRafId = null;
+  }
+  spectrumBars.forEach((bar) => {
+    bar.value = 0;
+  });
 }
 
 async function loadChannelBuffers(channel) {
@@ -1434,6 +1532,7 @@ function getMaxLayer(rowIdx) {
 function playInstrument(name, when, layer, channelKey, step) {
   const buffers = sampleBuffers[channelKey ?? name];
   if (!audioCtx || !buffers || buffers.length === 0) return;
+  wakeSpectrum(); // 试听/演奏即唤醒频谱；静默后由能量衰减自动停靠
   const maxLayer = Math.max(1, buffers.length);
   const idx = Math.max(0, Math.min((layer ?? maxLayer) - 1, maxLayer - 1));
   const buf = buffers[idx];
@@ -2135,9 +2234,11 @@ window.addEventListener("touchend", () => {
 });
 
 function updatePlayhead(step) {
-  // 显示区左缘已与第一列 pad 对齐，播放头直接按 16 列铺满（90px = 15 个 6px 列间距）
-  playheadBar.style.width = "calc((100% - 90px) / 16)";
-  playheadBar.style.left = `calc(${step} * ((100% - 90px) / 16 + 6px))`;
+  // 显示区左缘已与第一列 pad 对齐；列间距 6px，列数取当前网格实际值
+  // （合并时间线下为 64，旧版硬编码 16 会导致播放头越出显示区）
+  const cols = dpGridCols();
+  playheadBar.style.width = `calc((100% - ${(cols - 1) * 6}px) / ${cols})`;
+  playheadBar.style.left = `calc(${step} * ((100% - ${(cols - 1) * 6}px) / ${cols} + 6px))`;
   if (dpPadModeActive) {
     updateDpStepDots(step);
     dpUpdateSoundingPads(step);
@@ -2471,6 +2572,8 @@ async function start() {
   playBtn.classList.add("playing");
   appEl.classList.add("is-playing");
   playheadBar.classList.add("on");
+  displayStage.classList.remove("is-idle");
+  wakeSpectrum();
   dpPerfStart = null; // 播放开始后打击量化改由音序网格时间轴驱动
   refreshSelectedCenters();
   schedulePlaySourceFade();
@@ -2492,6 +2595,7 @@ function stop() {
   playBtn.classList.remove("playing");
   appEl.classList.remove("is-playing");
   playheadBar.classList.remove("on");
+  displayStage.classList.add("is-idle");
   pads.forEach((row) => {
     row.forEach((pad) => pad && pad.classList.remove("current"));
   });

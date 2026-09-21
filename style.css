@@ -669,18 +669,45 @@ body {
 }
 
 /* 舞台显示区：音频频谱，左边缘对齐第一列 pad（跳过 80px 标签列 + 6px 间距），
-   右边缘对齐鼓盘网格右缘（扣除 track-volumes 80px + gap 6px） */
+   右边缘对齐鼓盘网格右缘（扣除 track-volumes 80px + gap 6px）。
+   凹陷屏幕：基础色比机身更深 + 顶部内阴影，制造"嵌入设备"的深度 */
 .display-stage {
   position: relative;
   height: 110px;
   width: calc(100% - 184px);
   margin-left: 86px;
-  background: #141414;
+  background: #0d0d0e;
   overflow: hidden;
   border-radius: 3px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  box-shadow:
+    inset 0 1px 0 rgba(0, 0, 0, 0.85),
+    inset 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* 屏幕表面质感：CRT 扫描线 + 顶部玻璃高光（覆盖在频谱之上，不拦截交互） */
+.display-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.028) 0px,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.055) 0%,
+      rgba(255, 255, 255, 0.028) 4%,
+      transparent 26%
+    );
 }
 
 .spectrum-canvas {
@@ -689,33 +716,80 @@ body {
   height: 100%;
   z-index: 2;
   pointer-events: none;
-  background: #181818;
 }
 
-.viz-bar {
-  height: 100%;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 3px 3px 0 0;
-  transform-origin: bottom;
-  transform: scaleY(var(--viz-scale, 0.06));
-  transition: transform 0.1s ease-out;
-  will-change: transform;
-}
-
+/* 频谱面板不再显示播放头：进度反馈保留在 pad/beat 区域，避免重复视觉信息 */
 .playhead-bar {
+  display: none;
+}
+
+/* 待机态：底部基线呼吸 + 扫描光带（纯 CSS，无需音频初始化），
+   播放时整层淡出（is-idle 由 script.js 在 start/stop 时切换） */
+.screen-idle {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.display-stage.is-idle .screen-idle {
+  opacity: 1;
+}
+
+.screen-idle::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 21px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  animation: screen-idle-breathe 4.6s ease-in-out infinite;
+}
+
+.screen-idle::after {
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 202px;
-  width: calc((100% - 404px) / 16);
-  background: rgba(0, 0, 0, 0.08);
-  opacity: 0;
-  transition: opacity 0.1s;
-  pointer-events: none;
+  left: 0;
+  width: 26%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.028) 38%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.028) 62%,
+    transparent 100%
+  );
+  animation: screen-idle-sweep 7.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: transform;
 }
 
-.playhead-bar.on {
-  opacity: 1;
+@keyframes screen-idle-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* -110% 与 385%：光带（26% 宽）完全移出容器左右边缘，首尾各留约 0.9s 停顿 */
+@keyframes screen-idle-sweep {
+  0%, 12% { transform: translateX(-110%); }
+  88%, 100% { transform: translateX(385%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-idle::before,
+  .screen-idle::after {
+    animation: none;
+  }
+  .screen-idle::before {
+    opacity: 0.7;
+  }
+  .screen-idle::after {
+    opacity: 0;
+  }
 }
 
 /* 底部拍号标记 */
@@ -988,10 +1062,11 @@ body {
   mix-blend-mode: overlay;
   pointer-events: none;
   transition: opacity 0.1s;
+  z-index: 6; /* 原本被不透明频谱画布遮挡，显式置于屏幕纹理之上（回归修复） */
 }
 
 .motion-layer.on {
-  opacity: 0.45;
+  opacity: 0.12; /* 逐拍脉冲：压低强度避免频闪，保留呼吸感 */
 }
 
 /* 音序器 */
@@ -2365,6 +2440,16 @@ body {
   display: none;
 }
 
+/* 弱设备（tier-minimal）：待机扫描光带隐藏、基线转为静态，避免低端机持续动画开销 */
+.app.tier-minimal .screen-idle::before {
+  animation: none;
+  opacity: 0.7;
+}
+
+.app.tier-minimal .screen-idle::after {
+  display: none;
+}
+
 .app[data-lighting-scheme="aura"].tier-minimal .pad::after,
 .app[data-lighting-scheme="aura"].tier-minimal .chip::after,
 .app[data-lighting-scheme="aura"].tier-minimal .step-btn::after,
@@ -2446,7 +2531,7 @@ body {
 }
 
 .app[data-lighting-scheme="aura"].tier-reduced .motion-layer.on {
-  opacity: 0.35;
+  opacity: 0.1;
 }
 
 .app[data-lighting-scheme="aura"].tier-reduced .beat-number:hover,
@@ -2470,9 +2555,7 @@ body {
 /* ===== tier-full：高端设备 / 桌面，完整动态光效 ===== */
 
 .tier-full .pad,
-.tier-full .beat-number.active,
-.tier-full .playhead-bar,
-.tier-full .viz-bar {
+.tier-full .beat-number.active {
   will-change: transform;
 }
 
