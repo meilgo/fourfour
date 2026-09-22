@@ -3261,8 +3261,8 @@ if (volumeIconBtn) {
 /* ---------- Reveal Highlight：按距离弥散到周围按钮 ---------- */
 // 移动端只让核心交互元素参与 Reveal，减少事件触发时的计算量
 const revealSelectors = pointerCoarse
-  ? ".pad, .chip, .play-btn, .bank-btn, .vol-bar, .dp-pad, .dp-pill"
-  : ".pad, .chip, .step-btn, .play-btn, .panel-toggle, .toggle, .bank-btn, .vol-bar, .morph-menu, .dp-pad, .dp-pill";
+  ? ".pad, .chip, .play-btn, .bank-btn, .vol-bar, .track-btn, .dp-pad, .dp-pill"
+  : ".pad, .chip, .step-btn, .play-btn, .panel-toggle, .toggle, .bank-btn, .vol-bar, .track-btn, .morph-menu, .dp-pad, .dp-pill";
 let revealEls = [];
 let revealItems = []; // 缓存元素中心点，避免 mousemove 时强制重排
 let revealRaf = null;

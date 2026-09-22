@@ -32,7 +32,7 @@
 （请补充：当前遇到的 bug 或体验问题）
 
 ## 最近更新
-- 2026-09-20: 优化频谱面板左侧低频条动感：FFT 分辨率 256→1024，低频条改用浮点 bin 区间加权采样并加入低频最小采样带宽，减少前排频谱条整块同步跳动的 bug 感，使低频区也更错落自然（script.js rev=162）
+- 2026-09-22: pad 面板光效优化：①修复音序网格边缘光晕被截断问题——`.seq-scroll` 改为 `overflow: visible`，box-shadow 与 glow-canvas bleed 不再被硬裁；② `revealSelectors` 加入 `.track-btn`，M/S 按钮可接收相邻 active pad 的 Reveal 方向性描边；③传输区布局重组——新增 `.transport-cluster` CSS Grid，mode-switch 对齐播放按钮行（grid-row:1）、record-timer 对齐录制按钮行（grid-row:2），列宽固定 76px 确保 timer 出现时 mode-switch 不右移；修复 `.record-timer` `display:flex` 覆盖 `[hidden]` 的 bug（加 `.record-timer[hidden]{display:none}`）；④ bank-tabs `margin-right` 改为 98px（= track-volumes 92px + gap 6px），右边缘对齐音序网格最后一列，BPM/音量随之左移；⑤ `.brand` 加 `align-self: flex-start; margin-top: 4px`，与播放按钮行水平对齐；⑥ pad hover 内部径向光晕移除（`.pad-hover-glow` opacity 始终为 0），只保留外部 box-shadow 光晕（style.css rev=145 / script.js rev=163）
 - 2026-09-20: 取消频谱面板峰值帽：移除频谱条顶部被音频条顶起后缓慢落下的白色小帽，只保留频谱条本体的快攻慢放惯性（script.js rev=159）
 - 2026-09-20: 取消频谱面板播放头白色进度条：进度反馈保留在 pad/beat 区域，避免 display-stage 与 pad 面板重复表达（style.css rev=137）
 - 2026-09-20: 频谱面板硬件化重设计：彩虹色 16 粗条改为单色白灰渐变细条（40–80 根自适应，对数频率轴 + 高频补偿），加入 VU 惯性（快攻慢放）与峰值保持帽；display-stage 凹陷屏幕质感（扫描线 + 玻璃高光 + 内阴影）；新增纯 CSS 待机态（基线呼吸 + 扫描光带，播放时淡出）；频谱渲染按需唤醒/能量停靠，移除逐条 shadowBlur；修复 playhead 与 motion-layer 被不透明画布遮挡、合并时间线播放头列数硬编码越界（script.js rev=158 / style.css rev=136）

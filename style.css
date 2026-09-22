@@ -332,11 +332,11 @@ body {
 }
 
 .bank-tabs {
-  margin-right: 52px; /* 让出右侧折叠设置面板按钮的空间，避免与合并按钮重叠 */
+  margin-right: 98px; /* 右边缘对齐音序网格右缘： track-volumes(92px) + gap(6px) */
 }
 
 .app.collapsed .bank-tabs {
-  margin-right: 52px;
+  margin-right: 98px;
 }
 
 .top-bpm {
@@ -380,6 +380,8 @@ body {
 
 .brand {
   transform: translateX(-8px);
+  align-self: flex-start; /* 对齐播放按钮行，而非居中整个 transport 高度 */
+  margin-top: 4px;
 }
 
 .brand h1 {
@@ -613,8 +615,21 @@ body {
   align-items: center;
 }
 
-/* 播放控制：2×2 网格（播放 重播 / 清除 录制） */
+/* 播放控制：2×2 网格（播放 重播 / 清除 录制）*/
+.transport-cluster {
+  display: grid;
+  grid-template-columns: auto 76px;
+  /* 与 transport-grid 行尺寸一致：40px 行高 + 8px 间距 */
+  grid-template-rows: repeat(2, 40px);
+  column-gap: 6px;
+  row-gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 .transport-grid {
+  grid-column: 1;
+  grid-row: 1 / -1; /* 占满两行 */
   display: grid;
   grid-auto-flow: row;
   grid-template-columns: repeat(2, 40px);
@@ -1088,12 +1103,14 @@ body {
   z-index: 5;
 }
 
-/* 可滚动网格列：合并时间线下横向滚动，pad 在通道名右侧被立即裁剪 */
+/* 可滚动网格列：合并时间线下横向滚动，pad 在通道名右侧被立即裁剪。
+   非合并模式用 overflow: visible，让边缘 pad 的光晕能溢出网格边界
+   （box-shadow + glow-canvas bleed 都需要不被截断） */
 .seq-scroll {
   position: relative;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .app.merged .seq-scroll {
@@ -1311,8 +1328,9 @@ body {
   z-index: 0;
 }
 
+/* pad 内部不显示光晕，只保留边框外的 box-shadow 光晕 */
 .pad:hover .pad-hover-glow {
-  opacity: 1;
+  opacity: 0;
 }
 
 /* KEYLIGHT and lighting-off use their own hover treatments; hide the Aura hover glow layer */
@@ -2633,6 +2651,10 @@ body {
 }
 
 .record-timer {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2643,6 +2665,10 @@ body {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   user-select: none;
+}
+
+.record-timer[hidden] {
+  display: none;
 }
 
 /* ===== Number pop-in (Transitions.dev) ===== */
@@ -3044,13 +3070,16 @@ body {
   }
 }
 
-/* 顶部模式切换（音序 / 打击）：紧凑图标式，避免顶栏被挤宽与折叠按钮重叠 */
+/* 顶部模式切换（音序 / 打击）：紧凑图标式，与播放按钮行对齐 */
 .mode-switch {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
   display: flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
-  margin-left: 6px;
   background: #0d0d0d;
   border: 1px solid var(--border);
   border-radius: 10px;
