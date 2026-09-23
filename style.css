@@ -151,7 +151,8 @@ body {
 .vol-bar::before,
 .track-btn::before,
 .dp-pad::before,
-.dp-pill::before {
+.dp-pill::before,
+.seq-slot.filled::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -179,7 +180,8 @@ body {
 .vol-bar:hover::before,
 .track-btn:hover::before,
 .dp-pad:hover::before,
-.dp-pill:hover::before {
+.dp-pill:hover::before,
+.seq-slot.filled:hover::before {
   opacity: 1;
   transform: scale(1);
 }
@@ -195,7 +197,8 @@ body {
 .vol-bar:hover,
 .track-btn:hover,
 .dp-pad:hover,
-.dp-pill:hover {
+.dp-pill:hover,
+.seq-slot.filled:hover {
   box-shadow: 0 0 34px 8px rgba(255, 255, 255, 0.22);
 }
 
@@ -210,7 +213,8 @@ body {
 .vol-bar::after,
 .track-btn::after,
 .dp-pad::after,
-.dp-pill::after {
+.dp-pill::after,
+.seq-slot.filled::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -605,14 +609,132 @@ body {
   border-radius: 6px;
 }
 
-/* Bank 切换按钮：2×2 网格（A B / C 合并时间线） */
+/* Bank 区：上下两行——第 1 行 bank 按钮（A B +），第 2 行播放序列槽位（O O +） */
 .bank-tabs {
-  display: grid;
-  grid-auto-flow: row;
-  grid-template-columns: repeat(2, 40px);
-  grid-template-rows: repeat(2, 40px);
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.bank-col {
+  display: flex;
+  flex-direction: row;
   align-items: center;
+  gap: 8px;
+}
+
+/* “+” 新增按钮（bank / 槽位） */
+.bank-add,
+.slot-add {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.bank-add:hover:not(:disabled),
+.slot-add:hover:not(:disabled) {
+  color: var(--text);
+  border-color: #444;
+}
+
+.bank-add:disabled,
+.slot-add:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* 播放序列槽位圆（默认空心，可拖入 / 点选 bank） */
+.seq-slot {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, border-color 0.15s, box-shadow 0.2s;
+}
+
+.seq-slot.filled {
+  border-style: solid;
+  border-color: var(--border);
+  background: #242424;
+  color: var(--text);
+}
+
+.seq-slot.pick-target {
+  border-color: #fff;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.seq-slot.drop-hover {
+  border-color: #fff;
+}
+
+/* 播放中当前序列槽位呼吸动画 */
+@keyframes seq-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); transform: scale(1); }
+  50% { box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.35); transform: scale(1.08); }
+}
+.seq-slot.playing-current {
+  border-color: #fff;
+  color: #fff;
+  animation: seq-breathe 1.2s ease-in-out infinite;
+}
+
+/* 重复次数小圆点：贴底部居中、横向排列 */
+.slot-repdots {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  gap: 3px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.rep-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.85);
+}
+
+.rep-num {
+  font-size: 9px;
+  line-height: 1;
+  color: #fff;
+}
+
+.bank-btn.dragging {
+  opacity: 0.5;
+}
+
+.bank-btn.pickable {
+  cursor: copy;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
 
 /* 播放控制：2×2 网格（播放 重播 / 清除 录制）*/
@@ -2190,6 +2312,11 @@ body {
   line-height: 1;
 }
 
+/* 打击模式节奏芯片：左侧色条区分于音序节奏 */
+.dp-rhythm-chip {
+  border-left: 3px solid var(--accent, #7c6aef);
+}
+
 .rhythm-actions {
   display: none;
   gap: 6px;
@@ -3450,6 +3577,51 @@ body {
 .app.dp-coarse .dp-layers {
   bottom: 12px;
   left: 10px;
+}
+
+/* iPad 触控优化：工具栏与 Loop 按钮放大 */
+.app.dp-coarse .dp-toolbar {
+  gap: 10px;
+  min-height: 52px;
+}
+.app.dp-coarse .dp-pill {
+  padding: 9px 14px;
+  font-size: 13px;
+  border-radius: 10px;
+  min-height: 40px;
+}
+.app.dp-coarse .dp-pill svg {
+  width: 15px;
+  height: 15px;
+}
+/* Loop 按钮：主操作，尺寸更大、边框更明显 */
+.app.dp-coarse .dp-pill.dp-loop {
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 14px;
+  min-height: 52px;
+  gap: 8px;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--panel);
+}
+.app.dp-coarse .dp-pill.dp-loop svg {
+  width: 20px;
+  height: 20px;
+}
+.app.dp-coarse .dp-pill.dp-loop .dp-loop-count {
+  min-width: 20px;
+  height: 20px;
+  font-size: 11px;
+  border-radius: 10px;
+}
+.app.dp-coarse .dp-pill.dp-loop.recording {
+  background: rgba(255, 77, 79, 0.12);
+  border-color: rgba(255, 77, 79, 0.6);
+  box-shadow: 0 0 20px 4px rgba(255, 77, 79, 0.3);
+}
+.app.dp-coarse .dp-pill:active {
+  transform: scale(0.94);
 }
 
 .dp-layers i {

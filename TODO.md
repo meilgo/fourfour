@@ -16,8 +16,18 @@
     - [ ] 管理端原有节奏管理（列表/新建/复制/删除）如何与 bank 槽位共存，需在实现时确定
   - [ ] **采样与套件配置的音频交互优化** — 试听、拖拽、播放反馈等交互体验完善
   - [ ] **保存与导出的优化** — 会话保存、导出流程简化与校验
-- [ ] **打击模式** — 完成实时打击垫交互
+- [ ] **打击模式** — 实时打击垫交互，当前处于独立模式（未与音序联动）
+  - [x] Loop 分层录制、实时量化、自动测速
+  - [x] 打击模式与音序模式暂时解耦（`DP_LINKED_TO_SEQ = false`）
+  - [x] 打击模式独立节奏命名空间（`dpRhythms`，localStorage 持久化，专属节奏 chip）
+  - [x] 播放层隔离：音序网格在打击模式静音、loop 层不泄漏到音序模式
+  - [x] 键盘 L 快捷绑定 Loop 开关
+  - [x] iPad 触控优化：Loop 按钮放大至 52px，其他 pill 40px
+  - [ ] 节奏 chip 删除/重命名操作区
+  - [ ] 与音序模式的联动关系重设计（当前临时关闭，待重新定义后启用）
 - [ ] **体验优化** — 修复现有核心功能的体验问题
+  - [x] 播放序列 UI 优化：seq-slot 加入 Reveal 光效、播放中当前槽位呼吸动画、重复次数小圆点移到底部横向排列
+  - [x] 打击模式视觉隔离修复：播放时音序网格内容不再驱动打击 pad 小圆点闪动
 
 ## 🟡 中优先级（下周）
 - [ ] **象限面板** — 类似库乐队，四象限（简单/复杂/安静/吵闹）自动生成节奏
@@ -32,6 +42,11 @@
 （请补充：当前遇到的 bug 或体验问题）
 
 ## 最近更新
+- 2026-09-23: 打击模式与音序模式暂时解耦：新增 `DP_LINKED_TO_SEQ` 开关（默认 false），关断进入/退出模式时重置网格、强制合并时间线、loop 写入音序等 8 处耦合点；播放层隔离：`playStep` 打击模式跳过音序网格、loop 层仅限打击模式回放；`start()` 打击模式无 loop 时提示“录制 loop”面。 `dpUpdateSoundingPads` 修复未联动时音序网格内容仍驱动 pad 小圆点闪动问题（script.js）
+- 2026-09-23: 打击模式独立节奏命名空间：新增 `dpRhythms` （localStorage `fourfour_dp_rhythms_v1`）存储 loop 层+上下文；进入打击模式默认空白或加载当前节奏；保存为打击节奏（不触碰 `bankStates`）；节奏 chip 行新增紫色左边条的打击节奏；跨模式点击路字：音序模式点打击节奏→提示切换，打击模式点音序节奏→提示不支持（script.js / style.css）
+- 2026-09-23: 打击模式键盘 L 快捷绑定 Loop 开关（`dpKeydown` 内，仅打击模式有效）（script.js）
+- 2026-09-23: iPad 打击模式 Loop 按钮触控优化：`.dp-coarse .dp-loop` 放大至 52px 高，字体 16px 加粗，图标 20×20，录制态背景红色半透明+发光；其他 pill 统一提升至少 40px 满足 Apple 44pt 触控建议（style.css）
+- 2026-09-23: 播放序列 UI 优化：①`.seq-slot.filled` 加入 Reveal 光效（悬停描边+光晕，与其他按钮一致）；②新增 `@keyframes seq-breathe` 呼吸动画，播放中 `updateSeqSlotHighlight()` 给当前槽位加 `.playing-current`；③重复次数小圆点从右侧竖向移到底部横向排列（`slot-repdots` 改 `bottom:-8px; flex-direction:row`）；`buildPlayOrder` 新增 `slotIdx` 字段供呼吸高亮查询（style.css / script.js）
 - 2026-09-22: pad 面板光效优化：①修复音序网格边缘光晕被截断问题——`.seq-scroll` 改为 `overflow: visible`，box-shadow 与 glow-canvas bleed 不再被硬裁；② `revealSelectors` 加入 `.track-btn`，M/S 按钮可接收相邻 active pad 的 Reveal 方向性描边；③传输区布局重组——新增 `.transport-cluster` CSS Grid，mode-switch 对齐播放按钮行（grid-row:1）、record-timer 对齐录制按钮行（grid-row:2），列宽固定 76px 确保 timer 出现时 mode-switch 不右移；修复 `.record-timer` `display:flex` 覆盖 `[hidden]` 的 bug（加 `.record-timer[hidden]{display:none}`）；④ bank-tabs `margin-right` 改为 98px（= track-volumes 92px + gap 6px），右边缘对齐音序网格最后一列，BPM/音量随之左移；⑤ `.brand` 加 `align-self: flex-start; margin-top: 4px`，与播放按钮行水平对齐；⑥ pad hover 内部径向光晕移除（`.pad-hover-glow` opacity 始终为 0），只保留外部 box-shadow 光晕（style.css rev=145 / script.js rev=163）
 - 2026-09-20: 取消频谱面板峰值帽：移除频谱条顶部被音频条顶起后缓慢落下的白色小帽，只保留频谱条本体的快攻慢放惯性（script.js rev=159）
 - 2026-09-20: 取消频谱面板播放头白色进度条：进度反馈保留在 pad/beat 区域，避免 display-stage 与 pad 面板重复表达（style.css rev=137）

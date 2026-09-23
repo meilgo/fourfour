@@ -3,6 +3,7 @@
 window.FOURFOUR_PRESETS = {
   STEPS: 16,
   BANKS: 4,
+  MAX_BANKS: 8, // 用户可添加的最大 bank 组数（A..H）；BANKS 保留为旧数据/性能缓冲基准
   instruments: ["Perc", "Crash", "Ride", "Hi-Hat", "Rim", "Tom Hi", "Snare", "Kick"],
   kits: {
     Acoustic: {

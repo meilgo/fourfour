@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>FourFour 放肆 — Drum Machine</title>
-  <link rel="stylesheet" href="style.css?rev=145" />
+  <link rel="stylesheet" href="style.css?rev=146" />
 <link rel="stylesheet" href="kit-management.css" />
 <link rel="stylesheet" href="hierarchical-kit-management.css" />
 <link rel="stylesheet" href="client-kit-editor.css" />
@@ -111,14 +111,10 @@
           </div>
         </div>
         <div class="bank-tabs" id="bankTabs">
-          <button class="bank-btn active" data-bank="0" data-i18n-attr="aria-label:bankPattern" data-bank-n="1">A</button>
-          <button class="bank-btn" data-bank="1" data-i18n-attr="aria-label:bankPattern" data-bank-n="2">B</button>
-          <button class="bank-btn" data-bank="2" data-i18n-attr="aria-label:bankPattern" data-bank-n="3">C</button>
-          <button class="bank-btn bank-merge" data-bank="merge" type="button" data-i18n-attr="aria-label:mergedTimeline;title:mergedTimeline" aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <path d="M4 8h11a5 5 0 0 1 0 10H4l3-3M20 16H9a5 5 0 0 1 0-10h11l-3 3" />
-            </svg>
-          </button>
+          <!-- 第 1 列：动态 bank 按钮（A、B… + 添加） -->
+          <div class="bank-col bank-col-list" id="bankList"></div>
+          <!-- 第 2 列：播放序列槽位（圆形空格 + 添加） -->
+          <div class="bank-col bank-col-seq" id="seqSlots"></div>
         </div>
       </header>
 
@@ -352,6 +348,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <script src="data.js"></script>
-  <script src="script.js?rev=163"></script>
+  <script src="script.js?rev=164"></script>
 </body>
 </html>

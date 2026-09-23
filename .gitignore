@@ -1,3 +1,5 @@
 .DS_Store
 *.reveal-backup
 .trae/
+.qoder/
+fourfour-admin-data*.json
