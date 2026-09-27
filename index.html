@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>FourFour 放肆 — Drum Machine</title>
-  <link rel="stylesheet" href="style.css?rev=146" />
+  <link rel="stylesheet" href="style.css?rev=160" />
 <link rel="stylesheet" href="kit-management.css" />
 <link rel="stylesheet" href="hierarchical-kit-management.css" />
 <link rel="stylesheet" href="client-kit-editor.css" />
@@ -111,10 +111,18 @@
           </div>
         </div>
         <div class="bank-tabs" id="bankTabs">
-          <!-- 第 1 列：动态 bank 按钮（A、B… + 添加） -->
+          <!-- 第 1 行：bank / Loop 按钮 + 右侧小标题 -->
           <div class="bank-col bank-col-list" id="bankList"></div>
-          <!-- 第 2 列：播放序列槽位（圆形空格 + 添加） -->
-          <div class="bank-col bank-col-seq" id="seqSlots"></div>
+          <!-- 第 2 行：播放序列槽位 + 接龙播放按钮（固定在最右，与上方 Loop/Bank 标题同列居中） -->
+          <div class="bank-col bank-col-seq">
+            <div class="seq-slots-inner" id="seqSlots"></div>
+            <button class="dp-pill dp-arrange-play" id="dpArrangePlayBtn" type="button" data-i18n-attr="aria-label:dpArrangePlay;title:dpArrangePlay">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <span data-i18n="dpArrangePlay">接龙</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -123,6 +131,10 @@
         <canvas class="spectrum-canvas" id="spectrumCanvas" data-i18n-attr="aria-label:audioSpectrum"></canvas>
         <div class="screen-idle" aria-hidden="true"></div>
         <div class="motion-layer" id="motionLayer"></div>
+        <div class="dp-beat-numbers" id="dpBeatNumbers" aria-hidden="true">
+          <span class="dp-bar-indicator" id="dpBarIndicator"></span>
+          <span class="beat-digit down">1</span><span class="beat-digit">2</span><span class="beat-digit">3</span><span class="beat-digit">4</span>
+        </div>
       </div>
 
       <div class="sequencer-area" id="sequencerArea">
@@ -144,7 +156,6 @@
             <span class="dp-mode-icon" aria-hidden="true"></span>
             <span data-i18n="padModeTitle">打击模式</span>
           </span>
-          <div class="dp-step-dots" id="dpStepDots" aria-hidden="true"></div>
           <div class="dp-toolbar-spacer"></div>
           <button class="dp-pill dp-loop" id="dpLoopBtn" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -156,12 +167,42 @@
             <span data-i18n="loop">Loop</span>
             <span class="dp-loop-count" aria-hidden="true"></span>
           </button>
+          <button class="dp-pill dp-loop-mode" id="dpLoopModeBtn" type="button" aria-haspopup="true" aria-label="Loop 长度">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M9 4v16M15 4v16" />
+            </svg>
+            <span class="dp-loop-mode-text" data-i18n="loopModeFree">自由</span>
+          </button>
+          <button class="dp-pill dp-save-loop" id="dpSaveLoopBtn" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            <span data-i18n="dpSaveLoop">存为 Loop</span>
+            <span class="dp-save-loop-letter" aria-hidden="true"></span>
+          </button>
+          <button class="dp-pill dp-accent" id="dpAccentBtn" type="button" hidden data-i18n-attr="aria-label:dpAccent;title:dpAccent">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9 12 2" />
+            </svg>
+            <span data-i18n="dpAccent">重音</span>
+          </button>
           <button class="dp-pill dp-clear" id="dpLoopClearBtn" type="button" hidden>
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
             </svg>
             <span data-i18n="loopClear">清空</span>
           </button>
+          <button class="dp-pill dp-undo" id="dpLoopUndoBtn" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 14L4 9l5-5" />
+              <path d="M4 9h11a5 5 0 0 1 0 10H9" />
+            </svg>
+            <span data-i18n="loopUndo">撤销</span>
+          </button>
+          <div class="dp-layer-chips" id="dpLayerChips" hidden></div>
           <button class="dp-pill dp-tap" id="dpTapBtn" type="button" data-i18n-attr="aria-label:tapTempo;title:tapTempo">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v6l4 2" />
@@ -169,7 +210,8 @@
             </svg>
             <span data-i18n="tapTempo">TAP</span>
           </button>
-          <span class="dp-hint" id="dpLoopHint" aria-hidden="true"></span>
+          <span class="dp-beat-dot" id="dpBeatDot" aria-hidden="true"></span>
+           <span class="dp-hint" id="dpLoopHint" aria-hidden="true"></span>
           <button class="dp-pill dp-save" id="dpSaveBtn" type="button">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
@@ -348,6 +390,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <script src="data.js"></script>
-  <script src="script.js?rev=164"></script>
+  <script src="script.js?rev=184"></script>
 </body>
 </html>

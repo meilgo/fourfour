@@ -31,6 +31,8 @@ const i18n = {
     sequenceLabel: "Order",
     addBank: "Add a bank",
     addSlot: "Add a step to the play order",
+    rowLoop: "Loop",
+    rowBank: "Bank",
     seqSlotEmpty: "Empty step — click to assign a bank",
     setRepeat: "Set repeat count",
     repeatHint: "How many times to play this bank (1-8)",
@@ -163,17 +165,45 @@ const i18n = {
     loop: "Loop",
     loopRecording: "REC…",
     loopClear: "Clear",
-    saveEmpty: "Nothing to save yet — hit some pads first",
+    loopModeTitle: "Layer Bars",
+    loopModeFree: "Free",
+    loopBars1: "1 Bar",
+    loopBars2: "2 Bars",
+    loopBars4: "4 Bars",
+    loopBarsUnit: "Bars",
+    loopUndo: "Undo",
+    loopUndoRecording: "Stop recording before undo",
+    overdubHint: "Overdub: recording onto the running loop",
+    lockedFirstTakeHint: "Fixed loop playing \u2014 tap along to the click",
+    saveEmpty: "Nothing to save yet \u2014 hit some pads first",
     loopMax: "Up to 8 loop layers",
     mergedTimeline: "Merge A–D into one continuous timeline",
     tapTempo: "TAP",
     loopBpmHint: "Tap the kick a few times to set BPM first (or use TAP)",
     playNeedLoop: "No loop recorded yet \u2014 tap LOOP and hit some pads to record",
     dpSaveRhythm: "Save as Pad Rhythm",
-    dpSaveEmpty: "No loops recorded yet",
+    dpSaveEmpty: "No loops or arrangement to save yet",
     dpRhythmNeedPadMode: "This rhythm is only available in Pad mode. Switch now?",
     seqRhythmNeedSeqMode: "Sequencer rhythms can't be used in Pad mode",
     goToPadMode: "Switch to Pad",
+    dpSaveLoop: "Save as Loop",
+    dpSaveLoopNeed: "Record a loop first, then save it",
+    dpLoadLoop: "Click to load and edit this Loop",
+    dpBankLoaded: "Loaded Loop{n} into workspace",
+    dpBankFull: "Loop slots are full",
+    dpDeleteLoop: "Delete Loop",
+    dpDeleteLoopConfirm: "Delete Loop{n}? This can't be undone.",
+    dpArrangePlay: "Arrangement",
+    dpArrangeEmpty: "Sequence is empty \u2014 add some Loop slots first",
+    dpAccent: "Accent",
+    dpAccentNoNote: "No note nearby to accent",
+    dpAccentEmpty: "Record a loop before adding accents",
+    dpAccentNeedWorkspace: "Accents work on the workspace; stop arrangement first",
+    dpAccentArmed: "Play along and hit pads \u2014 snaps to the nearest note as an accent",
+    dpSeqAddLoop: "Add a Loop slot",
+    dpSeqAddRest: "Add a rest",
+    dpRest: "Rest",
+    dpReRecordLayer: "Re-record this layer",
     insertColumnFront: "Insert a blank column before the first",
     deleteColumnFront: "Delete the first column",
     addColumnEnd: "Add a blank column at the end",
@@ -240,6 +270,8 @@ const i18n = {
     sequenceLabel: "顺序",
     addBank: "增加一组 bank",
     addSlot: "增加一个播放步骤",
+    rowLoop: "Loop",
+    rowBank: "Bank",
     seqSlotEmpty: "空步骤—点击选择一个 bank",
     setRepeat: "设置重复次数",
     repeatHint: "该 bank 连续播放几遍（1-8）",
@@ -372,6 +404,16 @@ const i18n = {
     loop: "Loop",
     loopRecording: "录制中…",
     loopClear: "清空",
+    loopModeTitle: "本层小节数",
+    loopModeFree: "自由",
+    loopBars1: "1 小节",
+    loopBars2: "2 小节",
+    loopBars4: "4 小节",
+    loopBarsUnit: "小节",
+    loopUndo: "撤销",
+    loopUndoRecording: "请先停止录制再撤销",
+    overdubHint: "叠录：正在往运行中的循环上叠加",
+    lockedFirstTakeHint: "固定循环播放中——跟着 click 敲即可录制",
     saveEmpty: "还没有打击内容，先敲几个 pad 吧",
     loopMax: "最多叠加 8 层循环",
     mergedTimeline: "将 A–D 合并为一条完整时间线",
@@ -379,10 +421,28 @@ const i18n = {
     loopBpmHint: "建议先敲击底鼓确定 BPM，或用 TAP 按钮设置",
     playNeedLoop: "还没有录制 loop，先点 LOOP 敲几下录制吧",
     dpSaveRhythm: "保存为打击节奏",
-    dpSaveEmpty: "还没有录制任何 loop",
+    dpSaveEmpty: "还没有可保存的 loop 或接龙内容",
     dpRhythmNeedPadMode: "此节奏仅适用于打击模式，是否切换？",
     seqRhythmNeedSeqMode: "打击模式不支持音序节奏",
     goToPadMode: "切换到打击模式",
+    dpSaveLoop: "存为 Loop",
+    dpSaveLoopNeed: "先录一段 loop，再保存",
+    dpLoadLoop: "点击可载入并继续编辑此 Loop",
+    dpBankLoaded: "已载入 Loop{n} 到工作区",
+    dpBankFull: "Loop 数量已满",
+    dpDeleteLoop: "删除 Loop",
+    dpDeleteLoopConfirm: "删除 Loop{n}？此操作不可撤销。",
+    dpArrangePlay: "接龙",
+    dpArrangeEmpty: "序列为空，先添加 Loop 槽",
+    dpAccent: "重音",
+    dpAccentNoNote: "附近没有音符可加重音",
+    dpAccentEmpty: "先录一段 Loop 再叠重音",
+    dpAccentNeedWorkspace: "重音作用于工作区，先退出接龙播放",
+    dpAccentArmed: "跟着循环敲 pad 即叠加重音（自动吸附到最近音符）",
+    dpSeqAddLoop: "加 Loop 槽",
+    dpSeqAddRest: "加休止",
+    dpRest: "休止",
+    dpReRecordLayer: "重录该层",
     insertColumnFront: "在第一列前插入一列空白",
     deleteColumnFront: "删除第一列",
     addColumnEnd: "在末尾增加一列空白",
@@ -895,9 +955,6 @@ const patternChannels = window.FOURFOUR_PRESETS.patternChannels;
 // 节奏预设中的重音标记位置
 const patternAccents = window.FOURFOUR_PRESETS.patternAccents;
 
-// 管理员节奏的 BPM / 套件 覆盖（由 admin-loader 注入）
-const adminRhythmMeta = window.FOURFOUR_ADMIN_RHYTHM_META || {};
-
 const CUSTOM_BLANK_NAME = "__custom__";
 const CUSTOM_PATTERN_KEY = "fourfour_custom_patterns";
 let customPatterns = {};
@@ -1243,11 +1300,6 @@ async function selectRhythm(name) {
     } else if (name === "Techno") {
       setBpm(132);
       setKit("808");
-    }
-    const meta = adminRhythmMeta[name];
-    if (meta) {
-      if (meta.bpm) setBpm(meta.bpm);
-      if (meta.kit && meta.kit !== currentKit) setKit(meta.kit);
     }
   } else if (isCustomRhythm(name) && customPatterns[name].bpm) {
     setBpm(customPatterns[name].bpm);
@@ -1661,7 +1713,7 @@ function getMaxLayer(rowIdx) {
   return Math.max(1, Array.isArray(urls) ? urls.length : 1);
 }
 
-function playInstrument(name, when, layer, channelKey, step) {
+function playInstrument(name, when, layer, channelKey, step, forceAccent) {
   const buffers = sampleBuffers[channelKey ?? name];
   if (!audioCtx || !buffers || buffers.length === 0) return;
   wakeSpectrum(); // 试听/演奏即唤醒频谱；静默后由能量衰减自动停靠
@@ -1680,7 +1732,7 @@ function playInstrument(name, when, layer, channelKey, step) {
   const kit = kits[currentKit] ?? {};
   const kitMasterGain = kit.masterGain ?? 1;
   const kitChannelGain = kit.channelGains?.[name] ?? 1;
-  const isAccent = accentSteps.includes(step);
+  const isAccent = forceAccent === true || accentSteps.includes(step);
   let finalGain = volume * (trackVolumes[instIdx] ?? 1) * kitMasterGain * kitChannelGain * sampleGain;
   if (isAccent) finalGain = 1;
   gain.gain.value = isAudible ? finalGain : 0;
@@ -1700,8 +1752,8 @@ function playStep(step, time) {
   // 合并时间线：step 为全局 0..63，映射到 bank 与列；普通模式直接用当前 bank
   const bank = mergedTimeline ? Math.floor(step / STEPS) : currentBank;
   const col = mergedTimeline ? step % STEPS : step;
-  // 未联动且处于打击模式：完全隔离，不回放音序网格（仅下方 loop 层发声）
-  if (!(dpPadModeActive && !DP_LINKED_TO_SEQ)) {
+  // 打击模式与音序完全隔离：不回放音序网格（仅下方 loop 层发声）
+  if (!dpPadModeActive) {
     bankStates[bank].forEach((row, rowIdx) => {
       const layer = row[col];
       if (layer > 0) {
@@ -1712,16 +1764,41 @@ function playStep(step, time) {
   }
   // 打击模式 loop 层：仅在打击模式回放（与音序隔离，不泄漏到音序模式）
   if (dpPadModeActive) {
-    dpLoopLayers.forEach((layer) => {
-      const s = step % layer.length;
-      for (let r = 0; r < instruments.length; r++) {
-        const v = layer.grid[r][s];
-        if (v > 0) {
-          const channel = getActiveChannel(r);
-          playInstrument(instruments[r], when, Math.min(v, getMaxLayer(r)), channel.key, step);
-        }
+    if (dpPlayArrangement) {
+      // 接龙模式：按当前段的 bank 层快照发声（休止段不发）
+      const seg = dpArrOrder[dpArrSeg];
+      if (seg && seg.type === "bank") {
+        const bk = dpBanks[seg.bank];
+        if (bk) playLayersAt(bk.layers, dpArrSegStep, when);
       }
-    });
+    } else {
+      // 工作区模式：循环回到第 0 步记录锚点；locked 录第一遍整拍 click 带数拍
+      if (step === 0) dpLoopAnchorTime = when;
+      if (dpLoopMode === "locked" && dpLoopRecording && dpLoopLayers.length === 0 && step % 4 === 0) {
+        dpClick(when, step === 0);
+      }
+      playLayersAt(dpLoopLayers, step, when, (dpLoopRecording && dpReRecordIdx >= 0) ? dpReRecordIdx : -1);
+    }
+  }
+}
+
+// 对给定层集在步位 s 发声（工作区与接龙共用）：短层按自身长度自然循环，offset 之前静音。
+// 不传 step：重音(accentSteps)是音序概念，与打击无关；传入会造成各次打击音量不一致。
+function playLayersAt(layers, s, when, skipIdx) {
+  for (let li = 0; li < layers.length; li++) {
+    if (li === skipIdx) continue; // 重录时默该层
+    const layer = layers[li];
+    const off = layer.offset || 0;
+    if (s < off) continue; // 本层尚未“进入”
+    const pos = (s - off) % layer.length;
+    for (let r = 0; r < instruments.length; r++) {
+      const v = layer.grid[r][pos];
+      if (v > 0) {
+        const acc = (layer.accents && layer.accents[r]) ? layer.accents[r][pos] : 0;
+        const channel = getActiveChannel(r);
+        playInstrument(instruments[r], when, Math.min(v, getMaxLayer(r)), channel.key, undefined, acc === 1);
+      }
+    }
   }
 }
 
@@ -2371,15 +2448,17 @@ window.addEventListener("touchend", () => {
 });
 
 function updatePlayhead(step) {
+  // 打击模式与音序完全独立：不驱动音序播放头，只刷新 pad 发声小圆点
+  if (dpPadModeActive) {
+    dpUpdateSoundingPads(step);
+    dpUpdateBeatNumbers(step);
+    return;
+  }
   // 显示区左缘已与第一列 pad 对齐；列间距 6px，列数取当前网格实际值
   // （合并时间线下为 64，旧版硬编码 16 会导致播放头越出显示区）
   const cols = dpGridCols();
   playheadBar.style.width = `calc((100% - ${(cols - 1) * 6}px) / ${cols})`;
   playheadBar.style.left = `calc(${step} * ((100% - ${(cols - 1) * 6}px) / ${cols} + 6px))`;
-  if (dpPadModeActive) {
-    updateDpStepDots(step);
-    dpUpdateSoundingPads(step);
-  }
 }
 
 let prevStep = -1;
@@ -2645,9 +2724,47 @@ function triggerAccentPadHit(step) {
   }
 }
 
+// 打击模式播放头循环长度：取所有已录 loop 层的最大跨度（至少一个小节 = STEPS）。
+// 打击模式与音序完全独立，loop 长度由用户录制的实际跨度决定（几小节都行），不再受 64 列上限。
+function dpPlayheadLoopLength() {
+  // locked 且尚未录入任何层：播放头空跑本层预设长度网格（配合数拍）
+  if (dpLoopMode === "locked" && dpLoopLayers.length === 0) return dpFixedLen();
+  let len = STEPS;
+  dpLoopLayers.forEach((l) => {
+    const end = (l.offset || 0) + Math.max(1, Math.floor(l.length) || 0);
+    if (end > len) len = end;
+  });
+  return len;
+}
+
 function advanceStep() {
   const secondsPerBeat = 60.0 / bpm;
   nextNoteTime += 0.25 * secondsPerBeat; // 16th note = 1/4 beat
+  // 打击模式：与音序完全隔离，播放头按已录 loop 的完整长度循环，
+  // 不受音序 16 步限制，避免超出部分的鼓点被截断、节奏与实录不一致。
+  if (dpPadModeActive) {
+    if (dpPlayArrangement) {
+      // 接龙模式：在展开段序列上推进；currentStep = 展开时间线全局步（供播放头/拍号）
+      if (dpArrOrder.length) {
+        dpArrSegStep++;
+        const seg = dpArrOrder[dpArrSeg];
+        if (seg && dpArrSegStep >= seg.steps) {
+          dpArrRepLeft--;
+          if (dpArrRepLeft <= 0) {
+            dpArrSeg = (dpArrSeg + 1) % dpArrOrder.length;
+            dpArrRepLeft = dpArrOrder[dpArrSeg].repeat;
+          }
+          dpArrSegStep = 0;
+          dpUpdateSeqSlotHighlight();
+        }
+      }
+      dpArrGlobalStep = (dpArrGlobalStep + 1) % (dpArrTotal || 1);
+      currentStep = dpArrGlobalStep;
+      return;
+    }
+    currentStep = (currentStep + 1) % dpPlayheadLoopLength();
+    return;
+  }
   // 合并时间线：在绿点（起点）与黄点（终点）之间循环——
   // 到达终点后回绕到起点；越界（起点之前/终点之后）则跳回起点。
   // 普通模式 16 步后切 bank。
@@ -2712,6 +2829,10 @@ function drawLoop() {
     updateBeatMarkers(lastDrawnStep);
     triggerAccentPadHit((lastDrawnStep + 1) % STEPS);
     pulseMotion();
+    // locked 录第一遍：可闻步落在整拍时闪一下拍子点
+    if (dpPadModeActive && dpLoopMode === "locked" && dpLoopRecording && dpLoopLayers.length === 0 && lastDrawnStep % 4 === 0) {
+      dpPulseBeatDot(lastDrawnStep === 0);
+    }
     prevStep = lastDrawnStep;
   }
   drawRaf = requestAnimationFrame(drawLoop);
@@ -2719,9 +2840,9 @@ function drawLoop() {
 
 async function start() {
   if (isPlaying || isLoadingAudio) return;
-  // 未联动的打击模式：与音序完全隔离。尚无任何 loop 时，
-  // 播放不应发出音序节奏——不启动，提示用户先录制 loop。
-  if (!DP_LINKED_TO_SEQ && dpPadModeActive && dpLoopLayers.length === 0 && !dpLoopRecording) {
+  // 打击模式与音序完全隔离：free 尚无任何 loop 时，不发出音序节奏——提示先录制。
+  // locked 允许无层启动（空跑固定网格 + 数拍，供边听边 punch）。
+  if (dpPadModeActive && !dpPlayArrangement && dpLoopMode === "free" && dpLoopLayers.length === 0 && !dpLoopRecording) {
     dpShowHint(t("playNeedLoop"));
     return;
   }
@@ -2729,7 +2850,9 @@ async function start() {
   if (isPlaying || isLoadingAudio) return;
   isPlaying = true;
   playBtn.classList.add("playing");
+  if (typeof dpArrangePlayBtnEl !== "undefined" && dpArrangePlayBtnEl) dpArrangePlayBtnEl.classList.toggle("playing", dpPadModeActive ? dpPlayArrangement : true);
   appEl.classList.add("is-playing");
+  dpRefreshBeatNumbers();
   playheadBar.classList.add("on");
   displayStage.classList.remove("is-idle");
   wakeSpectrum();
@@ -2740,7 +2863,14 @@ async function start() {
   // 让第一拍在极短的缓冲后响起，并把 currentStep 重置到第一拍之前
   // 合并时间线：置于终点，使首次 advanceStep 回绕到起点（绿点）
   nextNoteTime = audioCtx.currentTime - (60.0 / bpm / 4) + 0.05;
-  if (mergedTimeline) {
+  if (dpPadModeActive) {
+    if (dpPlayArrangement) {
+      buildDpArrangement(); // 重置接龙游标（dpArrSegStep 预置为首段 steps-1，首次 advanceStep 落到 0）
+      currentStep = 0;
+    } else {
+      currentStep = dpPlayheadLoopLength() - 1; // 首次 advanceStep 回到第 0 步
+    }
+  } else if (mergedTimeline) {
     currentStep = dpLoopMarker;
   } else {
     resetPlayheadSeq(); // 普通模式：按播放序列从首位开始
@@ -2754,9 +2884,13 @@ async function start() {
 
 function stop() {
   isPlaying = false;
+  dpRefreshBeatNumbers();
   prevStep = -1;
   lastDrawnStep = -1;
   playBtn.classList.remove("playing");
+  if (typeof dpArrangePlayBtnEl !== "undefined" && dpArrangePlayBtnEl) dpArrangePlayBtnEl.classList.remove("playing");
+  dpPlayArrangement = false;
+  lastDpHighlightSlot = -1;
   appEl.classList.remove("is-playing");
   playheadBar.classList.remove("on");
   displayStage.classList.add("is-idle");
@@ -2771,7 +2905,6 @@ function stop() {
     accentHitTimer = null;
   }
   document.querySelectorAll(".pad.accent-hit").forEach((pad) => pad.classList.remove("accent-hit"));
-  updateDpStepDots(-1); // 停止时清空打击模式的步进指示
   // 停止时清除序列槽位呼吸高亮
   lastHighlightSlot = -1;
   document.querySelectorAll(".seq-slot.playing-current").forEach((el) => el.classList.remove("playing-current"));
@@ -2813,7 +2946,7 @@ function stop() {
 playBtn.addEventListener("click", () => {
   if (isLoadingAudio) return;
   if (isPlaying) stop();
-  else start();
+  else { dpPlayArrangement = false; start(); } // 工作区播放：确保非接龙
 });
 
 if (restartBtn) {
@@ -3434,8 +3567,8 @@ if (volumeIconBtn) {
 /* ---------- Reveal Highlight：按距离弥散到周围按钮 ---------- */
 // 移动端只让核心交互元素参与 Reveal，减少事件触发时的计算量
 const revealSelectors = pointerCoarse
-  ? ".pad, .chip, .play-btn, .bank-btn, .vol-bar, .track-btn, .dp-pad, .dp-pill"
-  : ".pad, .chip, .step-btn, .play-btn, .panel-toggle, .toggle, .bank-btn, .vol-bar, .track-btn, .morph-menu, .dp-pad, .dp-pill";
+  ? ".pad, .chip, .play-btn, .bank-btn, .vol-bar, .track-btn, .dp-pad, .dp-pill, .seq-slot.filled"
+  : ".pad, .chip, .step-btn, .play-btn, .panel-toggle, .toggle, .bank-btn, .vol-bar, .track-btn, .morph-menu, .dp-pad, .dp-pill, .seq-slot.filled";
 let revealEls = [];
 let revealItems = []; // 缓存元素中心点，避免 mousemove 时强制重排
 let revealRaf = null;
@@ -4242,12 +4375,14 @@ function setupChips(container, isRhythm = false) {
       }
       // 正常加载
       if (chip.dataset.dpRhythm) {
-        // 打击节奏：恢复 loop layers
-        dpLoopLayers = dpRhythms[name].layers.map((l) => ({ grid: l.grid, length: l.length }));
+        // 打击节奏：恢复 loop layers + banks/seq（接龙）
+        dpLoopLayers = dpRhythms[name].layers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) }));
+        dpRestoreBanksSeq(dpRhythms[name]);
         dpCurrentRhythm = name;
         if (dpRhythms[name].bpm) setBpm(dpRhythms[name].bpm);
         if (dpRhythms[name].kit && dpRhythms[name].kit !== currentKit) setKit(dpRhythms[name].kit);
         selectDpRhythmChip(name);
+        if (dpPadModeActive) { renderDpBankList(); renderDpSeqSlots(); dpUpdateLoopUI(); }
       } else if (name === CUSTOM_BLANK_NAME) {
         await selectRhythm(CUSTOM_BLANK_NAME);
       } else {
@@ -4477,6 +4612,7 @@ const MAX_SLOT_REPEAT = 8;
 // 渲染第 1 列：动态 bank 圆按钮 + 末尾“+”
 function renderBankList() {
   if (!bankListEl) return;
+  if (dpPadModeActive) { renderDpBankList(); return; }
   bankListEl.innerHTML = "";
   for (let b = 0; b < bankCount; b++) {
     const btn = document.createElement("button");
@@ -4512,11 +4648,14 @@ function renderBankList() {
   add.disabled = bankCount >= MAX_BANKS;
   add.addEventListener("click", addBank);
   bankListEl.appendChild(add);
+  appendBankRowCaption("rowBank");
+  refreshRevealEls(); // bank 按钮 DOM 重建后刷新 Reveal 缓存，使新 bank 立即参与光效
 }
 
 // 渲染第 2 列：播放序列槽位（圆形，可空可填）+ 末尾“+”
 function renderSeqSlots() {
   if (!seqSlotsEl) return;
+  if (dpPadModeActive) { renderDpSeqSlots(); return; }
   seqSlotsEl.innerHTML = "";
   sequence.forEach((slot, i) => {
     const btn = document.createElement("button");
@@ -4546,18 +4685,31 @@ function renderSeqSlots() {
       btn.setAttribute("aria-label", t("seqSlotEmpty"));
     }
     if (pickingSlot === i) btn.classList.add("pick-target");
-    // 交互：拖放 / 点击 / 双击清除 / 右键设次数
+    // 交互：拖入 bank 设 bank / 拖动本槽重排顺序 / 点击 / 双击清除 / 右键设次数
+    btn.draggable = true;
+    btn.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", "slot:" + i);
+      e.dataTransfer.effectAllowed = "move";
+      btn.classList.add("dragging");
+    });
+    btn.addEventListener("dragend", () => btn.classList.remove("dragging"));
     btn.addEventListener("dragover", (e) => {
       e.preventDefault();
-      e.dataTransfer.dropEffect = "copy";
       btn.classList.add("drop-hover");
     });
     btn.addEventListener("dragleave", () => btn.classList.remove("drop-hover"));
     btn.addEventListener("drop", (e) => {
       e.preventDefault();
       btn.classList.remove("drop-hover");
-      const b = parseInt(e.dataTransfer.getData("text/plain"), 10);
-      if (!Number.isNaN(b)) setSlotBank(i, b);
+      const data = e.dataTransfer.getData("text/plain");
+      if (!data) return;
+      if (data.indexOf("slot:") === 0) {
+        const from = parseInt(data.slice(5), 10);
+        if (!Number.isNaN(from)) moveSeqSlot(from, i);
+      } else {
+        const b = parseInt(data, 10);
+        if (!Number.isNaN(b)) setSlotBank(i, b);
+      }
     });
     btn.addEventListener("click", () => {
       if (sequence[i]) {
@@ -4585,6 +4737,366 @@ function renderSeqSlots() {
   add.addEventListener("click", addSlot);
   seqSlotsEl.appendChild(add);
   lastHighlightSlot = -1; // DOM 重建，强制下次重新评估呼吸高亮
+  refreshRevealEls(); // 槽位 DOM 重建后刷新 Reveal 缓存，使已填槽位可被点亮
+}
+
+// —— 打击模式：顶部栏 pad 专用渲染（Loop bank + 接龙序列）——
+function dpBankLabel(i) { return bankName(i); }
+
+// bank 行右侧小标题：打击模式显示 Loop，音序模式显示 Bank
+function appendBankRowCaption(key) {
+  if (!bankListEl) return;
+  const cap = document.createElement("span");
+  cap.className = "bank-row-caption";
+  cap.setAttribute("data-i18n", key);
+  cap.textContent = t(key);
+  bankListEl.appendChild(cap);
+}
+
+// 深拷贝一组层（断开与 bank 快照的引用，避免编辑互污染）
+function dpCloneLayers(layers) {
+  return (layers || []).map((l) => ({
+    length: l.length,
+    offset: l.offset || 0,
+    grid: l.grid.map((row) => row.slice()),
+    accents: (l.accents ? l.accents.map((row) => row.slice()) : dpNewAccents(l.length)),
+  }));
+}
+
+// 点击已存 LoopX：把它的层快照还原回工作区再编辑（D6）
+function dpLoadBank(i) {
+  if (i < 0 || i >= dpBanks.length) return;
+  if (dpLoopRecording) dpStopLoopRecord();
+  dpLoopLayers = dpCloneLayers(dpBanks[i].layers);
+  dpEditingBank = i;
+  dpSelectedBank = i;
+  dpReRecordIdx = -1;
+  dpShowHint(t("dpBankLoaded", { n: bankName(i) }));
+  dpUpdateLoopUI();
+  renderDpBankList();
+}
+
+// 一段 bank 的总长度（步）= max(offset + length)
+function dpLayersLength(layers) {
+  let n = 0;
+  (layers || []).forEach((l) => {
+    const len = (l.offset || 0) + (l.length || 0);
+    if (len > n) n = len;
+  });
+  return n;
+}
+
+// 「存为 LoopX」：把工作区所有层快照存入下一个空 bank（或覆盖正在编辑的 bank），随后清空工作区（D4/D6）
+function dpSaveAsLoopBank() {
+  if (!dpLoopLayers.length) {
+    dpShowHint(t("dpSaveLoopNeed"));
+    return;
+  }
+  const layers = dpCloneLayers(dpLoopLayers);
+  const length = dpLayersLength(layers);
+  if (dpEditingBank >= 0 && dpEditingBank < dpBanks.length) {
+    // 覆盖正在编辑的 bank
+    dpBanks[dpEditingBank].layers = layers;
+    dpBanks[dpEditingBank].length = length;
+    dpBanks[dpEditingBank].name = bankName(dpEditingBank);
+  } else {
+    if (dpBanks.length >= MAX_BANKS) {
+      dpShowHint(t("dpBankFull"));
+      return;
+    }
+    dpBanks.push({ name: bankName(dpBanks.length), layers, length });
+  }
+  dpClearLoops(); // 重置工作区与 bank 编辑态，并重新渲染 Loop 行 + 静默持久化
+}
+
+// 删除一个已存 Loop bank：从 dpBanks 移除，并同步接龙槽位对该 bank 的引用（丢弃/前移索引）
+async function dpDeleteBank(i) {
+  if (i < 0 || i >= dpBanks.length) return;
+  const go = await openDialogModal({
+    title: t("tip"),
+    message: t("dpDeleteLoopConfirm", { n: bankName(i) }),
+    type: "confirm",
+    confirmText: t("ok"),
+    cancelText: t("cancel"),
+  });
+  if (!go) return;
+  dpBanks.splice(i, 1);
+  dpSeq = dpSeq.reduce((acc, slot) => {
+    if (slot && slot.type === "bank") {
+      if (slot.bank === i) return acc; // 引用被删 bank 的槽直接丢弃
+      if (slot.bank > i) slot.bank -= 1; // 索引前移
+    }
+    acc.push(slot);
+    return acc;
+  }, []);
+  if (dpEditingBank === i) dpEditingBank = -1; else if (dpEditingBank > i) dpEditingBank -= 1;
+  if (dpSelectedBank === i) dpSelectedBank = -1; else if (dpSelectedBank > i) dpSelectedBank -= 1;
+  if (dpPickingSlot >= dpSeq.length) dpPickingSlot = -1;
+  buildDpArrangement();
+  renderDpBankList();
+  renderDpSeqSlots();
+  dpUpdateLoopUI();
+  dpSaveToRhythmSilent();
+}
+
+function renderDpBankList() {
+  if (!bankListEl) return;
+  bankListEl.innerHTML = "";
+  dpBanks.forEach((bk, i) => {
+    const cell = document.createElement("span");
+    cell.className = "bank-cell";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bank-btn" + (i === dpSelectedBank ? " active" : "");
+    btn.dataset.dpBank = i;
+    btn.draggable = true;
+    btn.textContent = dpBankLabel(i);
+    btn.title = t("dpLoadLoop");
+    btn.setAttribute("aria-label", t("rowLoop") + " " + bankName(i));
+    btn.addEventListener("click", () => {
+      if (dpPickingSlot !== -1 && typeof dpSetSeqBank === "function") { dpSetSeqBank(dpPickingSlot, i); dpExitPicking(); }
+      else { dpLoadBank(i); }
+    });
+    btn.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", "dpb:" + i);
+      e.dataTransfer.effectAllowed = "copy";
+      btn.classList.add("dragging");
+    });
+    btn.addEventListener("dragend", () => btn.classList.remove("dragging"));
+    cell.appendChild(btn);
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "bank-del";
+    del.textContent = "\u00d7";
+    del.title = t("dpDeleteLoop");
+    del.setAttribute("aria-label", t("dpDeleteLoop") + " " + bankName(i));
+    del.addEventListener("click", (e) => { e.stopPropagation(); dpDeleteBank(i); });
+    cell.appendChild(del);
+    bankListEl.appendChild(cell);
+  });
+  appendBankRowCaption("rowLoop");
+  refreshRevealEls(); // Loop bank 按钮 DOM 重建后刷新 Reveal 缓存，使刚保存的 Loop 立即参与光效
+}
+
+// 序列接龙渲染：完整编辑（拖放/点击换 bank/右键设次数/双击删除 + 两个“+”）
+function renderDpSeqSlots() {
+  if (!seqSlotsEl) return;
+  seqSlotsEl.innerHTML = "";
+  dpSeq.forEach((slot, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.slot = i;
+    if (slot && slot.type === "bank") {
+      btn.className = "seq-slot filled";
+      btn.textContent = dpBankLabel(slot.bank);
+      btn.appendChild(dpMakeRepDots(slot.repeat));
+      btn.setAttribute("aria-label", dpBankLabel(slot.bank) + " ×" + (slot.repeat || 1));
+    } else if (slot && slot.type === "rest") {
+      btn.className = "seq-slot rest";
+      const bars = Math.max(1, slot.bars || 1);
+      const rep = Math.max(1, slot.repeat || 1);
+      btn.textContent = t("dpRest") + (bars * rep > 1 ? "×" + (bars * rep) : "");
+      btn.setAttribute("aria-label", t("dpRest"));
+    } else {
+      btn.className = "seq-slot";
+    }
+    if (dpPickingSlot === i) btn.classList.add("pick-target");
+    // 拖放：把 Loop 拖到槽上→换为该 bank；把另一个槽拖到本槽→重排接龙顺序
+    btn.draggable = true;
+    btn.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", "slot:" + i);
+      e.dataTransfer.effectAllowed = "move";
+      btn.classList.add("dragging");
+    });
+    btn.addEventListener("dragend", () => btn.classList.remove("dragging"));
+    btn.addEventListener("dragover", (e) => { e.preventDefault(); btn.classList.add("drop-hover"); });
+    btn.addEventListener("dragleave", () => btn.classList.remove("drop-hover"));
+    btn.addEventListener("drop", (e) => {
+      e.preventDefault();
+      btn.classList.remove("drop-hover");
+      const data = e.dataTransfer.getData("text/plain");
+      if (!data) return;
+      if (data.indexOf("dpb:") === 0) {
+        const b = parseInt(data.slice(4), 10);
+        if (!Number.isNaN(b)) dpSetSeqBank(i, b);
+      } else if (data.indexOf("slot:") === 0) {
+        const from = parseInt(data.slice(5), 10);
+        if (!Number.isNaN(from)) dpMoveSeqSlot(from, i);
+      }
+    });
+    // 点击：进入拾取态以换 bank
+    btn.addEventListener("click", () => {
+      if (dpPickingSlot === i) { dpExitPicking(); return; }
+      dpEnterPicking(i);
+    });
+    btn.addEventListener("dblclick", () => dpClearSeqSlot(i));
+    btn.addEventListener("contextmenu", (e) => { e.preventDefault(); dpPromptSeqRepeat(i); });
+    seqSlotsEl.appendChild(btn);
+  });
+  // 单一“+”：点击追加休止槽；把顶部 Loop 拖到此处可追加该 Loop（重排顺序：直接拖动槽位）
+  const addBtn = document.createElement("button");
+  addBtn.type = "button";
+  addBtn.className = "slot-add dp-slot-add";
+  addBtn.textContent = "+";
+  addBtn.title = t("dpSeqAddRest");
+  addBtn.setAttribute("aria-label", t("dpSeqAddRest"));
+  addBtn.addEventListener("click", dpAddSeqRestSlot);
+  addBtn.addEventListener("dragover", (e) => { if (dpBanks.length === 0) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; addBtn.classList.add("drop-hover"); });
+  addBtn.addEventListener("dragleave", () => addBtn.classList.remove("drop-hover"));
+  addBtn.addEventListener("drop", (e) => {
+    e.preventDefault();
+    addBtn.classList.remove("drop-hover");
+    const data = e.dataTransfer.getData("text/plain");
+    if (!data || data.indexOf("dpb:") !== 0) return;
+    const b = parseInt(data.slice(4), 10);
+    if (!Number.isNaN(b)) dpSetSeqBank(-2, b);
+  });
+  seqSlotsEl.appendChild(addBtn);
+  lastDpHighlightSlot = -1; // DOM 重建，下次重新评估呼吸高亮
+  refreshRevealEls(); // 槽位 DOM 重建后刷新 Reveal 缓存，使已填槽位可被点亮
+}
+
+function dpMakeRepDots(repeat) {
+  const dots = document.createElement("span");
+  dots.className = "slot-repdots";
+  const rep = Math.max(1, repeat || 1);
+  const shown = Math.min(rep, 4);
+  for (let d = 0; d < shown; d++) {
+    const dot = document.createElement("i");
+    dot.className = "rep-dot";
+    dots.appendChild(dot);
+  }
+  if (rep > 4) {
+    const more = document.createElement("i");
+    more.className = "rep-num";
+    more.textContent = String(rep);
+    dots.appendChild(more);
+  }
+  return dots;
+}
+
+// 向接龙槽位写入 bank（i=-2 追加新槽；i>=0 替换；同 bank 递增 repeat）
+function dpSetSeqBank(i, bankIdx) {
+  if (bankIdx < 0 || bankIdx >= dpBanks.length) return;
+  if (i === -2) {
+    dpSeq.push({ type: "bank", bank: bankIdx, repeat: 1 });
+  } else if (i >= 0 && i < dpSeq.length) {
+    const cur = dpSeq[i];
+    if (cur && cur.type === "bank" && cur.bank === bankIdx) {
+      cur.repeat = Math.min(MAX_SLOT_REPEAT, (cur.repeat || 1) + 1);
+    } else {
+      dpSeq[i] = { type: "bank", bank: bankIdx, repeat: 1 };
+    }
+  } else {
+    return;
+  }
+  buildDpArrangement();
+  renderDpSeqSlots();
+  dpSaveToRhythmSilent();
+}
+
+function dpAddSeqLoopSlot() {
+  if (dpBanks.length === 0) { dpShowHint(t("dpSaveLoopNeed")); return; }
+  dpEnterPicking(-2); // 拾取态：点 Loop → 追加为新槽
+}
+
+function dpAddSeqRestSlot() {
+  dpSeq.push({ type: "rest", bars: 1, repeat: 1 });
+  buildDpArrangement();
+  renderDpSeqSlots();
+  dpSaveToRhythmSilent();
+}
+
+function dpClearSeqSlot(i) {
+  if (i < 0 || i >= dpSeq.length) return;
+  dpSeq.splice(i, 1);
+  if (dpPickingSlot === i) dpPickingSlot = -1;
+  buildDpArrangement();
+  renderDpSeqSlots();
+  dpSaveToRhythmSilent();
+}
+
+// 拖动重排接龙槽位顺序（把 from 槽移到 to 槽位置）
+function dpMoveSeqSlot(from, to) {
+  if (from === to || from < 0 || from >= dpSeq.length || to < 0 || to >= dpSeq.length) return;
+  const [item] = dpSeq.splice(from, 1);
+  dpSeq.splice(to, 0, item);
+  if (dpPickingSlot >= 0) dpPickingSlot = -1;
+  buildDpArrangement();
+  renderDpSeqSlots();
+  dpSaveToRhythmSilent();
+}
+
+async function dpPromptSeqRepeat(i) {
+  const slot = dpSeq[i];
+  if (!slot) return;
+  const val = await openDialogModal({
+    title: t("setRepeat"),
+    message: t("repeatHint"),
+    type: "prompt",
+    defaultValue: String(slot.repeat || 1),
+    confirmText: t("ok"),
+    cancelText: t("cancel"),
+  });
+  if (val === null) return;
+  const n = parseInt(val, 10);
+  if (Number.isNaN(n)) return;
+  slot.repeat = Math.max(1, Math.min(MAX_SLOT_REPEAT, n));
+  buildDpArrangement();
+  renderDpSeqSlots();
+  dpSaveToRhythmSilent();
+}
+
+// pad 版拾取态：高亮顶部 Loop 行为可拾
+function dpEnterPicking(i) {
+  dpPickingSlot = i;
+  renderDpSeqSlots();
+  if (bankListEl) bankListEl.querySelectorAll(".bank-btn").forEach((b) => b.classList.add("pickable"));
+}
+
+function dpExitPicking() {
+  dpPickingSlot = -1;
+  renderDpSeqSlots();
+  if (bankListEl) bankListEl.querySelectorAll(".bank-btn").forEach((b) => b.classList.remove("pickable"));
+}
+
+// 接龙播放时更新当前段对应槽位呼吸高亮
+var lastDpHighlightSlot = -1;
+function dpUpdateSeqSlotHighlight() {
+  const entry = dpArrOrder.length ? dpArrOrder[dpArrSeg] : null;
+  const slotIdx = entry ? entry.slotIdx : -1;
+  if (slotIdx === lastDpHighlightSlot) return;
+  lastDpHighlightSlot = slotIdx;
+  if (!seqSlotsEl) return;
+  seqSlotsEl.querySelectorAll(".seq-slot").forEach((el) => {
+    el.classList.toggle("playing-current", Number(el.dataset.slot) === slotIdx && slotIdx >= 0);
+  });
+}
+
+// 由 dpSeq 展开接龙播放队列与总步数（bank 段 steps=bank.length；rest 段 steps=bars*STEPS）
+function buildDpArrangement() {
+  dpArrOrder = [];
+  dpArrTotal = 0;
+  dpSeq.forEach((s, i) => {
+    if (!s) return;
+    if (s.type === "bank") {
+      const bk = dpBanks[s.bank];
+      if (!bk) return;
+      const steps = Math.max(1, bk.length || dpLayersLength(bk.layers));
+      const repeat = Math.max(1, s.repeat || 1);
+      dpArrOrder.push({ type: "bank", bank: s.bank, steps, repeat, slotIdx: i });
+      dpArrTotal += steps * repeat;
+    } else if (s.type === "rest") {
+      const steps = Math.max(1, s.bars || 1) * STEPS;
+      const repeat = Math.max(1, s.repeat || 1);
+      dpArrOrder.push({ type: "rest", steps, repeat, slotIdx: i });
+      dpArrTotal += steps * repeat;
+    }
+  });
+  dpArrSeg = 0;
+  dpArrSegStep = -1; // advanceStep 先自增再判断：首步落到 (0,0)
+  dpArrRepLeft = dpArrOrder[0] ? dpArrOrder[0].repeat : 1;
+  dpArrGlobalStep = -1;
 }
 
 // 向槽位写入 bank（同 bank 递增重复次数）
@@ -4656,6 +5168,17 @@ function addSlot() {
   renderSeqSlots();
 }
 
+// 拖动重排播放序列槽位顺序（把 from 槽移到 to 槽位置）
+function moveSeqSlot(from, to) {
+  if (from === to || from < 0 || from >= sequence.length || to < 0 || to >= sequence.length) return;
+  const [item] = sequence.splice(from, 1);
+  sequence.splice(to, 0, item);
+  if (pickingSlot >= 0) pickingSlot = -1;
+  buildPlayOrder();
+  renderSeqSlots();
+  autoSaveCustomRhythm();
+}
+
 function enterPicking(i) {
   pickingSlot = i;
   renderSeqSlots();
@@ -4677,6 +5200,9 @@ if (bankTabs) {
   bankTabs.addEventListener("click", (e) => {
     if (pickingSlot >= 0 && !e.target.closest(".seq-slot") && !e.target.closest(".bank-btn")) {
       exitPicking();
+    }
+    if (dpPickingSlot !== -1 && !e.target.closest(".seq-slot") && !e.target.closest(".bank-btn") && !e.target.closest(".slot-add")) {
+      dpExitPicking();
     }
   });
 }
@@ -4795,11 +5321,7 @@ const DP_LAYOUT_KEY = "fourfour_dp_layout";
 const DP_LONG_PRESS_MS = 480;
 const DP_MIN_SIZE_PX = 56;
 const DP_TOTAL_STEPS = STEPS * BANKS; // 64：合并时间线/性能缓冲/loop 层宽度
-// 暂时关断「打击模式 → 音序模式」联动：置 false 时，打击模式的打击/ loop 不再写入音序网格、
-// 进入打击模式不再清空音序节奏、不再强制合并时间线、「保存到节奏」入口隐藏。
-// 需要恢复联动时改回 true 即可（相关耦合逻辑均保留）。
-const DP_LINKED_TO_SEQ = false;
-
+// 打击模式与音序模式为两种完全独立的模式，不再做任何联动。
 var dpPadModeActive = false; // 被 updatePlayhead 引用，须 var 提升避免 TDZ
 var mergedTimeline = false; // 被 advanceStep/playStep/syncDomToBank 等引用，须 var 提升
 var dpCurrentTimelineLen = STEPS; // 合并时间线总列数（内容列；末尾空白列由 +/- 按钮手动增减）
@@ -4810,11 +5332,29 @@ var dpContentEnd = -1; // 最后一个有内容的全局列
 var dpDotsScroll = null; // 合并时间线底部圆点滚动容器（与 seq-scroll 同步滚动）
 var dpTapTimes = {}; // 各 pad 上次命中时间（自动测速）
 var dpTapIntervals = {}; // 各 pad 的节拍间隔样本（毫秒）
-var dpLoopLayers = []; // 已完成录制的 loop 层：{ grid: 8×64, length, startStep }
+var dpLoopLayers = []; // 已完成录制的 loop 层：{ grid: 8×N, length, offset }
 var dpLoopRecording = false;
 var dpLoopCurrent = null; // 正在录制的 loop 层（点击 loop 预备，首次敲击才初始化）
-var dpPerformance = []; // 打击性能缓冲：8 行 × 64 列（保存到节奏的数据源）
 var dpPerfStart = null; // 停止状态下虚拟节拍时钟起点（performance.now）
+// 打击模式 loop 双模型：free=自由录制（敲多长算多长）；locked=固定长度（录制时循环常驻）
+var dpLoopMode = "free";
+var dpLoopBars = 2; // 本次录制层的小节数（1-8，可为任意正整数）
+var dpLoopAnchorTime = 0; // 最近一次 step0 的调度音频时刻（对齐用）
+var dpLoopRecordStartStep = 0; // 叠录开始时播放头所在 master 步，作为本层 offset
+var dpLoopRecordStartTime = 0; // 按下录制的音频时刻（本层内部量化的时间基准）
+// —— 打击模式 Loop bank + 接龙序列（与音序 bankStates/sequence 完全隔离，pad 独立一套）——
+var dpBanks = [];              // 每个 = 一整段可变长 loop 快照 { name, layers:[{grid,length,offset}], length }
+var dpSeq = [];                // 接龙序列：{ type:'bank', bank, repeat } | { type:'rest', bars }
+var dpPlayArrangement = false; // 当前回放的是接龙（而非工作区）
+var dpReRecordIdx = -1;        // 工作区内被指定“重录”的层下标；-1=普通叠录/新录
+var dpEditingBank = -1;        // 当前工作区是从哪个 bank 载入回编辑的（-1=全新）
+var dpSelectedBank = -1;       // 顶部 Loop 按钮选中态
+var dpPickingSlot = -1;        // pad 序列拾取态：目标槽下标（-1 无）
+// 接龙播放游标
+var dpArrOrder = []; var dpArrSeg = 0; var dpArrSegStep = 0; var dpArrRepLeft = 1; var dpArrTotal = 0; var dpArrGlobalStep = 0;
+// 重音叠录：逐音符吸附到最近已有音符（±DP_ACCENT_SNAP_WIN 步）
+var DP_ACCENT_SNAP_WIN = 2;
+var dpAccentMode = false;
 let dpPadEls = [];
 let dpPadLayers = Array(DP_COUNT).fill(1);
 var dpStepEpoch = null; // 被 scheduleAudioStep 引用，须 var 提升避免 TDZ
@@ -4830,17 +5370,27 @@ let dpListeningKey = -1;
 let dpSuppressClick = false;
 
 const dpStageEl = document.getElementById("padStage");
-var dpStepDotsEl = document.getElementById("dpStepDots"); // 被 updatePlayhead 引用，须 var 提升避免 TDZ
 const dpSaveBtn = document.getElementById("dpSaveBtn");
 const dpLoopBtn = document.getElementById("dpLoopBtn");
 const dpLoopClearBtn = document.getElementById("dpLoopClearBtn");
+const dpLoopModeBtn = document.getElementById("dpLoopModeBtn");
+const dpLoopUndoBtn = document.getElementById("dpLoopUndoBtn");
+const dpSaveLoopBtn = document.getElementById("dpSaveLoopBtn");
+const dpArrangePlayBtnEl = document.getElementById("dpArrangePlayBtn");
+const dpAccentBtn = document.getElementById("dpAccentBtn");
+const dpLayerChipsEl = document.getElementById("dpLayerChips");
+const dpBeatNumbersEl = document.getElementById("dpBeatNumbers");
 const dpKeymapBtn = document.getElementById("dpKeymapBtn");
 const modeSwitchEl = document.getElementById("modeSwitch");
 
-function dpEmptyGrid() {
-  return instruments.map(() => Array(DP_TOTAL_STEPS).fill(0));
+function dpEmptyGrid(width = DP_TOTAL_STEPS) {
+  return instruments.map(() => Array(width).fill(0));
 }
-dpPerformance = dpEmptyGrid();
+
+// 与 grid 同形的 0/1 重音标记网格（仅 grid[r][pos]>0 的格可置 1）
+function dpNewAccents(len) {
+  return instruments.map(() => Array(Math.max(1, len | 0)).fill(0));
+}
 
 function clampNum(v, min, max) {
   return Math.max(min, Math.min(max, v));
@@ -5457,10 +6007,14 @@ function dpHitPad(i) {
     const channel = getActiveChannel(rowIdx);
     const maxLayer = Math.max(1, getMaxLayer(rowIdx));
     const layer = Math.max(1, Math.min(dpPadLayers[i], maxLayer));
-    playInstrument(instruments[rowIdx], null, layer, channel.key);
-
-    // 实时量化：loop 录制走原始时间戳 + 自动测速；普通打击写入性能缓冲
-    dpRecordHitToGrid(rowIdx, i, maxLayer);
+    if (dpAccentMode) {
+      // 重音叠录：吸附到最近已有音符加/取消重音，内部处理发声，不新增音符层
+      dpApplyAccentAt(rowIdx, i, channel.key, maxLayer);
+    } else {
+      playInstrument(instruments[rowIdx], null, layer, channel.key);
+      // 实时量化：loop 录制走原始时间戳 + 自动测速；普通打击写入性能缓冲
+      dpRecordHitToGrid(rowIdx, i, maxLayer);
+    }
 
     // 按压 + 变白 + 描边光晕 + aura 扩散（重新触发时重置动画）
     el.classList.remove("hit");
@@ -5511,80 +6065,259 @@ function dpQuantizeStep() {
   return Math.min(DP_TOTAL_STEPS - 1, Math.round(elapsed / stepDurMs));
 }
 
-// 写入性能缓冲 / 进行中的 loop 层。
-// loop 录制：点击 loop 只是预备，首次敲击才初始化计时（第一声 = 第 0 步），
-// 原始时间戳记录 + 当前 bpm 实时量化写入音序网格；自动测速改变 bpm 时整体重新量化。
-function dpRecordHitToGrid(rowIdx, padIndex, maxLayer) {
-  if (dpLoopRecording) {
-    const now = performance.now();
-    if (!dpLoopCurrent) {
-      // 首次敲击：虚拟时钟从此开始，避免预备期间的停顿把鼓点推到末尾
-      dpPerfStart = now;
-      dpLoopCurrent = {
-        grid: dpEmptyGrid(),
-        rawHits: [],
-        touched: new Set(),
-        startT: now,
-        virtual: !isPlaying,
-        lastLocal: -1,
-        length: STEPS,
-      };
-    }
-    dpLoopCurrent.rawHits.push({ row: rowIdx, t: now, step: isPlaying ? dpQuantizeStep() : null });
-    dpQuantizeLoopCurrent(); // 用当前 bpm 量化原始时间，写入网格 + loop 层
-    // 性能缓冲（保存到节奏的数据源）记录本次命中的量化步
-    const lastHit = dpLoopCurrent.rawHits[dpLoopCurrent.rawHits.length - 1];
-    if (lastHit && lastHit.qStep != null) {
-      dpPerformance[rowIdx][lastHit.qStep] = Math.min(maxLayer, (dpPerformance[rowIdx][lastHit.qStep] || 0) + 1);
-    }
-    dpFeedTempo(padIndex, now); // 自动测速（可能改 bpm → 内部重新量化）
-    return;
-  }
-  // 非 loop 录制：性能缓冲（保存到节奏的数据源）
-  const q = dpQuantizeStep();
-  if (q != null) dpPerformance[rowIdx][q] = Math.min(maxLayer, (dpPerformance[rowIdx][q] || 0) + 1);
+// locked 固定长度（步数）：小节数 × 每小节步数
+function dpFixedLen() {
+  return Math.max(STEPS, (Math.floor(dpLoopBars) || 1) * STEPS);
 }
 
-// 把当前录制的原始时间戳按 bpm 量化成步进，重建 loop 层网格并实时写入音序网格。
-// 每次调用先清掉本层先前写入的格子，避免重复叠加。
+// 已建立 loop 的最大长度（叠录时新层对齐到它）
+function dpLoopEstablishedLen() {
+  let len = 0;
+  dpLoopLayers.forEach((l) => {
+    const nl = Math.floor(l.length) || 0;
+    if (nl > len) len = nl;
+  });
+  return len;
+}
+
+// 把一个音频时刻 at 映射到运行中循环的步位（0..len-1）：以 step0 锚点 + 当前 bpm 量化。
+// 用音频时钟统一，容忍 at 落在锚点之前（调度前瞻）经取模回映到本循环末尾。
+function dpStepFromAudio(at, len) {
+  if (!(len > 0)) return 0;
+  const stepDur = 60 / bpm / 4;
+  if (!(stepDur > 0)) return 0;
+  const loopDur = stepDur * len;
+  let phase = at - dpLoopAnchorTime;
+  phase = ((phase % loopDur) + loopDur) % loopDur; // [0, loopDur)
+  let step = Math.round(phase / stepDur);
+  step = ((step % len) + len) % len;
+  return step;
+}
+
+// 把一个命中写入网格（同格后击覆盖，绝不回叠）
+function dpPlaceLoopHit(cur, hit, step, len) {
+  const row = hit.row;
+  if (row < 0 || row >= cur.grid.length) return;
+  if (step < 0 || step >= len) return;
+  const maxLayer = Math.max(1, getMaxLayer(row));
+  const hitLayer = Math.max(1, Math.min(hit.layer ?? 1, maxLayer));
+  cur.grid[row][step] = hitLayer;
+}
+
+// locked 数拍用的轻量 click：短促方波，强拍音高/音量略高；走 masterOut。
+function dpClick(when, strong) {
+  if (!audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.value = strong ? 1500 : 900;
+    const t0 = Math.max(when, audioCtx.currentTime);
+    const peak = strong ? 0.16 : 0.09;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.001);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+    osc.connect(g);
+    g.connect(masterOut || audioCtx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.06);
+  } catch (e) {}
+}
+
+// locked 录第一遍时的视觉拍子脉冲（与 click 同步）：闪一下 #dpBeatDot
+function dpPulseBeatDot(strong) {
+  const el = document.getElementById("dpBeatDot");
+  if (!el) return;
+  el.classList.remove("beat", "beat-strong");
+  void el.offsetWidth; // 重置动画
+  el.classList.add(strong ? "beat-strong" : "beat");
+}
+
+// 面板拍号（1 2 3 4）显隐：仅锁定模式且传输在跑/录制中时显示
+function dpRefreshBeatNumbers() {
+  const el = dpBeatNumbersEl;
+  if (!el) return;
+  const show = dpPadModeActive && ((dpLoopMode === "locked" && (isPlaying || dpLoopRecording)) || (dpPlayArrangement && isPlaying));
+  el.classList.toggle("show", show);
+  if (!show) {
+    el.querySelectorAll(".beat-digit").forEach((s) => s.classList.remove("active"));
+  }
+}
+
+// 当前拍高亮（每小节 4 拍）+ 多小节时显示“小节 x/N”
+function dpUpdateBeatNumbers(step) {
+  const el = dpBeatNumbersEl;
+  if (!el || !el.classList.contains("show")) return;
+  const digits = el.querySelectorAll(".beat-digit");
+  const inBar = ((step % STEPS) + STEPS) % STEPS;
+  const beat = Math.min(digits.length - 1, Math.floor(inBar / 4));
+  for (let i = 0; i < digits.length; i++) digits[i].classList.toggle("active", i === beat);
+  // 小节计数（总小节 >1 才显示）：总数按 master 全局跨度，非本层长度
+  const barEl = el.querySelector(".dp-bar-indicator");
+  if (barEl) {
+    let total;
+    let bar;
+    if (dpPlayArrangement) {
+      // 接龙：总长取展开时间线，当前小节按全局步计算
+      total = Math.max(1, Math.ceil(dpArrTotal / STEPS));
+      bar = Math.min(total, Math.floor(((step % dpArrTotal) + dpArrTotal) % dpArrTotal / STEPS) + 1);
+    } else {
+      let masterLen = dpPlayheadLoopLength();
+      if (dpLoopCurrent) {
+        const projEnd = (dpLoopCurrent.offset || 0) + Math.max(1, dpLoopCurrent.length || 0);
+        if (projEnd > masterLen) masterLen = projEnd;
+      }
+      total = Math.max(1, Math.ceil(masterLen / STEPS));
+      bar = Math.min(total, Math.floor(step / STEPS) + 1);
+    }
+    if (total > 1) {
+      barEl.textContent = bar + "/" + total;
+      barEl.classList.add("show");
+    } else {
+      barEl.classList.remove("show");
+      barEl.textContent = "";
+    }
+  }
+}
+
+// 在 rowIdx 行、距 masterStep ±win 的圆形窗口内，找最近的“已有音符”格；命中返回 {li,pos}，否则 null
+function dpAccentNearestNote(rowIdx, masterStep, win) {
+  const L = dpPlayheadLoopLength();
+  if (L <= 0 || !dpLoopLayers.length) return null;
+  const ts = ((masterStep % L) + L) % L;
+  for (let d = 0; d <= win; d++) {
+    const deltas = d === 0 ? [0] : [-d, d];
+    for (const delta of deltas) {
+      const m = (((ts + delta) % L) + L) % L;
+      for (let li = 0; li < dpLoopLayers.length; li++) {
+        const layer = dpLoopLayers[li];
+        if (rowIdx < 0 || rowIdx >= layer.grid.length) continue;
+        const off = layer.offset || 0, len = Math.max(1, layer.length || 0);
+        if (m < off) continue;
+        const pos = (m - off) % len;
+        if (layer.grid[rowIdx][pos] > 0) return { li, pos };
+      }
+    }
+  }
+  return null;
+}
+
+// 重音叠录：按当前播放头时刻吸附到该 pad 行最近的已有音符，只叠加（置 1）不取消。
+// 不新增音符层；命中才发声反馈，未命中仅提示。要求传输在跑且处于工作区（非接龙/非录制）。
+function dpApplyAccentAt(rowIdx, padIndex, channelKey, maxLayer) {
+  const L = dpPlayheadLoopLength();
+  if (!audioCtx || !isPlaying || dpPlayArrangement || dpLoopRecording || L <= 0 || !dpLoopLayers.length) {
+    dpShowHint(t("dpAccentNeedWorkspace"));
+    return;
+  }
+  const tapStep = dpStepFromAudio(audioCtx.currentTime, L);
+  const tgt = dpAccentNearestNote(rowIdx, tapStep, DP_ACCENT_SNAP_WIN);
+  if (!tgt) { dpShowHint(t("dpAccentNoNote")); return; }
+  const layer = dpLoopLayers[tgt.li];
+  // 确保 accents 存在且与当前行/长度对齐（旧数据或长度变化时补齐）
+  if (!Array.isArray(layer.accents) || layer.accents.length !== instruments.length) {
+    layer.accents = dpNewAccents(layer.length);
+  }
+  const rowLen = Math.max(1, layer.length | 0);
+  if (!Array.isArray(layer.accents[rowIdx]) || layer.accents[rowIdx].length < rowLen) {
+    layer.accents[rowIdx] = Array(rowLen).fill(0);
+  }
+  // 只叠加不取消：录制中敲到已带重音的音符仍保持重音
+  layer.accents[rowIdx][tgt.pos] = 1;
+  // 反馈发声：峰值预览（重音）
+  playInstrument(instruments[rowIdx], null, maxLayer, channelKey, undefined, true);
+  dpSaveToRhythmSilent();
+}
+
+// 记录进行中的 loop 层。打击模式与音序完全独立：
+// 按下 loop 只是预备，首次敲击定时间基准，再次按下 loop 结束。
+// free 首遍用相对时间；locked/叠录用音频时钟对齐到正在播放的循环起点。不使用自动测速。
+function dpRecordHitToGrid(rowIdx, padIndex, maxLayer) {
+  if (!dpLoopRecording) return;
+  const now = performance.now();
+  const at = audioCtx ? audioCtx.currentTime : null;
+  if (!dpLoopCurrent) {
+    dpPerfStart = now;
+    // 初始网格宽度按当前上下文：locked=固定长度；free 叠录=既有长度；否则 STEPS
+    let initLen = STEPS;
+    if (dpLoopMode === "locked") initLen = dpFixedLen();
+    else if (dpLoopLayers.length > 0) initLen = dpLoopEstablishedLen() || STEPS;
+    dpLoopCurrent = {
+      grid: dpEmptyGrid(initLen),
+      accents: dpNewAccents(initLen),
+      rawHits: [],
+      startT: now,
+      lastLocal: -1,
+      length: initLen,
+    };
+  }
+  // 记录 pad 当前选定的实际层级，回放时据此发声（而非命中计数），避免层泄漏/串音
+  const hitLayer = Math.max(1, Math.min(dpPadLayers[padIndex], maxLayer));
+  dpLoopCurrent.rawHits.push({ row: rowIdx, t: now, at, layer: hitLayer });
+  dpQuantizeLoopCurrent(); // 量化并重建 loop 层网格
+}
+
+// 按当前上下文三选一量化，重建当前录制层网格（仅 loop 层，绝不写入音序网格）。
 function dpQuantizeLoopCurrent() {
   const cur = dpLoopCurrent;
   if (!cur) return;
-  if (DP_LINKED_TO_SEQ) {
-    cur.touched.forEach((key) => {
-      const [b, r, c] = key.split(":").map(Number);
-      bankStates[b][r][c] = 0;
+  const alignedClock = isPlaying && dpLoopAnchorTime > 0;
+
+  // A) locked：本层独立长度 + offset。内部量化用“相对按下时刻的经过步数”
+  //    （与主循环长度无关，允许本层比现有循环更长、跨多个旧循环）；offset 则按音频时钟定主循环位
+  if (dpLoopMode === "locked") {
+    const len = dpFixedLen();                  // 本层小节数 × STEPS
+    const offset = dpLoopRecordStartStep || 0;  // 叠录起始步（首层为 0）
+    const stepDur = 60 / bpm / 4;               // 每步时长（秒）
+    cur.length = len;
+    cur.offset = offset;
+    cur.grid = dpEmptyGrid(len);
+    cur.accents = dpNewAccents(len);
+    let last = -1;
+    cur.rawHits.forEach((hit) => {
+      const at = hit.at != null ? hit.at : dpLoopRecordStartTime;
+      let local = stepDur > 0 ? Math.round((at - dpLoopRecordStartTime) / stepDur) : 0;
+      if (!(local >= 0)) local = 0;
+      const step = ((local % len) + len) % len;
+      dpPlaceLoopHit(cur, hit, step, len);
+      if (step > last) last = step;
     });
+    cur.lastLocal = last;
+    return;
   }
-  cur.touched = new Set();
-  cur.grid = dpEmptyGrid();
-  cur.lastLocal = -1;
+
+  // B) free 叠录（已有层且正在播放）：对齐到既有循环长度与起点
+  if (dpLoopLayers.length > 0 && alignedClock) {
+    const len = dpLoopEstablishedLen() || STEPS;
+    cur.length = len;
+    cur.grid = dpEmptyGrid(len);
+    cur.accents = dpNewAccents(len);
+    let last = -1;
+    cur.rawHits.forEach((hit) => {
+      const at = hit.at != null ? hit.at : dpLoopAnchorTime;
+      const step = dpStepFromAudio(at, len);
+      dpPlaceLoopHit(cur, hit, step, len);
+      if (step > last) last = step;
+    });
+    cur.lastLocal = last;
+    return;
+  }
+
+  // C) free 首遍：以首个命中为第 0 步，绝对步不回绕，长度向上取整到整小节
   const stepDurMs = 60000 / bpm / 4;
+  let maxStep = -1;
   cur.rawHits.forEach((hit) => {
-    let step;
-    if (cur.virtual) {
-      step = Math.round((hit.t - cur.startT) / stepDurMs);
-      step = ((step % DP_TOTAL_STEPS) + DP_TOTAL_STEPS) % DP_TOTAL_STEPS;
-    } else {
-      step = hit.step;
-    }
-    const local = ((step % DP_TOTAL_STEPS) + DP_TOTAL_STEPS) % DP_TOTAL_STEPS;
-    const row = hit.row;
-    const maxLayer = Math.max(1, getMaxLayer(row));
-    cur.grid[row][local] = Math.min(maxLayer, (cur.grid[row][local] || 0) + 1);
+    let step = Math.round((hit.t - cur.startT) / stepDurMs);
+    if (!(step >= 0)) step = 0;
     hit.qStep = step;
-    if (local > cur.lastLocal) cur.lastLocal = local;
-    if (!DP_LINKED_TO_SEQ) return; // 未联动：只构建 loop 层网格，不写音序网格
-    const bank = mergedTimeline ? Math.floor(step / STEPS) : currentBank;
-    const col = step % STEPS;
-    const v = bankStates[bank][row][col] || 0;
-    bankStates[bank][row][col] = Math.min(maxLayer, v + 1);
-    cur.touched.add(bank + ":" + row + ":" + col);
-    if (pads[row] && pads[row][step]) {
-      updatePadVisuals(pads[row][step], bankStates[bank][row][col], maxLayer);
-    }
+    if (step > maxStep) maxStep = step;
   });
-  dpRefreshTimelineLength();
+  const length = maxStep < 0 ? STEPS : Math.max(STEPS, (Math.floor(maxStep / STEPS) + 1) * STEPS);
+  cur.length = length;
+  cur.grid = dpEmptyGrid(length);
+  cur.accents = dpNewAccents(length);
+  cur.lastLocal = maxStep;
+  cur.rawHits.forEach((hit) => dpPlaceLoopHit(cur, hit, hit.qStep, length));
 }
 
 // 自动测速：同一 pad 连续稳定敲击（≥3 次、偏差 <15%）→ 以此设定 BPM（视为拍）。
@@ -5616,39 +6349,14 @@ function dpFeedTempo(padIndex, now) {
   }
 }
 
-function dpPerformanceEmpty() {
-  return dpPerformance.every((row) => row.every((v) => v <= 0));
-}
-
-/* ---------- 播放闪烁（loop 自动播放 / 网格回放：只闪 pad 上的小圆点） ---------- */
+/* ---------- 播放闪烁（loop 自动播放：只闪 pad 上的小圆点） ---------- */
 function dpUpdateSoundingPads(step) {
   if (!dpPadModeActive) return;
-  // 合并时间线：把当前步映射到 [起点, 终点] 范围内（越界则回绕）
-  let s;
-  if (mergedTimeline) {
-    const len = Math.max(1, dpLoopMarker - dpStartMarker + 1);
-    s = dpStartMarker + ((((step - dpStartMarker) % len) + len) % len);
-  } else {
-    s = step % STEPS;
-  }
   const soundingRows = new Set();
-  // 音序网格（仅联动模式才读取，未联动时打击模式与音序完全隔离）
-  if (DP_LINKED_TO_SEQ) {
-    if (mergedTimeline) {
-      const bank = Math.floor(s / STEPS);
-      const col = s % STEPS;
-      if (bankStates[bank]) bankStates[bank].forEach((row, r) => {
-        if (row[col] > 0) soundingRows.add(r);
-      });
-    } else {
-      bankStates[currentBank].forEach((row, r) => {
-        if (row[s] > 0) soundingRows.add(r);
-      });
-    }
-  }
-  // loop 层当前步有声音的行
+  // loop 层当前步有声音的行（各层按自身长度取模，支持超出 16 步的长 loop）
   dpLoopLayers.forEach((layer) => {
-    const ls = s % layer.length;
+    const len = Math.max(1, layer.length);
+    const ls = ((step % len) + len) % len;
     layer.grid.forEach((row, r) => {
       if (row[ls] > 0) soundingRows.add(r);
     });
@@ -5883,71 +6591,18 @@ function dpSetMerged(on) {
   dpRefreshPads();
 }
 
-/* ---------- 保存到节奏：把打击性能写入音序网格并保存为预设节奏 ---------- */
-function dpWritePerformanceToBanks() {
-  // 把性能缓冲（自上次保存以来的所有打击）合并进当前网格（含 loop 已写入的内容），
-  // 不覆盖已有鼓点，叠加封顶到通道最大层级
-  if (mergedTimeline) ensureBankCount(Math.max(bankCount, BANKS)); // 合并写入需要容纳至多 BANKS 组，避免越界
-  for (let g = 0; g < DP_TOTAL_STEPS; g++) {
-    const bank = mergedTimeline ? Math.floor(g / STEPS) : 0;
-    const col = g % STEPS;
-    if (!bankStates[bank]) continue;
-    for (let r = 0; r < instruments.length; r++) {
-      const v = dpPerformance[r][g];
-      if (v > 0) {
-        const cur = bankStates[bank][r][col] || 0;
-        bankStates[bank][r][col] = Math.min(getMaxLayer(r), cur + v);
-      }
-    }
-  }
-}
-
+// 保存为打击节奏（独立命名空间 dpRhythms，不触碰音序 bankStates / customPatterns）
+// 节奏的核心是「接龙内容」：已存的各 Loop bank + 接龙序列 dpSeq；工作区 layers 仅作草稿一并保存。
+// 存为 Loop 会清空工作区，故此处不能以 layers 是否有内容作为可保存的判据。
 async function dpSaveToRhythm() {
-  if (!DP_LINKED_TO_SEQ) {
-    // 保存为打击节奏（不写 bankStates，不进入音序 customPatterns）
-    if (!dpLoopLayers.length) {
-      dpShowHint(t("dpSaveEmpty"));
-      return;
-    }
-    const defaultName = getUniqueDpRhythmName();
-    const name = await openDialogModal({
-      title: t("dpSaveRhythm"),
-      type: "prompt",
-      defaultValue: defaultName,
-      confirmText: t("save"),
-      cancelText: t("cancel"),
-    });
-    if (name === null) return;
-    const trimmed = name.trim();
-    if (!trimmed) return;
-    dpRhythms[trimmed] = {
-      layers: dpLoopLayers.map((l) => ({ grid: l.grid, length: l.length })),
-      bpm,
-      kit: currentKit,
-      createdAt: Date.now(),
-    };
-    dpCurrentRhythm = trimmed;
-    saveDpRhythmsToStorage();
-    renderRhythmChips();
-    selectDpRhythmChip(trimmed);
+  const hasArrangement = dpBanks.length > 0 || dpSeq.length > 0;
+  if (!dpLoopLayers.length && !hasArrangement) {
+    dpShowHint(t("dpSaveEmpty"));
     return;
   }
-  // 联动模式旧行为：保存为音序节奏
-  if (dpPerformanceEmpty()) {
-    await openDialogModal({
-      title: t("tip"),
-      message: t("saveEmpty"),
-      type: "alert",
-      confirmText: t("ok"),
-    });
-    return;
-  }
-  dpWritePerformanceToBanks();
-  syncDomToBank();
-  updateVisualization();
-  const defaultName = isCustomRhythm(currentRhythm) ? currentRhythm : getUniqueCustomName();
+  const defaultName = getUniqueDpRhythmName();
   const name = await openDialogModal({
-    title: t("saveRhythm"),
+    title: t("dpSaveRhythm"),
     type: "prompt",
     defaultValue: defaultName,
     confirmText: t("save"),
@@ -5956,40 +6611,74 @@ async function dpSaveToRhythm() {
   if (name === null) return;
   const trimmed = name.trim();
   if (!trimmed) return;
-  if (isBuiltInRhythm(trimmed)) {
-    await openDialogModal({
-      title: t("tip"),
-      message: t("rhythmNameExists"),
-      type: "alert",
-      confirmText: t("ok"),
-    });
-    return;
-  }
-  if (isCustomRhythm(trimmed) && trimmed !== currentRhythm) {
-    const overwrite = await openDialogModal({
-      title: t("saveRhythm"),
-      message: t("overwriteConfirm"),
-      type: "confirm",
-      confirmText: t("save"),
-      cancelText: t("cancel"),
-    });
-    if (!overwrite) return;
-  }
-  await saveCurrentRhythm(trimmed);
-  dpPerformance = dpEmptyGrid();
-  dpPerfStart = null;
-  dpRefreshTimelineLength(true);
-  dpSetMode(false);
+  dpRhythms[trimmed] = {
+    layers: dpLoopLayers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) })),
+    banks: dpSerializeBanks(),
+    seq: dpSerializeSeq(),
+    bpm,
+    kit: currentKit,
+    mode: dpLoopMode,
+    bars: dpLoopBars,
+    createdAt: Date.now(),
+  };
+  dpCurrentRhythm = trimmed;
+  saveDpRhythmsToStorage();
+  renderRhythmChips();
+  selectDpRhythmChip(trimmed);
+}
+
+// banks 序列化：去 grid 之外的冗余（保留 grid/length/offset），每层不带 rawHits
+function dpSerializeBanks() {
+  return dpBanks.map((bk) => ({
+    name: bk.name,
+    length: bk.length || dpLayersLength(bk.layers),
+    layers: (bk.layers || []).map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) })),
+  }));
+}
+// seq 序列化：原样（{type,bank,repeat}|{type,bars}），bank 下标越界则剔除
+function dpSerializeSeq() {
+  return dpSeq.map((s) => {
+    if (!s) return null;
+    if (s.type === "bank") {
+      if (s.bank < 0 || s.bank >= dpBanks.length) return null;
+      return { type: "bank", bank: s.bank, repeat: Math.max(1, s.repeat | 0) };
+    }
+    if (s.type === "rest") return { type: "rest", bars: Math.max(1, s.bars | 0), repeat: Math.max(1, s.repeat | 0) };
+    return null;
+  }).filter((s) => s);
+}
+// 静默持久化：仅当已有当前节奏时，把 banks/seq/layers 写回，不弹命名框
+function dpSaveToRhythmSilent() {
+  if (!dpCurrentRhythm || !dpRhythms[dpCurrentRhythm]) return;
+  dpRhythms[dpCurrentRhythm].banks = dpSerializeBanks();
+  dpRhythms[dpCurrentRhythm].seq = dpSerializeSeq();
+  dpRhythms[dpCurrentRhythm].layers = dpLoopLayers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) }));
+  saveDpRhythmsToStorage();
+}
+// 从节奏对象还原 dpBanks/dpSeq（旧数据无 banks/seq → 空数组，向后兼容）
+function dpRestoreBanksSeq(r) {
+  dpBanks = (r && Array.isArray(r.banks)) ? r.banks.map((bk) => ({
+    name: bk.name,
+    length: bk.length || dpLayersLength(bk.layers),
+    layers: dpCloneLayers(bk.layers),
+  })) : [];
+  dpSeq = (r && Array.isArray(r.seq)) ? r.seq.filter((s) => s && (s.type === "bank" ? (s.bank >= 0 && s.bank < dpBanks.length) : s.type === "rest")).map((s) => {
+    if (s.type === "bank") return { type: "bank", bank: s.bank, repeat: Math.max(1, s.repeat | 0) };
+    return { type: "rest", bars: Math.max(1, s.bars | 0), repeat: Math.max(1, s.repeat | 0) };
+  }) : [];
+  dpEditingBank = -1;
+  dpSelectedBank = -1;
+  dpReRecordIdx = -1;
 }
 
 /* ---------- Loop：分层叠加录制 ---------- */
 // 点击 loop：预备录制（不开始计时、不自动播放）——首次敲击才正式开录，
 // 第一声 = 第 0 步，避免预备期间的停顿把鼓点堆到时间线末尾。
 // 再次点击：停止录制（也不自动播放）；第三次点击：开始播放已有 loop 并叠加录制新层。
-// 录制中的每一次打击都会实时写入音序网格，切换到音序模式即可二次编辑。
+// 录制中的每一次打击实时量化写入当前 loop 层网格（仅存在于打击模式）。
 function dpStartLoopRecord() {
   if (dpLoopRecording) return;
-  if (dpLoopLayers.length >= 8) {
+  if (dpReRecordIdx < 0 && dpLoopLayers.length >= 8) {
     openDialogModal({
       title: t("tip"),
       message: t("loopMax"),
@@ -5998,10 +6687,26 @@ function dpStartLoopRecord() {
     });
     return;
   }
-  // 有 loop 记录时，整条打击时间线以合并模式呈现（仅在联动时）
-  if (DP_LINKED_TO_SEQ && !mergedTimeline) dpSetMerged(true);
   dpLoopRecording = true;
   dpLoopCurrent = null; // 首次敲击时初始化
+  // locked 叠录：以按下时刻在 master 循环中的步位作为本层 offset（与命中同一音频时钟）
+  dpLoopRecordStartTime = audioCtx ? audioCtx.currentTime : 0;
+  if (dpLoopMode === "locked" && dpLoopLayers.length > 0 && isPlaying && audioCtx) {
+    // 吸附到小节头（floor）：避免按在非整小节位置造成“1.5 小节”这种错位、且保证主循环恒为整小节
+    const rawStep = dpStepFromAudio(dpLoopRecordStartTime, dpPlayheadLoopLength());
+    dpLoopRecordStartStep = Math.floor(rawStep / STEPS) * STEPS;
+  } else {
+    dpLoopRecordStartStep = 0; // 首层（或 free）固定从头开始
+  }
+  // 重录指定层：沿用该层原 offset，并把本层小节数对齐到该层长度（录制结束时替换而非新增）
+  if (dpReRecordIdx >= 0 && dpReRecordIdx < dpLoopLayers.length) {
+    const src = dpLoopLayers[dpReRecordIdx];
+    dpLoopRecordStartStep = src.offset || 0;
+    if (dpLoopMode === "locked") {
+      dpLoopBars = Math.max(1, Math.round((src.length || STEPS) / STEPS));
+      saveDpLoopPref();
+    }
+  }
   dpPerfStart = null;
   dpTapTimes = {};
   dpTapIntervals = {};
@@ -6016,23 +6721,174 @@ function dpStartLoopRecord() {
 function dpStopLoopRecord() {
   if (!dpLoopRecording) return;
   if (dpLoopCurrent) {
-    // 用最终 BPM 统一量化，确保鼓点与用户实际打击速度一致
+    // 长度/对齐已由 dpQuantizeLoopCurrent 按当前模式确定，此处仅收束入已录层
+    const srcOffset = (dpReRecordIdx >= 0 && dpReRecordIdx < dpLoopLayers.length) ? (dpLoopLayers[dpReRecordIdx].offset || 0) : 0;
     dpQuantizeLoopCurrent();
-    const span = dpLoopCurrent.lastLocal >= 0 ? dpLoopCurrent.lastLocal + 1 : 0;
-    dpLoopCurrent.length = Math.min(DP_TOTAL_STEPS, Math.max(STEPS, Math.ceil(span / STEPS) * STEPS));
-    dpLoopLayers.push(dpLoopCurrent);
+    if (dpReRecordIdx >= 0 && dpReRecordIdx < dpLoopLayers.length) {
+      if (dpLoopMode !== "locked") dpLoopCurrent.offset = srcOffset; // free 重录保留原位
+      dpLoopLayers[dpReRecordIdx] = dpLoopCurrent; // 替换而非新增
+    } else {
+      dpLoopLayers.push(dpLoopCurrent);
+    }
   }
   dpLoopCurrent = null;
   dpLoopRecording = false;
+  dpReRecordIdx = -1;
   dpTapTimes = {};
   dpTapIntervals = {};
-  dpRefreshTimelineLength();
-  dpEnsureTimelineSize(); // 时间线增长时补齐网格列数与圆点
   dpUpdateLoopUI();
   if (lightingScheme === "aura") {
     refreshSelectedCenters();
     scheduleRevealUpdate();
   }
+}
+
+// 录制状态机（Loop 键与 L 键共用）：
+// 录制中→停止（locked 不停传输，循环继续）；未录制→根据模式预备/开始。
+function dpToggleLoopRecord() {
+  if (dpLoopRecording) {
+    dpStopLoopRecord();
+    return;
+  }
+  if (dpLoopMode === "locked") {
+    // 固定长度：录制时循环常驻，即使还没有层也启动空网格（+数拍），往运行中的网格 punch
+    if (!isPlaying) start();
+    dpStartLoopRecord();
+  } else {
+    // 自由：首遍空录（静音）；已有层则开始播放并在运行循环上叠录
+    if (dpLoopLayers.length > 0 && !isPlaying) start();
+    dpStartLoopRecord();
+  }
+}
+
+// 当前模式按钮文案：free=自由；locked=N 小节
+function dpLoopModeText() {
+  if (dpLoopMode === "locked") {
+    const key = "loopBars" + dpLoopBars;
+    const s = t(key);
+    return s && s !== key ? s : dpLoopBars + " " + t("loopBarsUnit");
+  }
+  return t("loopModeFree");
+}
+
+// 切换录制模式（先停当前录制，避免跨模式脏数据）
+function dpSetLoopMode(mode, bars) {
+  if (dpLoopRecording) dpStopLoopRecord();
+  dpLoopMode = mode;
+  if (mode === "locked" && bars) dpLoopBars = bars;
+  saveDpLoopPref();
+  dpUpdateLoopUI();
+}
+
+// 撤销最后一个已录 loop 层
+function dpUndoLoopLayer() {
+  if (dpLoopRecording) {
+    dpShowHint(t("loopUndoRecording"));
+    return;
+  }
+  if (!dpLoopLayers.length) return;
+  dpLoopLayers.pop();
+  if (dpReRecordIdx >= dpLoopLayers.length) dpReRecordIdx = -1;
+  dpUpdateLoopUI();
+}
+
+// 工作区层芯片：列出 1..N；点击切换“重录该层”；右键/长按删除该层
+function dpRenderLayerChips() {
+  if (!dpLayerChipsEl) return;
+  const show = dpPadModeActive && dpLoopLayers.length > 0;
+  dpLayerChipsEl.hidden = !show;
+  if (!show) { dpLayerChipsEl.innerHTML = ""; return; }
+  dpLayerChipsEl.innerHTML = "";
+  dpLoopLayers.forEach((layer, k) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "dp-layer-chip" + (k === dpReRecordIdx ? " active" : "");
+    chip.textContent = String(k + 1);
+    chip.title = t("dpReRecordLayer");
+    chip.setAttribute("aria-label", t("dpReRecordLayer"));
+    chip.setAttribute("aria-pressed", String(k === dpReRecordIdx));
+    chip.addEventListener("click", () => dpSelectReRecord(k));
+    chip.addEventListener("contextmenu", (e) => { e.preventDefault(); dpDeleteLayer(k); });
+    dpLayerChipsEl.appendChild(chip);
+  });
+}
+
+// 选中某层进入重录态（再点则取消）；录制中不切换
+function dpSelectReRecord(k) {
+  if (dpLoopRecording) return;
+  dpReRecordIdx = (dpReRecordIdx === k) ? -1 : k;
+  dpShowHint(dpReRecordIdx >= 0 ? t("dpReRecordLayer") + " " + (k + 1) : "");
+  dpRenderLayerChips();
+}
+
+// 删除工作区指定层
+function dpDeleteLayer(k) {
+  if (dpLoopRecording) return;
+  if (k < 0 || k >= dpLoopLayers.length) return;
+  dpLoopLayers.splice(k, 1);
+  if (dpReRecordIdx === k) dpReRecordIdx = -1;
+  else if (dpReRecordIdx > k) dpReRecordIdx--;
+  dpUpdateLoopUI();
+}
+
+let dpLoopMenuEl = null;
+function dpCloseLoopMenu() {
+  if (dpLoopMenuEl) {
+    dpLoopMenuEl.remove();
+    dpLoopMenuEl = null;
+    document.removeEventListener("click", dpLoopMenuOutside);
+  }
+}
+function dpLoopMenuOutside(e) {
+  if (dpLoopMenuEl && !dpLoopMenuEl.contains(e.target)) dpCloseLoopMenu();
+}
+function dpOpenLoopModeMenu(anchor) {
+  dpCloseLoopMenu();
+  const menu = document.createElement("div");
+  menu.className = "dp-menu dp-loop-menu";
+  const title = document.createElement("div");
+  title.className = "dp-menu-section-title";
+  title.textContent = t("loopModeTitle");
+  menu.appendChild(title);
+  const opts = [
+    { label: t("loopModeFree"), mode: "free", bars: null, sel: dpLoopMode === "free" },
+  ];
+  // 本层小节数 1-8（任意正整数，非 2 的幂亦可选）
+  for (let b = 1; b <= 8; b++) {
+    const key = "loopBars" + b;
+    const s = t(key);
+    const label = s && s !== key ? s : b + " " + t("loopBarsUnit");
+    opts.push({ label, mode: "locked", bars: b, sel: dpLoopMode === "locked" && dpLoopBars === b });
+  }
+  opts.forEach((o) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dp-menu-opt";
+    b.textContent = o.label;
+    b.setAttribute("aria-selected", String(o.sel));
+    b.addEventListener("click", () => {
+      dpSetLoopMode(o.mode, o.bars);
+      dpCloseLoopMenu();
+    });
+    menu.appendChild(b);
+  });
+  document.body.appendChild(menu);
+  dpLoopMenuEl = menu;
+  requestAnimationFrame(() => {
+    const vv = window.visualViewport;
+    const vvLeft = vv ? vv.offsetLeft : 0;
+    const vvTop = vv ? vv.offsetTop : 0;
+    const vpW = vv ? vv.width : window.innerWidth;
+    const vpH = vv ? vv.height : window.innerHeight;
+    const rect = anchor.getBoundingClientRect();
+    const mw = menu.offsetWidth;
+    const mh = menu.offsetHeight;
+    const left = clampNum(rect.left + rect.width / 2 - mw / 2, 8, Math.max(8, vpW - mw - 8));
+    const top = clampNum(rect.bottom + 6, 8, Math.max(8, vpH - mh - 8));
+    menu.style.left = left + vvLeft + "px";
+    menu.style.top = top + vvTop + "px";
+  });
+  setTimeout(() => document.addEventListener("click", dpLoopMenuOutside), 0);
 }
 
 // 预备录制时的提示：先敲底鼓定 BPM（或用 TAP 按钮）
@@ -6046,7 +6902,13 @@ function dpShowHint(text) {
   dpHintTimer = setTimeout(() => hint.classList.remove("show"), 4500);
 }
 function dpShowLoopHint() {
-  dpShowHint(t("loopBpmHint"));
+  if (dpLoopLayers.length > 0) {
+    dpShowHint(t("overdubHint"));
+  } else if (dpLoopMode === "locked") {
+    dpShowHint(t("lockedFirstTakeHint"));
+  } else {
+    dpShowHint(t("loopBpmHint"));
+  }
 }
 
 // TAP 按钮：连续点击设定 BPM（点击间隔视为一拍）
@@ -6068,7 +6930,11 @@ function dpClearLoops() {
   dpLoopLayers = [];
   dpLoopCurrent = null;
   dpLoopRecording = false;
+  dpEditingBank = -1;
+  dpSelectedBank = -1;
+  dpReRecordIdx = -1;
   dpUpdateLoopUI();
+  if (dpPadModeActive) { renderDpBankList(); dpSaveToRhythmSilent(); }
 }
 
 /* ---------- 打击节奏持久化与加载 ---------- */
@@ -6080,6 +6946,20 @@ function loadDpRhythms() {
 }
 function saveDpRhythmsToStorage() {
   try { localStorage.setItem(DP_RHYTHM_STORAGE_KEY, JSON.stringify(dpRhythms)); } catch (e) {}
+}
+// loop 偏好（上次选的模式/小节数）单独存；需在 dpLoopMode/dpLoopBars 声明之后调用
+const DP_LOOP_PREF_STORAGE_KEY = "fourfour_dp_loop_pref_v1";
+function saveDpLoopPref() {
+  try { localStorage.setItem(DP_LOOP_PREF_STORAGE_KEY, JSON.stringify({ mode: dpLoopMode, bars: dpLoopBars })); } catch (e) {}
+}
+function loadDpLoopPref() {
+  try {
+    const raw = localStorage.getItem(DP_LOOP_PREF_STORAGE_KEY);
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (p && (p.mode === "free" || p.mode === "locked")) dpLoopMode = p.mode;
+    if (p && (p.bars === 1 || p.bars === 2 || p.bars === 4)) dpLoopBars = p.bars;
+  } catch (e) {}
 }
 function selectDpRhythmChip(name) {
   document.querySelectorAll(".dp-rhythm-chip").forEach((c) => {
@@ -6104,25 +6984,26 @@ function dpUpdateLoopUI() {
     badge.style.display = dpLoopLayers.length ? "" : "none";
   }
   if (dpLoopClearBtn) dpLoopClearBtn.hidden = !dpLoopLayers.length;
-}
-
-/* ---------- 步进指示点 ---------- */
-function dpBuildStepDots() {
-  if (!dpStepDotsEl) return;
-  dpStepDotsEl.innerHTML = "";
-  for (let i = 0; i < STEPS; i++) {
-    const dot = document.createElement("i");
-    if (i % 4 === 0) dot.className = "beat";
-    dpStepDotsEl.appendChild(dot);
+  if (dpLoopUndoBtn) dpLoopUndoBtn.hidden = !dpLoopLayers.length || dpLoopRecording;
+  if (dpSaveLoopBtn) {
+    dpSaveLoopBtn.hidden = !dpLoopLayers.length;
+    const letter = dpEditingBank >= 0 ? bankName(dpEditingBank) : bankName(Math.min(dpBanks.length, MAX_BANKS - 1));
+    const letterEl = dpSaveLoopBtn.querySelector(".dp-save-loop-letter");
+    if (letterEl) letterEl.textContent = letter;
   }
-}
-
-function updateDpStepDots(step) {
-  if (!dpStepDotsEl || dpStepDotsEl.children.length !== STEPS) return;
-  const s = ((step % STEPS) + STEPS) % STEPS; // 合并时间线下显示当前小节内位置
-  for (let i = 0; i < STEPS; i++) {
-    dpStepDotsEl.children[i].classList.toggle("on", i === s);
+  if (dpArrangePlayBtnEl) dpArrangePlayBtnEl.hidden = false; // 接龙播放常驻（音序/打击都有，且作为第二行最右列使两排按钮上下对齐）
+  if (dpAccentBtn) {
+    dpAccentBtn.hidden = !(dpPadModeActive && dpLoopLayers.length > 0);
+    dpAccentBtn.classList.toggle("recording", dpAccentMode);
+    dpAccentBtn.setAttribute("aria-pressed", String(dpAccentMode));
   }
+  if (dpLoopModeBtn) {
+    const mt = dpLoopModeBtn.querySelector(".dp-loop-mode-text");
+    if (mt) mt.textContent = dpLoopModeText();
+    dpLoopModeBtn.classList.toggle("locked", dpLoopMode === "locked");
+  }
+  dpRenderLayerChips();
+  dpRefreshBeatNumbers();
 }
 
 /* ---------- 模式切换 ---------- */
@@ -6130,7 +7011,7 @@ function dpSetMode(active) {
   if (dpPadModeActive === active) return;
   dpPadModeActive = active;
   appEl.classList.toggle("pad-mode-active", active);
-  // 「保存到节奏」按钮在打击模式下始终可见（联动时保存为音序节奏，未联动时保存为打击节奏）
+  // 「保存到节奏」按钮在打击模式下始终可见（保存为打击节奏）
   if (dpSaveBtn) dpSaveBtn.style.display = "";
   if (modeSwitchEl) {
     modeSwitchEl.querySelectorAll(".mode-btn").forEach((b) => {
@@ -6141,50 +7022,33 @@ function dpSetMode(active) {
     });
   }
   if (active) {
-    if (DP_LINKED_TO_SEQ) {
-      // 进入打击模式 = 新建一个空白节奏：音序视图对应为全部清空的状态。
-      // 用户打击的内容进入性能缓冲（跨会话保留，直到「保存到节奏」成功后才清空），
-      // 点击保存时命名并创建为新节奏
-      currentRhythm = CUSTOM_BLANK_NAME;
-      bankStates = Array.from({ length: bankCount }, makeEmptyBank);
-      accentSteps = [];
-      dpMarkerManual = false; // 空白节奏重置循环起点/终点
-      dpStartMarker = 0;
-      dpLoopMarker = 0;
-      buildBeatMarkers();
-      syncDomToBank();
-      updateVisualization();
-      selectRhythmChip(CUSTOM_BLANK_NAME);
-      updateRhythmActions();
+    // 进入打击模式：加载打击模式节奏（默认空白），不触碰音序 bankStates
+    if (dpCurrentRhythm && dpRhythms[dpCurrentRhythm]) {
+      const r = dpRhythms[dpCurrentRhythm];
+      dpLoopLayers = r.layers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) }));
+      dpRestoreBanksSeq(r);
+      dpLoopMode = r.mode === "locked" ? "locked" : "free";
+      if (r.bars) dpLoopBars = r.bars;
+    } else {
+      dpLoopLayers = [];
+      dpRestoreBanksSeq(null);
+      dpCurrentRhythm = null;
     }
-    // 未联动：加载打击模式节奏（默认空白），不影响音序 bankStates
-    if (!DP_LINKED_TO_SEQ) {
-      if (dpCurrentRhythm && dpRhythms[dpCurrentRhythm]) {
-        dpLoopLayers = dpRhythms[dpCurrentRhythm].layers.map((l) => ({ grid: l.grid, length: l.length }));
-      } else {
-        dpLoopLayers = [];
-        dpCurrentRhythm = null;
-      }
-      selectDpRhythmChip(dpCurrentRhythm);
-    }
+    selectDpRhythmChip(dpCurrentRhythm);
+    dpUpdateLoopUI();
+    renderBankList();
+    renderSeqSlots();
   } else {
     closeDpMenu();
+    dpCloseLoopMenu();
     cancelDpEdit();
     dpCloseKeymap();
+    dpAccentMode = false; // 退出打击模式复位重音叠录开关
     if (dpLoopRecording) dpStopLoopRecord(); // 离开打击模式时结束进行中的 loop 录制
     dpPadEls.forEach((el) => el.classList.remove("sounding", "hit"));
-    // 有 loop 记录时，默认以整条时间线呈现：长度结束在最后一个有声音的 pad（仅在联动时）
-    if (DP_LINKED_TO_SEQ && dpLoopLayers.length > 0) {
-      dpRefreshTimelineLength(true);
-      if (!mergedTimeline) {
-        dpSetMerged(true);
-      } else if (pads.length && pads[0].length !== dpCurrentTimelineLen) {
-        buildSequencer(dpCurrentTimelineLen);
-        syncDomToBank();
-        updateVisualization();
-        updatePlayhead(currentStep);
-      }
-    }
+    renderBankList(); // 退回音序：顶部栏重渲染为音序 bank/序列
+    renderSeqSlots();
+    dpUpdateLoopUI(); // 接龙播放按钮已移到顶栏，需显式隐藏（非 .pad-mode 容器）
   }
   if (lightingScheme === "aura") {
     refreshRevealEls();
@@ -6208,20 +7072,67 @@ if (dpSaveBtn) {
 }
 
 if (dpLoopBtn) {
-  dpLoopBtn.addEventListener("click", () => {
-    if (dpLoopRecording) {
-      // 暂停 loop：不默认开始播放
-      dpStopLoopRecord();
-    } else {
-      // 再次点击 loop：已有 loop 层时开始播放，并叠加录制新层
-      if (dpLoopLayers.length > 0 && !isPlaying) start();
-      dpStartLoopRecord();
-    }
-  });
+  dpLoopBtn.addEventListener("click", () => dpToggleLoopRecord());
 }
 
 if (dpLoopClearBtn) {
   dpLoopClearBtn.addEventListener("click", () => dpClearLoops());
+}
+
+if (dpLoopModeBtn) {
+  dpLoopModeBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dpOpenLoopModeMenu(dpLoopModeBtn);
+  });
+}
+
+if (dpLoopUndoBtn) {
+  dpLoopUndoBtn.addEventListener("click", () => dpUndoLoopLayer());
+}
+
+if (dpSaveLoopBtn) {
+  dpSaveLoopBtn.addEventListener("click", () => dpSaveAsLoopBank());
+}
+
+// 接龙播放：与“播放工作区”互斥（起一个先停另一个）
+async function dpToggleArrangePlay() {
+  if (isLoadingAudio) return;
+  if (isPlaying && dpPlayArrangement) { stop(); return; }
+  buildDpArrangement();
+  if (!dpArrOrder.length) { dpShowHint(t("dpArrangeEmpty")); return; }
+  if (isPlaying) stop(); // 从工作区切到接龙
+  dpPlayArrangement = true;
+  await start();
+}
+
+if (dpArrangePlayBtnEl) {
+  dpArrangePlayBtnEl.addEventListener("click", () => {
+    if (dpPadModeActive) { dpToggleArrangePlay(); return; }
+    // 音序模式：接龙播放 = 播放/停止已编排的 bank 序列（与主播放一致）
+    if (isLoadingAudio) return;
+    if (isPlaying) { stop(); } else { dpPlayArrangement = false; start(); }
+  });
+}
+
+// 重音叠录：像 Loop 录制一样——按下进入录制态（自动起播），跟着循环敲 pad 即时吸附叠加，再按退出。
+function dpToggleAccentMode() {
+  if (dpAccentMode) {
+    dpAccentMode = false; // 退出录制态，保持播放，不强制停
+    dpUpdateLoopUI();
+    return;
+  }
+  if (dpPlayArrangement) { dpShowHint(t("dpAccentNeedWorkspace")); return; }
+  if (!dpLoopLayers.length) { dpShowHint(t("dpAccentEmpty")); return; }
+  if (dpLoopRecording) dpStopLoopRecord(); // 先提交进行中的录音层，再叠重音
+  dpPlayArrangement = false;
+  if (!isPlaying) start(); // 需听循环、拿 playhead 时刻
+  dpAccentMode = true;
+  dpUpdateLoopUI();
+  dpShowHint(t("dpAccentArmed"));
+}
+
+if (dpAccentBtn) {
+  dpAccentBtn.addEventListener("click", () => dpToggleAccentMode());
 }
 
 const dpTapBtn = document.getElementById("dpTapBtn");
@@ -6257,12 +7168,7 @@ function dpKeydown(e) {
   // L 键切换 loop 录制（仅打击模式）
   if (key === "l" && dpPadModeActive) {
     e.preventDefault();
-    if (dpLoopRecording) {
-      dpStopLoopRecord();
-    } else {
-      if (dpLoopLayers.length > 0 && !isPlaying) start();
-      dpStartLoopRecord();
-    }
+    dpToggleLoopRecord();
     return;
   }
   const idx = dpKeyMap.indexOf(key);
@@ -6276,7 +7182,7 @@ window.addEventListener("keydown", dpKeydown);
 if (pointerCoarse) appEl.classList.add("dp-coarse");
 dpBuildPads();
 dpBuildEditBar();
-dpBuildStepDots();
+loadDpLoopPref(); // 恢复上次 loop 模式/小节数（此处 dpLoopMode/dpLoopBars 已完成声明与初始化）
 dpUpdateLoopUI();
 dpRefreshTimelineLength(true);
 // 合并时间线：底部圆点行的横向滚动同步在 buildSequencer 内挂到真实滚动元素 seq-scroll 上

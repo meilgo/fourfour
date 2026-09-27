@@ -1,5 +1,5 @@
-/* Shared preset data: loaded by both the client (script.js) and the admin
-   tool (admin.js). Keeps the two sides reading from a single source of truth. */
+/* Shared preset data: single source of truth for instruments, kits,
+   patterns and bank configuration, consumed by the client (script.js). */
 window.FOURFOUR_PRESETS = {
   STEPS: 16,
   BANKS: 4,

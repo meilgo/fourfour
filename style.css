@@ -333,6 +333,7 @@ body {
   align-items: center;
   gap: 14px;
   margin-left: auto;
+  align-self: flex-start; /* 与顶栏第一行(Loop/Bank)水平对齐 */
 }
 
 .bank-tabs {
@@ -614,11 +615,43 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  /* 提升层叠级：接龙槽位的呼吸光晕/悬停光晕下溢时不被后面的音频可视化面板遮挡 */
+  position: relative;
+  z-index: 30;
   align-items: flex-end;
   flex-shrink: 0;
 }
 
 .bank-col {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* bank 行右侧小标题（Loop / Bank）：与下方接龙播放钮同宽（40px），不另加 margin，
+   以保证两排在右锚定时逐列上下对齐（margin-left 会把第一行整体左移而与下方错位） */
+.bank-row-caption {
+  width: 40px;
+  margin-left: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  color: var(--text-muted);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 预留第一行高度：无 Loop/Bank 按钮时也保持与有按钮时一致的间隔（避免布局跳动） */
+.bank-col-list {
+  min-height: 40px;
+}
+
+/* 第 2 行槽位容器（接龙播放按钮之后的槽位 + 加号） */
+.seq-slots-inner {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -690,6 +723,12 @@ body {
   border-color: #fff;
 }
 
+.slot-add.drop-hover {
+  color: #fff;
+  border-color: #fff;
+  border-style: solid;
+}
+
 /* 播放中当前序列槽位呼吸动画 */
 @keyframes seq-breathe {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); transform: scale(1); }
@@ -732,6 +771,11 @@ body {
   opacity: 0.5;
 }
 
+/* 拖动重排中的序列槽：半透明提示正在搬动 */
+.seq-slot.dragging {
+  opacity: 0.45;
+}
+
 .bank-btn.pickable {
   cursor: copy;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
@@ -762,6 +806,7 @@ body {
 }
 
 .bank-btn {
+  position: relative; /* 作为 Reveal 光环 ::after 的定位基准（inset:0 紧跟按钮，不泄到外层） */
   width: 40px;
   height: 40px;
   min-width: 40px;
@@ -776,6 +821,39 @@ body {
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s, box-shadow 0.25s ease, transform 0.1s;
   flex-shrink: 0;
+}
+
+/* Loop bank 单元格：按钮 + 悬停显示的删除角标 */
+.bank-cell {
+  position: relative;
+  display: inline-flex;
+}
+.bank-del {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #ff4d4f;
+  color: #141414;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.bank-cell:hover .bank-del {
+  display: inline-flex;
+}
+.app.dp-coarse .bank-del {
+  display: inline-flex;
 }
 
 .bank-btn:hover {
@@ -3179,6 +3257,8 @@ body {
   min-height: 0;
   gap: 10px;
   margin-top: 8px;
+  margin-left: 86px;
+  margin-right: 98px; /* 与音频可视化面板(display-stage)左右对齐 */
 }
 
 .app.pad-mode-active .pad-mode {
@@ -3270,32 +3350,6 @@ body {
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
 }
 
-.dp-step-dots {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.dp-step-dots i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #3a3a3a;
-  transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
-}
-
-.dp-step-dots i.beat {
-  width: 7px;
-  height: 7px;
-  background: #4a4a4a;
-}
-
-.dp-step-dots i.on {
-  background: #fff;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
-  transform: scale(1.3);
-}
-
 .dp-toolbar-spacer {
   flex: 1;
 }
@@ -3345,12 +3399,12 @@ body {
    contain: layout 仅保留定位包含块，不用 paint——避免光晕溢出被裁剪 */
 .pad-stage {
   position: relative;
-  height: 540px;
+  height: auto;
   min-height: 0;
   display: grid;
   grid-auto-flow: row;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
   gap: 14px;
   contain: layout;
 }
@@ -3385,6 +3439,8 @@ body {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
+  /* 桌面默认正方形：高度由列宽推导（coarse 绝对定位显式 w/h 会覆盖此比例） */
+  aspect-ratio: 1 / 1;
 }
 
 .app.dp-coarse .dp-pad {
@@ -3812,6 +3868,106 @@ body {
   color: #fff;
 }
 
+/* Loop 双模型工具栏：模式按钮 / 拍子脉冲点 / 固定长度菜单 */
+.dp-pill.dp-loop-mode.locked {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: var(--panel);
+}
+
+.dp-loop-menu {
+  min-width: 148px;
+}
+
+.dp-beat-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--border);
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes dp-beat-pulse {
+  0% {
+    transform: scale(1.35);
+    background: var(--accent);
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    background: var(--border);
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+
+.dp-beat-dot.beat {
+  animation: dp-beat-pulse 0.16s ease-out;
+}
+
+.dp-beat-dot.beat-strong {
+  animation: dp-beat-pulse 0.28s ease-out;
+}
+
+/* 音频可视化面板上的拍号指示（1 2 3 4）：锁定模式播放/录制时常显，当前拍高亮 */
+.dp-beat-numbers {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 16px;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.dp-beat-numbers.show {
+  display: flex;
+}
+
+.dp-beat-numbers .beat-digit {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  opacity: 0.26;
+  transition: opacity 0.09s ease, transform 0.09s ease, color 0.09s ease;
+}
+
+.dp-beat-numbers .beat-digit.active {
+  opacity: 1;
+  color: #fff;
+  transform: scale(1.28);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+.dp-beat-numbers .beat-digit.down.active {
+  color: var(--accent);
+}
+
+.dp-bar-indicator {
+  display: none;
+  align-self: center;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  opacity: 0.9;
+  padding: 2px 8px;
+  margin-right: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.dp-bar-indicator.show {
+  display: inline-block;
+}
+
 .dp-layer-num {
   display: inline-grid;
   place-items: center;
@@ -4124,6 +4280,17 @@ body {
   animation: dp-rec-blink 1.1s ease-in-out infinite;
 }
 
+/* 重音叠录：录制态用暖黄闪烁（与 Loop 录制一致的“正在录”反馈，区别录音红） */
+.dp-pill.dp-accent.recording {
+  border-color: rgba(255, 213, 79, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 213, 79, 0.25), 0 0 16px 2px rgba(255, 213, 79, 0.22);
+}
+
+.dp-pill.dp-accent.recording svg {
+  color: #ffd54f;
+  animation: dp-rec-blink 1.1s ease-in-out infinite;
+}
+
 .dp-pill.dp-clear {
   color: var(--text-muted);
 }
@@ -4131,6 +4298,94 @@ body {
 .dp-pill.dp-clear:hover {
   color: #ff9a9a;
   border-color: rgba(255, 100, 100, 0.45);
+}
+
+/* 存为 Loop：下一步字母后缀 */
+.dp-pill.dp-save-loop .dp-save-loop-letter {
+  font-weight: 700;
+  color: var(--text);
+  margin-left: 2px;
+}
+
+/* 接龙播放：顶栏第二行最右的紧凑圆形播放钮（仅图标，与上方 Loop/Bank 标题同列居中） */
+.dp-pill.dp-arrange-play {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dp-pill.dp-arrange-play > span {
+  display: none;
+}
+.app.dp-coarse .dp-pill.dp-arrange-play {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+/* 接龙播放：playing 态强调 */
+.dp-pill.dp-arrange-play.playing {
+  border-color: rgba(120, 200, 255, 0.6);
+  box-shadow: 0 0 16px 2px rgba(120, 200, 255, 0.28);
+}
+
+.dp-pill.dp-arrange-play.playing svg {
+  color: #78c8ff;
+}
+
+/* 接龙序列：休止槽（描边斜纹区分） */
+.seq-slot.rest {
+  border-style: solid;
+  border-color: var(--border);
+  color: var(--text-muted);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.06) 0,
+    rgba(255, 255, 255, 0.06) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+/* 接龙序列末尾“+”：与音序模式完全一致的圆形 .slot-add（点击加休止，拖入 Loop 可追加） */
+
+/* 工作区层芯片（重录/删除指定层） */
+.dp-layer-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 2px;
+}
+
+.dp-layer-chip {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #242424;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.dp-layer-chip:hover {
+  color: var(--text);
+  border-color: #444;
+}
+
+.dp-layer-chip.active {
+  color: #78c8ff;
+  border-color: rgba(120, 200, 255, 0.6);
+  background: rgba(120, 200, 255, 0.12);
 }
 
 /* 合并时间线底部：循环终点（黄色）与循环起点（绿色）标记 */
