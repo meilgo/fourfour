@@ -601,6 +601,7 @@ const bankTabs = document.getElementById("bankTabs");
 const bankListEl = document.getElementById("bankList");
 const seqSlotsEl = document.getElementById("seqSlots");
 let pickingSlot = -1; // 正在拾取 bank 的目标槽位索引（-1 无）
+let seqPlayArrangement = false; // 音序模式：当前回放的是接龙序列（true）还是只循环当前选中 Bank（false）
 const playBtn = document.getElementById("playBtn");
 const clearBtn = document.getElementById("clearBtn");
 const recordBtn = document.getElementById("recordBtn");
@@ -2776,7 +2777,7 @@ function advanceStep() {
     }
   } else {
     currentStep = (currentStep + 1) % STEPS;
-    if (currentStep === 0) {
+    if (seqPlayArrangement && currentStep === 0) {
       // 回到第 0 步：区分“新遍开始”与“完成一遍”
       if (!slotPrimed) {
         slotPrimed = true; // 当前 bank 第一遍刚开始，不计入重复
@@ -2850,7 +2851,7 @@ async function start() {
   if (isPlaying || isLoadingAudio) return;
   isPlaying = true;
   playBtn.classList.add("playing");
-  if (typeof dpArrangePlayBtnEl !== "undefined" && dpArrangePlayBtnEl) dpArrangePlayBtnEl.classList.toggle("playing", dpPadModeActive ? dpPlayArrangement : true);
+  if (typeof dpArrangePlayBtnEl !== "undefined" && dpArrangePlayBtnEl) dpArrangePlayBtnEl.classList.toggle("playing", dpPadModeActive ? dpPlayArrangement : seqPlayArrangement);
   appEl.classList.add("is-playing");
   dpRefreshBeatNumbers();
   playheadBar.classList.add("on");
@@ -2872,8 +2873,10 @@ async function start() {
     }
   } else if (mergedTimeline) {
     currentStep = dpLoopMarker;
+  } else if (seqPlayArrangement) {
+    resetPlayheadSeq(); // 接龙播放：按播放序列从首位开始（随槽位切换 Bank）
   } else {
-    resetPlayheadSeq(); // 普通模式：按播放序列从首位开始
+    currentStep = STEPS - 1; // 主播放：只循环当前选中的 Bank，不自动切换（首次 advanceStep 落到第 0 步）
   }
   lastDrawnStep = -1;
   notesInQueue.length = 0;
@@ -2890,6 +2893,7 @@ function stop() {
   playBtn.classList.remove("playing");
   if (typeof dpArrangePlayBtnEl !== "undefined" && dpArrangePlayBtnEl) dpArrangePlayBtnEl.classList.remove("playing");
   dpPlayArrangement = false;
+  seqPlayArrangement = false;
   lastDpHighlightSlot = -1;
   appEl.classList.remove("is-playing");
   playheadBar.classList.remove("on");
@@ -2946,7 +2950,7 @@ function stop() {
 playBtn.addEventListener("click", () => {
   if (isLoadingAudio) return;
   if (isPlaying) stop();
-  else { dpPlayArrangement = false; start(); } // 工作区播放：确保非接龙
+  else { dpPlayArrangement = false; seqPlayArrangement = false; start(); } // 主播放：只循环当前 Bank/工作区，非接龙
 });
 
 if (restartBtn) {
@@ -4609,6 +4613,86 @@ function generatePatternFromSmartDrums() {
 /* ---------- Bank 列表 + 播放序列（两列） ---------- */
 const MAX_SLOT_REPEAT = 8;
 
+/* ---------- 圆形拖拽（长按 ~0.3s 起拖，触屏/鼠标统一；跟随手指的圆形拖拽层，替代 HTML5 方形拖影） ----------
+   源：bank 圆钮 / 接龙槽位；目标：槽位（.seq-slot）或打击模式“+”（.dp-slot-add）。
+   轻点（未达长按阈值）不进入拖拽，由元素自身 click 处理；拖拽完成后吞掉紧随的 click。 */
+let _circleDragState = null;
+function _circleGhostLabel(payload) {
+  if (payload.kind === "bank") return bankName(payload.bank);
+  if (payload.kind === "slot") {
+    if (dpPadModeActive) { const it = dpSeq[payload.index]; return it && it.type === "bank" ? bankName(it.bank) : ""; }
+    const s = sequence[payload.index]; return s ? bankName(s.bank) : "";
+  }
+  return "";
+}
+function _circlePositionGhost(x, y, g) { g.style.left = x + "px"; g.style.top = y + "px"; }
+function _circleDragBegin(e, payload, srcEl) {
+  if (e.button != null && e.button !== 0) return; // 仅主指针
+  if (_circleDragState) return;                    // 已有拖拽进行中
+  const startX = e.clientX, startY = e.clientY;
+  const st = { payload, srcEl, startX, startY, ghost: null, active: false, target: null, timer: 0, onMove: null, onUp: null };
+  _circleDragState = st;
+  st.timer = setTimeout(() => {
+    st.active = true;
+    const g = document.createElement("div");
+    g.className = "dp-drag-ghost";
+    g.textContent = _circleGhostLabel(payload);
+    document.body.appendChild(g);
+    st.ghost = g;
+    _circlePositionGhost(startX, startY, g);
+    if (srcEl) srcEl.classList.add("dragging");
+    if (typeof navigator !== "undefined" && navigator.vibrate) { try { navigator.vibrate(8); } catch (_e) {} }
+  }, 300);
+  st.onMove = (ev) => {
+    if (st.active) {
+      ev.preventDefault();
+      _circlePositionGhost(ev.clientX, ev.clientY, st.ghost);
+      const el = document.elementFromPoint(ev.clientX, ev.clientY);
+      const tgt = el && el.closest ? el.closest(".seq-slot, .dp-slot-add") : null;
+      if (st.target && st.target !== tgt) st.target.classList.remove("drop-hover");
+      if (tgt) tgt.classList.add("drop-hover");
+      st.target = tgt;
+    } else if (Math.abs(ev.clientX - startX) > 8 || Math.abs(ev.clientY - startY) > 8) {
+      if (st.timer) { clearTimeout(st.timer); st.timer = 0; } // 起拖前移动=判为点击/滚动，取消长按
+    }
+  };
+  st.onUp = () => { _circleDragFinish(st); _circleDragCleanup(st); };
+  window.addEventListener("pointermove", st.onMove, { passive: false });
+  window.addEventListener("pointerup", st.onUp);
+  window.addEventListener("pointercancel", st.onUp);
+}
+function _circleDragFinish(st) {
+  if (!st.active) return; // 未达长按阈值：按普通点击处理
+  const tgt = st.target, p = st.payload, modeDp = dpPadModeActive;
+  const blocker = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+  window.addEventListener("click", blocker, { capture: true, once: true });
+  setTimeout(() => window.removeEventListener("click", blocker, { capture: true }), 350);
+  if (!tgt) return;
+  if (tgt.classList.contains("dp-slot-add")) {
+    if (modeDp && p.kind === "bank") dpSetSeqBank(-2, p.bank);
+    return;
+  }
+  const i = Number(tgt.dataset.slot);
+  if (Number.isNaN(i)) return;
+  if (modeDp) {
+    if (p.kind === "bank") dpSetSeqBank(i, p.bank);
+    else if (p.kind === "slot" && p.index !== i) dpMoveSeqSlot(p.index, i);
+  } else {
+    if (p.kind === "bank") setSlotBank(i, p.bank);
+    else if (p.kind === "slot" && p.index !== i) moveSeqSlot(p.index, i);
+  }
+}
+function _circleDragCleanup(st) {
+  if (st.timer) clearTimeout(st.timer);
+  window.removeEventListener("pointermove", st.onMove);
+  window.removeEventListener("pointerup", st.onUp);
+  window.removeEventListener("pointercancel", st.onUp);
+  if (st.ghost && st.ghost.parentNode) st.ghost.parentNode.removeChild(st.ghost);
+  if (st.target) st.target.classList.remove("drop-hover");
+  if (st.srcEl) st.srcEl.classList.remove("dragging");
+  if (_circleDragState === st) _circleDragState = null;
+}
+
 // 渲染第 1 列：动态 bank 圆按钮 + 末尾“+”
 function renderBankList() {
   if (!bankListEl) return;
@@ -4619,7 +4703,6 @@ function renderBankList() {
     btn.type = "button";
     btn.className = "bank-btn" + (b === currentBank ? " active" : "");
     btn.dataset.bank = b;
-    btn.draggable = true;
     btn.textContent = bankName(b);
     btn.setAttribute("aria-label", t("bankPattern", { n: b + 1 }));
     btn.setAttribute("aria-pressed", String(b === currentBank));
@@ -4631,12 +4714,7 @@ function renderBankList() {
         setBank(b);
       }
     });
-    btn.addEventListener("dragstart", (e) => {
-      e.dataTransfer.setData("text/plain", String(b));
-      e.dataTransfer.effectAllowed = "copy";
-      btn.classList.add("dragging");
-    });
-    btn.addEventListener("dragend", () => btn.classList.remove("dragging"));
+    btn.addEventListener("pointerdown", (e) => _circleDragBegin(e, { kind: "bank", bank: b }, btn));
     bankListEl.appendChild(btn);
   }
   const add = document.createElement("button");
@@ -4685,32 +4763,8 @@ function renderSeqSlots() {
       btn.setAttribute("aria-label", t("seqSlotEmpty"));
     }
     if (pickingSlot === i) btn.classList.add("pick-target");
-    // 交互：拖入 bank 设 bank / 拖动本槽重排顺序 / 点击 / 双击清除 / 右键设次数
-    btn.draggable = true;
-    btn.addEventListener("dragstart", (e) => {
-      e.dataTransfer.setData("text/plain", "slot:" + i);
-      e.dataTransfer.effectAllowed = "move";
-      btn.classList.add("dragging");
-    });
-    btn.addEventListener("dragend", () => btn.classList.remove("dragging"));
-    btn.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      btn.classList.add("drop-hover");
-    });
-    btn.addEventListener("dragleave", () => btn.classList.remove("drop-hover"));
-    btn.addEventListener("drop", (e) => {
-      e.preventDefault();
-      btn.classList.remove("drop-hover");
-      const data = e.dataTransfer.getData("text/plain");
-      if (!data) return;
-      if (data.indexOf("slot:") === 0) {
-        const from = parseInt(data.slice(5), 10);
-        if (!Number.isNaN(from)) moveSeqSlot(from, i);
-      } else {
-        const b = parseInt(data, 10);
-        if (!Number.isNaN(b)) setSlotBank(i, b);
-      }
-    });
+    // 交互：长按拖动（bank 拖入设 bank / 拖动本槽重排，触屏与鼠标统一圆形拖拽）/ 点击 / 双击清除 / 右键设次数
+    btn.addEventListener("pointerdown", (e) => _circleDragBegin(e, { kind: "slot", index: i }, btn));
     btn.addEventListener("click", () => {
       if (sequence[i]) {
         setBank(sequence[i].bank); // 已填：预览该 bank
@@ -4849,7 +4903,6 @@ function renderDpBankList() {
     btn.type = "button";
     btn.className = "bank-btn" + (i === dpSelectedBank ? " active" : "");
     btn.dataset.dpBank = i;
-    btn.draggable = true;
     btn.textContent = dpBankLabel(i);
     btn.title = t("dpLoadLoop");
     btn.setAttribute("aria-label", t("rowLoop") + " " + bankName(i));
@@ -4857,12 +4910,7 @@ function renderDpBankList() {
       if (dpPickingSlot !== -1 && typeof dpSetSeqBank === "function") { dpSetSeqBank(dpPickingSlot, i); dpExitPicking(); }
       else { dpLoadBank(i); }
     });
-    btn.addEventListener("dragstart", (e) => {
-      e.dataTransfer.setData("text/plain", "dpb:" + i);
-      e.dataTransfer.effectAllowed = "copy";
-      btn.classList.add("dragging");
-    });
-    btn.addEventListener("dragend", () => btn.classList.remove("dragging"));
+    btn.addEventListener("pointerdown", (e) => _circleDragBegin(e, { kind: "bank", bank: i }, btn));
     cell.appendChild(btn);
     const del = document.createElement("button");
     del.type = "button";
@@ -4901,29 +4949,8 @@ function renderDpSeqSlots() {
       btn.className = "seq-slot";
     }
     if (dpPickingSlot === i) btn.classList.add("pick-target");
-    // 拖放：把 Loop 拖到槽上→换为该 bank；把另一个槽拖到本槽→重排接龙顺序
-    btn.draggable = true;
-    btn.addEventListener("dragstart", (e) => {
-      e.dataTransfer.setData("text/plain", "slot:" + i);
-      e.dataTransfer.effectAllowed = "move";
-      btn.classList.add("dragging");
-    });
-    btn.addEventListener("dragend", () => btn.classList.remove("dragging"));
-    btn.addEventListener("dragover", (e) => { e.preventDefault(); btn.classList.add("drop-hover"); });
-    btn.addEventListener("dragleave", () => btn.classList.remove("drop-hover"));
-    btn.addEventListener("drop", (e) => {
-      e.preventDefault();
-      btn.classList.remove("drop-hover");
-      const data = e.dataTransfer.getData("text/plain");
-      if (!data) return;
-      if (data.indexOf("dpb:") === 0) {
-        const b = parseInt(data.slice(4), 10);
-        if (!Number.isNaN(b)) dpSetSeqBank(i, b);
-      } else if (data.indexOf("slot:") === 0) {
-        const from = parseInt(data.slice(5), 10);
-        if (!Number.isNaN(from)) dpMoveSeqSlot(from, i);
-      }
-    });
+    // 长按拖动（Loop 拖入换 bank / 拖动本槽重排，触屏与鼠标统一圆形拖拽）
+    btn.addEventListener("pointerdown", (e) => _circleDragBegin(e, { kind: "slot", index: i }, btn));
     // 点击：进入拾取态以换 bank
     btn.addEventListener("click", () => {
       if (dpPickingSlot === i) { dpExitPicking(); return; }
@@ -4941,16 +4968,6 @@ function renderDpSeqSlots() {
   addBtn.title = t("dpSeqAddRest");
   addBtn.setAttribute("aria-label", t("dpSeqAddRest"));
   addBtn.addEventListener("click", dpAddSeqRestSlot);
-  addBtn.addEventListener("dragover", (e) => { if (dpBanks.length === 0) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; addBtn.classList.add("drop-hover"); });
-  addBtn.addEventListener("dragleave", () => addBtn.classList.remove("drop-hover"));
-  addBtn.addEventListener("drop", (e) => {
-    e.preventDefault();
-    addBtn.classList.remove("drop-hover");
-    const data = e.dataTransfer.getData("text/plain");
-    if (!data || data.indexOf("dpb:") !== 0) return;
-    const b = parseInt(data.slice(4), 10);
-    if (!Number.isNaN(b)) dpSetSeqBank(-2, b);
-  });
   seqSlotsEl.appendChild(addBtn);
   lastDpHighlightSlot = -1; // DOM 重建，下次重新评估呼吸高亮
   refreshRevealEls(); // 槽位 DOM 重建后刷新 Reveal 缓存，使已填槽位可被点亮
@@ -5117,7 +5134,7 @@ function setSlotBank(i, bank) {
 // 播放中更新序列槽位的呼吸高亮：当前 playSlotIdx 对应槽位加 .playing-current
 let lastHighlightSlot = -1;
 function updateSeqSlotHighlight() {
-  const entry = playOrder.length ? playOrder[playSlotIdx] : null;
+  const entry = (seqPlayArrangement && playOrder.length) ? playOrder[playSlotIdx] : null;
   const slotIdx = entry ? entry.slotIdx : -1;
   if (slotIdx === lastHighlightSlot) return;
   lastHighlightSlot = slotIdx;
@@ -7108,9 +7125,13 @@ async function dpToggleArrangePlay() {
 if (dpArrangePlayBtnEl) {
   dpArrangePlayBtnEl.addEventListener("click", () => {
     if (dpPadModeActive) { dpToggleArrangePlay(); return; }
-    // 音序模式：接龙播放 = 播放/停止已编排的 bank 序列（与主播放一致）
+    // 音序模式：接龙播放 = 按槽位顺序跑整条接龙序列（会随槽位切换 Bank），与主播放（只循环当前 Bank）区分
     if (isLoadingAudio) return;
-    if (isPlaying) { stop(); } else { dpPlayArrangement = false; start(); }
+    if (isPlaying && seqPlayArrangement) { stop(); return; }
+    if (isPlaying) stop(); // 正以主播放循环单 Bank：先停再起接龙
+    dpPlayArrangement = false;
+    seqPlayArrangement = true;
+    start();
   });
 }
 

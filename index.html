@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>FourFour 放肆 — Drum Machine</title>
-  <link rel="stylesheet" href="style.css?rev=160" />
+  <link rel="stylesheet" href="style.css?rev=162" />
 <link rel="stylesheet" href="kit-management.css" />
 <link rel="stylesheet" href="hierarchical-kit-management.css" />
 <link rel="stylesheet" href="client-kit-editor.css" />
@@ -117,8 +117,11 @@
           <div class="bank-col bank-col-seq">
             <div class="seq-slots-inner" id="seqSlots"></div>
             <button class="dp-pill dp-arrange-play" id="dpArrangePlayBtn" type="button" data-i18n-attr="aria-label:dpArrangePlay;title:dpArrangePlay">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="6 4 20 12 6 20 6 4" />
+              <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
               </svg>
               <span data-i18n="dpArrangePlay">接龙</span>
             </button>
@@ -390,6 +393,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <script src="data.js"></script>
-  <script src="script.js?rev=184"></script>
+  <script src="script.js?rev=185"></script>
 </body>
 </html>

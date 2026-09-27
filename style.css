@@ -771,9 +771,36 @@ body {
   opacity: 0.5;
 }
 
-/* 拖动重排中的序列槽：半透明提示正在搬动 */
-.seq-slot.dragging {
-  opacity: 0.45;
+/* 拖动重排中的圆形按钮（序列槽 / bank 钮 / “+”）：半透明提示正在搬动 */
+.seq-slot.dragging,
+.bank-btn.dragging,
+.dp-slot-add.dragging {
+  opacity: 0.4;
+}
+
+/* 长按起拖时跟随手指的圆形拖拽层（仅圆形，无方形容器框） */
+.seq-slot,
+.bank-btn,
+.dp-slot-add {
+  touch-action: none; /* 防止触屏拖拽时浏览器平移手势抢走 pointermove */
+}
+.dp-drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0.95;
 }
 
 .bank-btn.pickable {
@@ -4307,17 +4334,22 @@ body {
   margin-left: 2px;
 }
 
-/* 接龙播放：顶栏第二行最右的紧凑圆形播放钮（仅图标，与上方 Loop/Bank 标题同列居中） */
+/* 接龙播放：顶栏第二行最右的紧凑圆形播放钮（仅图标，与上方 Loop/Bank 标题同列居中；
+   视觉与主播放键完全一致：基础/悬停/按下沿用 .dp-pill（=同 .play-btn），playing 态为白底，play↔pause 图标切换 */
 .dp-pill.dp-arrange-play {
   width: 40px;
   height: 40px;
   padding: 0;
   gap: 0;
   border-radius: 50%;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
 }
 .dp-pill.dp-arrange-play > span {
+  display: none;
+}
+.dp-pill.dp-arrange-play .pause-icon {
   display: none;
 }
 .app.dp-coarse .dp-pill.dp-arrange-play {
@@ -4326,14 +4358,16 @@ body {
   padding: 0;
 }
 
-/* 接龙播放：playing 态强调 */
+/* 接龙播放：playing 态与主播放键一致（白底 + 深色图标，图标切成暂停） */
 .dp-pill.dp-arrange-play.playing {
-  border-color: rgba(120, 200, 255, 0.6);
-  box-shadow: 0 0 16px 2px rgba(120, 200, 255, 0.28);
+  background: var(--accent);
+  color: var(--panel);
 }
-
-.dp-pill.dp-arrange-play.playing svg {
-  color: #78c8ff;
+.dp-pill.dp-arrange-play.playing .play-icon {
+  display: none;
+}
+.dp-pill.dp-arrange-play.playing .pause-icon {
+  display: block;
 }
 
 /* 接龙序列：休止槽（描边斜纹区分） */

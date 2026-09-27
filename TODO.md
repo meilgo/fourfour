@@ -47,6 +47,7 @@
 （请补充：当前遇到的 bug 或体验问题）
 
 ## 最近更新
+- 2026-09-27: 主播放/接龙播放分工统一 + 接龙钮样式对齐 + 顶栏圆形拖拽改造——①两模式统一：主播放只循环当前选中 Bank/Loop（音序不再自动切 Bank），接龙播放才按槽位跑整条序列（新增 `seqPlayArrangement` 标志，与打击模式 `dpPlayArrangement` 对称）；②接龙播放钮视觉与主播放键完全一致（40px 圆 / 白底选中态 / play↔pause 图标切换）；③弃用 HTML5 拖放，改为长按 ~0.3s 起拖的 pointer 拖拽 + 跟随手指的圆形 `.dp-drag-ghost`（iPad 触屏可用、无方形拖影），bank 拖入设槽/追加、槽拖到槽重排（script.js rev=185 / style.css rev=162 / index.html）
 - 2026-09-27: 顶栏两排按钮逐列对齐修复——接龙播放圆钮改为**常驻**（音序/打击模式都有，作第二行最右列，音序模式下等同主播放）、小标题去掉多余 `margin-left:4px` 使右锚定两排上下对齐；正方形打击垫（`.dp-pad` `aspect-ratio:1/1`，coarse 绝对定位不受影响）；接龙槽位支持**拖拽重排**（中间插休止，`dpMoveSeqSlot` / 音序 `moveSeqSlot`）；「+Loop」药丸去重为单个圆形「+」；已填槽位纳入 Reveal 光效（`revealSelectors` 加 `.seq-slot.filled` + 渲染后 `refreshRevealEls()`）并抬升 `.bank-tabs` 层级修复呼吸光晕被可视化面板遮挡；保存 Loop 后顶部圆钮即时参与光效（bank 列表渲染后刷缓存）（script.js rev=184 / style.css rev=160 / index.html）
 - 2026-09-27: 打击模式 Loop 接龙序列 + 重音叠录 + Bank/Loop A/B/C/D 命名（详见「已完成」存档条目）：Loop 圆钮可删除（带确认）、重音叠录仅锁 16 步网格、接龙序列可变长含休止与循环次数、顶栏工具区与命名重排（script.js / style.css / index.html）
 - 2026-09-24: 删除管理端相关文件：`admin.html` / `admin.js` / `admin.css` / `admin-loader.js` / `fourfour-admin-data (1).json` 已从仓库移除；清理 `script.js` 中失效的 `adminRhythmMeta` / `window.FOURFOUR_ADMIN_RHYTHM_META` 死代码（selectRhythm 内的管理员 BPM/套件覆盖分支）；`index.html` 本来未引用 admin，无需改动（script.js / data.js / PROJECT.md）
