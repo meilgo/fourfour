@@ -3938,17 +3938,13 @@ body {
   animation: dp-beat-pulse 0.28s ease-out;
 }
 
-/* 音频可视化面板上的拍号指示（1 2 3 4）：锁定模式播放/录制时常显，当前拍高亮 */
+/* 拍号指示（1 2 3 4）：已移入打击模式工具栏最左（取代原“打击模式”标题），
+   锁定模式播放/录制或接龙播放时常显，当前拍高亮；平时隐藏只余下左侧脉冲小点 */
 .dp-beat-numbers {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
   display: none;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   pointer-events: none;
-  z-index: 7;
 }
 
 .dp-beat-numbers.show {
@@ -3957,19 +3953,22 @@ body {
 
 .dp-beat-numbers .beat-digit {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1;
   color: var(--text);
   opacity: 0.26;
-  transition: opacity 0.09s ease, transform 0.09s ease, color 0.09s ease;
+  /* 默认（非高亮）无过渡 → 旧拍高亮消失即时（修 4→1 时 4 残留白色辉光） */
+  transition: none;
 }
 
 .dp-beat-numbers .beat-digit.active {
   opacity: 1;
   color: #fff;
-  transform: scale(1.28);
+  transform: scale(1.22);
   text-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+  /* 激活时短暂淡入（仅影响“出现”，不影响“消失”） */
+  transition: opacity 0.06s ease, transform 0.06s ease, color 0.06s ease;
 }
 
 .dp-beat-numbers .beat-digit.down.active {
@@ -3980,13 +3979,13 @@ body {
   display: none;
   align-self: center;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: var(--accent);
   opacity: 0.9;
-  padding: 2px 8px;
-  margin-right: 4px;
+  padding: 1px 6px;
+  margin-right: 2px;
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -4456,11 +4455,6 @@ body {
 
 .col-btn:active {
   transform: scale(0.92);
-}
-
-/* TAP 测速按钮 */
-.dp-pill.dp-tap svg {
-  color: #ffd54f;
 }
 
 /* 录制提示气泡 */

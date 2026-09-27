@@ -178,8 +178,7 @@ const i18n = {
     saveEmpty: "Nothing to save yet \u2014 hit some pads first",
     loopMax: "Up to 8 loop layers",
     mergedTimeline: "Merge A–D into one continuous timeline",
-    tapTempo: "TAP",
-    loopBpmHint: "Tap the kick a few times to set BPM first (or use TAP)",
+    loopBpmHint: "Set the BPM on the transport first, then hit the pads along the click",
     playNeedLoop: "No loop recorded yet \u2014 tap LOOP and hit some pads to record",
     dpSaveRhythm: "Save as Pad Rhythm",
     dpSaveEmpty: "No loops or arrangement to save yet",
@@ -417,8 +416,7 @@ const i18n = {
     saveEmpty: "还没有打击内容，先敲几个 pad 吧",
     loopMax: "最多叠加 8 层循环",
     mergedTimeline: "将 A–D 合并为一条完整时间线",
-    tapTempo: "TAP",
-    loopBpmHint: "建议先敲击底鼓确定 BPM，或用 TAP 按钮设置",
+    loopBpmHint: "建议先在传输区设好 BPM，再跟着 click 敲击录制",
     playNeedLoop: "还没有录制 loop，先点 LOOP 敲几下录制吧",
     dpSaveRhythm: "保存为打击节奏",
     dpSaveEmpty: "还没有可保存的 loop 或接龙内容",
@@ -1735,7 +1733,9 @@ function playInstrument(name, when, layer, channelKey, step, forceAccent) {
   const kitChannelGain = kit.channelGains?.[name] ?? 1;
   const isAccent = forceAccent === true || accentSteps.includes(step);
   let finalGain = volume * (trackVolumes[instIdx] ?? 1) * kitMasterGain * kitChannelGain * sampleGain;
-  if (isAccent) finalGain = 1;
+  // 重音=在普通增益基础上乘一个倍率（相对），而非绝对写死 1.0；
+  // 否则当套件 channelGain>1（如响度均衡后的 Acoustic）时，普通命中会比重音还响，重音失效
+  if (isAccent) finalGain *= 1.35;
   gain.gain.value = isAudible ? finalGain : 0;
   src.connect(gain);
   gain.connect(masterOut || audioCtx.destination);
@@ -2403,10 +2403,23 @@ function setTrackVolume(i, val) {
 
 let draggedVol = null;
 
+// 元素相对视口的累计 CSS zoom：iPad 缩放方案在 main.app 上设 zoom<1。
+// 此浏览器中 getBoundingClientRect() 返回【布局(未缩放)】坐标，而 event.clientX 是【视觉】坐标；
+// 若不把 client 坐标除以累计 zoom，拖拽比值会错乱（音量条点击后跳到最左且拖不动）。
+function _effectiveZoom(el) {
+  let z = 1, n = el;
+  while (n && n.nodeType === 1) {
+    const zz = parseFloat(getComputedStyle(n).zoom);
+    if (zz && !isNaN(zz)) z *= zz;
+    n = n.parentElement;
+  }
+  return z || 1;
+}
+
 function volRatioFromEvent(track, e) {
   const rect = track.getBoundingClientRect();
   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  return (clientX - rect.left) / rect.width;
+  return (clientX / _effectiveZoom(track) - rect.left) / rect.width;
 }
 
 function startVolDrag(e) {
@@ -3394,10 +3407,25 @@ if (recordBtn) {
 }
 
 window.addEventListener("keydown", (e) => {
-  if (e.code === "Space" && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement)) {
-    e.preventDefault();
-    if (isPlaying) stop();
-    else start();
+  if (e.code === "Space") {
+    const t = e.target;
+    // 文本输入 / 可编辑区：保留空格原义（打字、切换 checkbox 等不拦截）
+    const inText =
+      (t instanceof HTMLTextAreaElement) ||
+      (t instanceof HTMLInputElement && !/^(range|checkbox|radio|button|submit|reset|file|color)$/i.test(t.type || "text")) ||
+      (t && t.isContentEditable === true);
+    // 打开的弹窗 / 下拉菜单 / 键位捕获：不将空格当播放
+    const inOverlay =
+      !!dpMenu ||
+      (dialogModal && !dialogModal.hidden) ||
+      (dpKeymapModal && !dpKeymapModal.hidden) ||
+      dpListeningKey >= 0;
+    // 否则：空格永远为播放/暂停，并阻止默认行为以免触发聚焦按钮（如刚点击过的打击垫）
+    if (!inText && !inOverlay) {
+      e.preventDefault();
+      if (isPlaying) stop();
+      else start();
+    }
   }
   if (e.code === "KeyM" && !(e.target instanceof HTMLInputElement)) {
     e.preventDefault();
@@ -3504,7 +3532,7 @@ let draggedMasterVol = false;
 function masterVolRatioFromEvent(e) {
   const rect = volumeSlider.getBoundingClientRect();
   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  return (clientX - rect.left) / rect.width;
+  return (clientX / _effectiveZoom(volumeSlider) - rect.left) / rect.width;
 }
 
 function startMasterVolDrag(e) {
@@ -4518,11 +4546,13 @@ function buildSmartDrums() {
 
 function sdPosFromEvent(e) {
   const rect = sdPad.getBoundingClientRect();
+  // 同音量条：rect 为布局坐标，client* 为视觉坐标；zoom≠1 时先除以累计 zoom 对齐
+  const z = _effectiveZoom(sdPad) || 1;
   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
   const clientY = e.touches ? e.touches[0].clientY : e.clientY;
   return {
-    x: (clientX - rect.left) / rect.width,
-    y: (clientY - rect.top) / rect.height,
+    x: (clientX / z - rect.left) / rect.width,
+    y: (clientY / z - rect.top) / rect.height,
   };
 }
 
@@ -5347,8 +5377,6 @@ var dpLoopMarker = 15; // 合并时间线循环终点（0 起，底部黄色标�
 var dpMarkerManual = false; // 用户是否手动设置过循环起点/终点
 var dpContentEnd = -1; // 最后一个有内容的全局列
 var dpDotsScroll = null; // 合并时间线底部圆点滚动容器（与 seq-scroll 同步滚动）
-var dpTapTimes = {}; // 各 pad 上次命中时间（自动测速）
-var dpTapIntervals = {}; // 各 pad 的节拍间隔样本（毫秒）
 var dpLoopLayers = []; // 已完成录制的 loop 层：{ grid: 8×N, length, offset }
 var dpLoopRecording = false;
 var dpLoopCurrent = null; // 正在录制的 loop 层（点击 loop 预备，首次敲击才初始化）
@@ -5688,6 +5716,9 @@ function dpDragPad(i, dx, dy, clientX, clientY) {
   const el = dpPadEls[i];
   const stageRect = dpStageEl ? dpStageEl.getBoundingClientRect() : null;
   if (!el || !stageRect || !stageRect.width || !stageRect.height) return;
+  // 指针位移/坐标为视觉像素，stageRect 为布局像素；zoom≠1 时先除以累计 zoom 对齐
+  const z = _effectiveZoom(dpStageEl) || 1;
+  dx /= z; dy /= z; clientX /= z; clientY /= z;
   el.classList.add("dragging");
   const l = dpLayout.pads[i];
   if (dpEditing.mode === "move") {
@@ -6029,7 +6060,7 @@ function dpHitPad(i) {
       dpApplyAccentAt(rowIdx, i, channel.key, maxLayer);
     } else {
       playInstrument(instruments[rowIdx], null, layer, channel.key);
-      // 实时量化：loop 录制走原始时间戳 + 自动测速；普通打击写入性能缓冲
+      // 实时量化：loop 录制走原始时间戳；普通打击写入性能缓冲
       dpRecordHitToGrid(rowIdx, i, maxLayer);
     }
 
@@ -6150,11 +6181,11 @@ function dpPulseBeatDot(strong) {
   el.classList.add(strong ? "beat-strong" : "beat");
 }
 
-// 面板拍号（1 2 3 4）显隐：仅锁定模式且传输在跑/录制中时显示
+// 面板拍号（1 2 3 4）显隐：打击模式下常驻（播放时当前拍高亮，空闲时整体淡显）
 function dpRefreshBeatNumbers() {
   const el = dpBeatNumbersEl;
   if (!el) return;
-  const show = dpPadModeActive && ((dpLoopMode === "locked" && (isPlaying || dpLoopRecording)) || (dpPlayArrangement && isPlaying));
+  const show = dpPadModeActive;
   el.classList.toggle("show", show);
   if (!show) {
     el.querySelectorAll(".beat-digit").forEach((s) => s.classList.remove("active"));
@@ -6248,7 +6279,7 @@ function dpApplyAccentAt(rowIdx, padIndex, channelKey, maxLayer) {
 
 // 记录进行中的 loop 层。打击模式与音序完全独立：
 // 按下 loop 只是预备，首次敲击定时间基准，再次按下 loop 结束。
-// free 首遍用相对时间；locked/叠录用音频时钟对齐到正在播放的循环起点。不使用自动测速。
+// free 首遍用相对时间；locked/叠录用音频时钟对齐到正在播放的循环起点。BPM 以传输设置为准，不做自动测速。
 function dpRecordHitToGrid(rowIdx, padIndex, maxLayer) {
   if (!dpLoopRecording) return;
   const now = performance.now();
@@ -6335,35 +6366,6 @@ function dpQuantizeLoopCurrent() {
   cur.accents = dpNewAccents(length);
   cur.lastLocal = maxStep;
   cur.rawHits.forEach((hit) => dpPlaceLoopHit(cur, hit, hit.qStep, length));
-}
-
-// 自动测速：同一 pad 连续稳定敲击（≥3 次、偏差 <15%）→ 以此设定 BPM（视为拍）。
-// 播放中（叠层录制）以传输 BPM 为准，不自动测速。
-function dpFeedTempo(padIndex, now) {
-  if (isPlaying) return;
-  const prev = dpTapTimes[padIndex];
-  dpTapTimes[padIndex] = now;
-  if (prev == null) return;
-  const interval = now - prev;
-  if (interval < 150 || interval > 2000) {
-    dpTapIntervals[padIndex] = [];
-    return;
-  }
-  if (!dpTapIntervals[padIndex]) dpTapIntervals[padIndex] = [];
-  const arr = dpTapIntervals[padIndex];
-  arr.push(interval);
-  if (arr.length > 8) arr.shift();
-  if (arr.length >= 3) {
-    const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
-    const maxDev = Math.max(...arr.map((i) => Math.abs(i - avg))) / avg;
-    if (maxDev < 0.15) {
-      const detected = Math.round(60000 / avg);
-      if (detected >= 40 && detected <= 220 && Math.abs(detected - bpm) > 8) {
-        setBpm(detected);
-        dpQuantizeLoopCurrent(); // BPM 变化 → 用新网格重新量化已录内容
-      }
-    }
-  }
 }
 
 /* ---------- 播放闪烁（loop 自动播放：只闪 pad 上的小圆点） ---------- */
@@ -6725,8 +6727,6 @@ function dpStartLoopRecord() {
     }
   }
   dpPerfStart = null;
-  dpTapTimes = {};
-  dpTapIntervals = {};
   dpShowLoopHint();
   dpUpdateLoopUI();
   if (lightingScheme === "aura") {
@@ -6751,8 +6751,6 @@ function dpStopLoopRecord() {
   dpLoopCurrent = null;
   dpLoopRecording = false;
   dpReRecordIdx = -1;
-  dpTapTimes = {};
-  dpTapIntervals = {};
   dpUpdateLoopUI();
   if (lightingScheme === "aura") {
     refreshSelectedCenters();
@@ -6765,17 +6763,13 @@ function dpStopLoopRecord() {
 function dpToggleLoopRecord() {
   if (dpLoopRecording) {
     dpStopLoopRecord();
+    // 需求：再次点击 Loop 时暂停播放（录制停止同时收束传输）
+    if (isPlaying) stop();
     return;
   }
-  if (dpLoopMode === "locked") {
-    // 固定长度：录制时循环常驻，即使还没有层也启动空网格（+数拍），往运行中的网格 punch
-    if (!isPlaying) start();
-    dpStartLoopRecord();
-  } else {
-    // 自由：首遍空录（静音）；已有层则开始播放并在运行循环上叠录
-    if (dpLoopLayers.length > 0 && !isPlaying) start();
-    dpStartLoopRecord();
-  }
+  // 需求：点击 Loop 自动开始播放（locked 空网格 punch / free 首遍也走带）
+  if (!isPlaying) start();
+  dpStartLoopRecord();
 }
 
 // 当前模式按钮文案：free=自由；locked=N 小节
@@ -6908,7 +6902,7 @@ function dpOpenLoopModeMenu(anchor) {
   setTimeout(() => document.addEventListener("click", dpLoopMenuOutside), 0);
 }
 
-// 预备录制时的提示：先敲底鼓定 BPM（或用 TAP 按钮）
+// 预备录制时的提示：引导先在传输区设好 BPM 再录制
 let dpHintTimer = null;
 function dpShowHint(text) {
   const hint = document.getElementById("dpLoopHint");
@@ -6925,21 +6919,6 @@ function dpShowLoopHint() {
     dpShowHint(t("lockedFirstTakeHint"));
   } else {
     dpShowHint(t("loopBpmHint"));
-  }
-}
-
-// TAP 按钮：连续点击设定 BPM（点击间隔视为一拍）
-let dpTapBtnTimes = [];
-function dpTapTempo() {
-  const now = performance.now();
-  dpTapBtnTimes.push(now);
-  if (dpTapBtnTimes.length > 8) dpTapBtnTimes.shift();
-  if (dpTapBtnTimes.length >= 2) {
-    let sum = 0;
-    for (let i = 1; i < dpTapBtnTimes.length; i++) sum += dpTapBtnTimes[i] - dpTapBtnTimes[i - 1];
-    const avg = sum / (dpTapBtnTimes.length - 1);
-    const detected = Math.round(60000 / avg);
-    if (detected >= 40 && detected <= 220) setBpm(detected);
   }
 }
 
@@ -7154,11 +7133,6 @@ function dpToggleAccentMode() {
 
 if (dpAccentBtn) {
   dpAccentBtn.addEventListener("click", () => dpToggleAccentMode());
-}
-
-const dpTapBtn = document.getElementById("dpTapBtn");
-if (dpTapBtn) {
-  dpTapBtn.addEventListener("click", () => dpTapTempo());
 }
 
 if (dpKeymapBtn) {

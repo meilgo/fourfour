@@ -9,8 +9,8 @@
 > 以下为用户测试后逐条提出的优化点（共 8 项），仅记录，待逐项确认后实现：
 
 ### 🐛 功能 / Bug
-- [ ] **打击模式 loop 多层串音** — 用 808 鼓组在打击模式 loop 录制某通道的第 3 层声音，录制完成后点击播放，会额外触发其他层的声音（loop 回放存在层泄漏/串音），需修复
-- [ ] **打击模式移除 tap 测速** — 取消打击模式中的 tap tempo（点击测速）功能
+- [ ] **打击模式 loop 多层串音** — ~~代码已修复（录制侧显式携带层级、量化直接赋值，不再累加计数）~~ 待真机复测确认后勾掉
+- [x] **打击模式移除 tap 测速** — 已删除 TAP 按钮及 `dpTapTempo`；一并清理死代码：自动测速 `dpFeedTempo`（早已无调用点）与 `dpTapTimes/dpTapIntervals` 状态、i18n 文案 `tapTempo`、CSS `.dp-tap` 样式；录制预备提示改为引导先在传输区设 BPM（script.js rev=186 / style.css rev=163 / index.html）
 
 ### 🎛️ 打击模式 UI 重构
 - [ ] **打击模式界面 UI 重设计** — 打击模式虽已与音序模式分开，但切换过去后，部分音序模式专属的功能按钮仍显示/仍可点击，不符合逻辑；需重新思考打击模式界面，隐藏或禁用不相关控件
@@ -20,7 +20,7 @@
 - [ ] **iPad 端整体界面优化** — 主要为了更好地点击与交互（触控目标尺寸、布局适配）
 
 ### 🔊 音频
-- [ ] **Acoustic 套件响度偏小** — 相比 808 / Vinyl 两套，Acoustic 声音明显小很多，需做响度均衡
+- [x] **Acoustic 套件响度偏小** — 已按实测各乐器攻击段 RMS 逐通道均衡（data.js `Acoustic.channelGains`，输出对齐最响套件并留 headroom）；同时把重音从绝对写死 `finalGain=1` 改为相对 `×1.35`（否则均衡后 `cg>1` 时普通命中反比重音还响）（data.js rev=2 / script.js rev=189）
 
 ### 🎨 可视化 & 性能
 - [ ] **音频可视化界面优化** — 观感仍不够好看，且存在不流畅的抖动/抽搐
@@ -47,6 +47,8 @@
 （请补充：当前遇到的 bug 或体验问题）
 
 ## 最近更新
+- 2026-09-27: 上线前优化批量打磨（待真机复核）——①**打击模式工具栏精简**：移除大屏多余小点、把拍号「1 2 3 4」从绝对叠加层迁入工具栏并删除「打击模式」文字，改为打击模式下**常驻**（`.dp-beat-numbers` 内联化、字号 15px、非高亮即时清除修 4→1 残留辉光）；②**Loop 按钮播放联动**：点 Loop 自动起播、再点 Loop 停播（`dpToggleLoopRecord` 统一 start/stop+录制）；③**空格恒为播放/暂停**：全局 keydown 去掉对 button 的排除并 `preventDefault`，仅文本输入与弹窗/键位捕获态放行；④**重音改相对 ×1.35 + Acoustic 响度均衡回落留 headroom**（见音频条目）；⑤**修复 CSS `zoom` 坐标系错乱**：main.app 的 iPad 缩放 `zoom<1` 使 `getBoundingClientRect`(布局坐标) 与 `clientX`(视觉坐标) 不同系——总/通道音量条、smartDrums XY(`sdPosFromEvent`)、display-stage pad 拖动缩放(`dpDragPad`) 比值错乱（音量条点击跳最左、拖不动）；新增 `_effectiveZoom(el)` 累乘祖先 zoom 换算对齐（`zoom=1` 等价、无回归）（script.js rev=191 / style.css rev=165 / data.js rev=2 / index.html）
+- 2026-09-27: 打击模式移除 tap 测速——删除顶栏 TAP 按钮（index.html）与 `dpTapTempo`，顺带清理早已无调用点的自动测速死代码 `dpFeedTempo`、`dpTapTimes/dpTapIntervals` 状态与重置点、中英文案 `tapTempo`、CSS `.dp-tap` 样式；`loopBpmHint` 提示改为「建议先在传输区设好 BPM，再跟着 click 敲击录制」（script.js rev=186 / style.css rev=163 / index.html）
 - 2026-09-27: 主播放/接龙播放分工统一 + 接龙钮样式对齐 + 顶栏圆形拖拽改造——①两模式统一：主播放只循环当前选中 Bank/Loop（音序不再自动切 Bank），接龙播放才按槽位跑整条序列（新增 `seqPlayArrangement` 标志，与打击模式 `dpPlayArrangement` 对称）；②接龙播放钮视觉与主播放键完全一致（40px 圆 / 白底选中态 / play↔pause 图标切换）；③弃用 HTML5 拖放，改为长按 ~0.3s 起拖的 pointer 拖拽 + 跟随手指的圆形 `.dp-drag-ghost`（iPad 触屏可用、无方形拖影），bank 拖入设槽/追加、槽拖到槽重排（script.js rev=185 / style.css rev=162 / index.html）
 - 2026-09-27: 顶栏两排按钮逐列对齐修复——接龙播放圆钮改为**常驻**（音序/打击模式都有，作第二行最右列，音序模式下等同主播放）、小标题去掉多余 `margin-left:4px` 使右锚定两排上下对齐；正方形打击垫（`.dp-pad` `aspect-ratio:1/1`，coarse 绝对定位不受影响）；接龙槽位支持**拖拽重排**（中间插休止，`dpMoveSeqSlot` / 音序 `moveSeqSlot`）；「+Loop」药丸去重为单个圆形「+」；已填槽位纳入 Reveal 光效（`revealSelectors` 加 `.seq-slot.filled` + 渲染后 `refreshRevealEls()`）并抬升 `.bank-tabs` 层级修复呼吸光晕被可视化面板遮挡；保存 Loop 后顶部圆钮即时参与光效（bank 列表渲染后刷缓存）（script.js rev=184 / style.css rev=160 / index.html）
 - 2026-09-27: 打击模式 Loop 接龙序列 + 重音叠录 + Bank/Loop A/B/C/D 命名（详见「已完成」存档条目）：Loop 圆钮可删除（带确认）、重音叠录仅锁 16 步网格、接龙序列可变长含休止与循环次数、顶栏工具区与命名重排（script.js / style.css / index.html）

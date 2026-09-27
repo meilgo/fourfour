@@ -8,15 +8,17 @@ window.FOURFOUR_PRESETS = {
   kits: {
     Acoustic: {
       masterGain: 0.95,
+      // 响度均衡：实测各乐器攻击段 RMS，Acoustic 采样普遍偏轻（尤以踩镲/叠镲/叮镲近静音），
+      // 按「匹配最响套件同乐器输出」逐通道提升；因重音改为相对 ×1.35，普通命中峰值限 ≈0.72 留 headroom（无压限器）
       channelGains: {
-        Kick: 0.9,
-        Snare: 0.75,
-        "Tom Hi": 1,
-        Rim: 1,
-        "Hi-Hat": 1.05,
-        Crash: 0.95,
-        Ride: 0.95,
-        Perc: 1,
+        Kick: 1.2,
+        Snare: 2.15,
+        "Tom Hi": 2.0,
+        Rim: 1.1,
+        "Hi-Hat": 4.0,
+        Crash: 4.0,
+        Ride: 4.0,
+        Perc: 3.1,
       },
       labels: ["Sidestick", "Ride", "Crash", "Hi-Hat", "Rack Tom", "Floor Tom", "Snare", "Kick"],
       samples: {
