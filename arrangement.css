@@ -1,0 +1,72 @@
+/* Each strip has its own scrollport. Playback and add controls stay in view. */
+.app:not(.metro-active) #bankTabs.song {
+  --strip-gap:4px;
+  --strip-key:28px;
+  --strip-accent:#ff8759;
+  margin:0 42px 0 auto;
+  flex:1 1 0; min-width:0;
+  display:grid; grid-template-columns:minmax(0,1fr) 34px; gap:3px 5px;
+  align-items:center; font-variant-numeric:tabular-nums;
+}
+#bankTabs.song .bank-col-seq {display:contents}
+#bankTabs.song :is(#bankList,#seqSlots) {
+  min-width:0; display:grid; align-items:center; gap:var(--strip-gap);
+  grid-template-columns:46px 14px minmax(0,1fr) 14px var(--strip-key);
+}
+#bankTabs.song #bankList {grid-column:1 / -1; padding-right:0; min-height:0}
+#bankTabs.song #seqSlots {grid-column:1}
+#bankTabs.song .song-label {
+  display:grid; text-align:center; gap:2px; line-height:1.15;
+  font-size:11px; color:var(--text-muted); white-space:nowrap;
+}
+#bankTabs.song .song-label b {font-size:12px; font-weight:600; color:var(--text)}
+#bankTabs.song .song-rail {
+  min-width:0; position:relative; display:flex; align-items:center; gap:var(--strip-gap);
+  overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;
+  padding:3px 0;
+}
+#bankTabs.song .song-rail::-webkit-scrollbar {display:none}
+#bankTabs.song .song-arrow {
+  padding:0; height:var(--strip-key); border:none; background:none;
+  color:var(--text); cursor:pointer; font:20px/1 sans-serif;
+}
+#bankTabs.song .song-arrow:disabled {opacity:.2; cursor:default}
+#bankTabs.song :is(.bank-btn,.seq-slot,.bank-add,.slot-add) {
+  flex:none; width:auto; min-width:var(--strip-key); min-height:var(--strip-key); height:var(--strip-key);
+  aspect-ratio:auto; padding:0 7px; border-radius:8px; font-size:13px;
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  white-space:nowrap; touch-action:pan-x; grid-column:auto;
+}
+#bankTabs.song :is(.bank-add,.slot-add) {font-size:17px; padding:0}
+#bankTabs.song .seq-slot small {color:var(--strip-accent); font-size:11px; font-weight:600; pointer-events:none}
+#bankTabs.song .seq-slot.playing-current {box-shadow:inset 0 0 0 2px var(--strip-accent); animation:none}
+#bankTabs.song .seq-slot.viewing {outline:1px solid var(--strip-accent); outline-offset:-1px}
+#bankTabs.song .seq-slot.varied::after,#drumImport #diBanks .varied::after {
+  content:""; position:absolute; display:block; inset:4px 4px auto auto; opacity:1;
+  width:4px; height:4px; border-radius:50%; background:currentColor; pointer-events:none;
+  box-shadow:none; transform:none; filter:none; mask:none;
+}
+#bankTabs.song .seq-slot.varied::after {background:var(--strip-accent)}
+#bankTabs.song #dpArrangePlayBtn {
+  width:34px; height:34px; min-height:0; grid-column:2; border-radius:50%;
+  background:var(--strip-accent); color:#25170f; border:none;
+}
+#bankTabs.song #dpArrangePlayBtn.playing {background:var(--text); color:var(--panel)}
+#bankTabs.song :focus-visible {outline:2px solid var(--strip-accent); outline-offset:-2px}
+#bankTabs.song #songSeek {
+  grid-column:1/-1; appearance:none; cursor:pointer; border:none; border-radius:3px;
+  width:100%; height:11px; background:var(--song-track) center / 100% 6px no-repeat;
+}
+#songSeek::-webkit-slider-thumb {appearance:none; height:11px; width:5px; border-radius:1px; background:white; box-shadow:0 0 0 1px #0007}
+#songSeek::-moz-range-thumb {height:11px; width:5px; border-radius:1px; background:white; border:1px solid #0007}
+[data-theme=real] .app:not(.metro-active) #bankTabs.song {
+  --strip-gap:2px; --strip-accent:var(--signal); --strip-key:34px;
+  grid-column:span 8; margin:0; gap:2px; background:var(--seam);
+}
+[data-theme=real] #bankTabs.song .song-label,
+[data-theme=real] #bankTabs.song .song-arrow {background:var(--abs); height:var(--strip-key); align-content:center}
+[data-theme=real] #bankTabs.song .song-arrow:disabled {opacity:1; color:#b4b2b2}
+[data-theme=real] #bankTabs.song .song-rail {padding:0}
+[data-theme=real] #bankTabs.song #bankList {min-height:0}
+[data-theme=real] #bankTabs.song :is(.bank-btn,.seq-slot,.bank-add,.slot-add,#dpArrangePlayBtn) {border-radius:2px}
+[data-theme=real] #bankTabs.song #dpArrangePlayBtn {height:var(--strip-key); color:#fff}

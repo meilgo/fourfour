@@ -1,0 +1,97 @@
+/* The label is the entire tap target. Keep native checkbox and keyboard behavior. */
+.lighting-setting {
+  display:flex; align-items:center; justify-content:space-between; min-height:40px;
+  border-top:1px solid var(--border); color:var(--text); font-size:13px;
+  cursor:pointer; touch-action:manipulation; user-select:none;
+}
+.app.dp-coarse .lighting-setting {min-height:48px; font-size:15px}
+.metro-active .setting-section:has(.lighting-setting) {display:none}
+.lighting-setting input {
+  appearance:none; -webkit-appearance:none; position:relative; cursor:pointer;
+  width:40px; height:22px; border-radius:12px; border:1px solid var(--text-muted);
+  background:var(--panel); color:var(--text-muted);
+}
+.lighting-setting input::before {
+  content:""; position:absolute; top:3px; left:3px; width:14px; height:14px;
+  border-radius:50%; background:currentColor; transition:transform .15s ease;
+}
+.lighting-setting input:checked {
+  background:var(--accent); border-color:var(--accent); color:var(--panel);
+}
+.lighting-setting input:checked::before {transform:translateX(18px)}
+.lighting-setting input:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+@media (forced-colors:active) {
+  .lighting-setting input {appearance:auto}
+  .lighting-setting input::before {content:none}
+}
+
+/* Static edge reflections on touch screens. The Real panel uses ::after for its LEDs. */
+:root:not([data-theme=real]) .app.tier-reduced[data-lighting-scheme=aura] :is(.pad,.dp-pad)::after {
+  background:none; -webkit-mask:none; mask:none;
+  border-color:var(--h-edge,transparent); opacity:1; transition:none;
+}
+.app:is(.tier-reduced,.tier-minimal) .dp-pad::before,
+.app.tier-minimal .dp-pad::after {display:none}
+.app .dp-pad :is(.dp-aura,.dp-flash) {will-change:auto}
+.app:is(.tier-reduced,.tier-minimal) .dp-pad {transition-property:opacity}
+.app.tier-reduced .dp-pad .dp-flash,
+.app.tier-minimal .dp-pad :is(.dp-aura,.dp-flash) {display:none}
+:root[data-theme=studio] .app.tier-reduced .dp-pad.hit {
+  box-shadow:0 0 0 1px #fffe, 0 0 20px 6px #ffffff50;
+}
+:root:not([data-theme=real]) .app:is(.tier-reduced,.tier-minimal) .beat-number.active {
+  animation-name:beat-pop-no-glow;
+}
+:root:not([data-theme=real]) .app:is(.tier-reduced,.tier-minimal) .beat-number {
+  transition-property:transform,color; text-shadow:none;
+}
+.app:is(.tier-reduced,.tier-minimal) .dp-pad.sounding .dp-layers i {
+  animation-name:dp-touch-pulse;
+}
+.app:is(.tier-reduced,.tier-minimal) .dp-pad.sounding.dot-alt .dp-layers i {
+  animation-name:dp-touch-repeat;
+}
+@keyframes dp-touch-pulse {45% {transform:scale(1.65)}}
+@keyframes dp-touch-repeat {45% {transform:scale(1.65)}}
+.dp-beat-dot:is(.beat,.beat-strong) {animation-name:dp-count-pulse}
+.dp-beat-dot.pulse-alt:is(.beat,.beat-strong) {animation-name:dp-count-repeat}
+@keyframes dp-count-pulse {from {opacity:1;transform:scale(1.35);background:var(--accent)}}
+@keyframes dp-count-repeat {from {opacity:1;transform:scale(1.35);background:var(--accent)}}
+:root:not([data-theme=real]) .app:is(.tier-reduced,.tier-minimal) .seq-slot.playing-current {
+  animation:none; box-shadow:0 0 0 2px var(--accent);
+}
+
+/* Lighting is optional. Pad colors, layer marks and the current step remain legible. */
+:root:not([data-theme=real]) .app.lighting-off :is(.pad,.dp-pad,.play-btn,.chip,.bank-btn,.track-btn,.vol-bar)::before,
+:root:not([data-theme=real]) .app.lighting-off :is(.pad,.dp-pad,.play-btn,.chip,.bank-btn,.track-btn,.vol-bar)::after,
+.app.lighting-off .dp-pad :is(.dp-aura,.dp-flash) {display:none}
+.app.lighting-off .dp-pad.hit,
+.app.lighting-off .dp-layers i,
+[data-theme=real] .app.lighting-off #sequencer .seq-grid .pad::after {box-shadow:none}
+.app.lighting-off .dp-beat-numbers .beat-digit.active {text-shadow:none}
+.app.lighting-off .seq-slot.playing-current,
+.app.lighting-off .dp-pad.sounding .dp-layers i {animation:none}
+
+/* Reduced motion leaves the instrument still. Timing is shown by discrete state changes. */
+@media (prefers-reduced-motion:reduce) {
+  .page-loader, .page-loader .bar,
+  .app-scaler, .app, .app :is(.settings,.settings-inner,.settings-header,.setting-section,.setting-row,
+    .main-area,.sequencer-area,.panel-toggle,.panel-toggle svg,.pad,.dp-pad,.dp-layers i,.beat-digit,
+    .beat-marker,.seq-slot,.dp-pill.recording svg,.dp-beat-dot,.loading-icon),
+  .lighting-setting input::before, .app .play-btn.playing::before, .app .beat-dot::before,
+  .channel-morph, .morph-menu, .morph-label {
+    transition:none !important; animation:none !important;
+  }
+  .app.collapsed .settings {display:none}
+  .app .beat-marker, .app .dp-beat-numbers .beat-digit.active {
+    transform:none; text-shadow:none; will-change:auto;
+  }
+  :root:not([data-theme=real]) .app .beat-markers .beat-number.active {
+    background:var(--accent); color:var(--panel);
+  }
+  .app .dp-pad.sounding .dp-layers i.on {outline:1px solid var(--text); outline-offset:2px}
+  :root:not([data-theme=real]) .app :is(.pad,.dp-pad,.play-btn,.chip,.bank-btn,.track-btn,.vol-bar)::before,
+  :root:not([data-theme=real]) .app :is(.pad,.dp-pad,.play-btn,.chip,.bank-btn,.track-btn,.vol-bar)::after {
+    display:none;
+  }
+}

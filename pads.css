@@ -1,0 +1,114 @@
+/* Pad workspace. Reserve a single row above the pads for touch editing. */
+.pad-mode-active #clearBtn {opacity:.28;cursor:default;pointer-events:none}
+.metro-active .hardware-dial:has(input:disabled) {filter:grayscale(1);opacity:.62;cursor:default}
+.metro-active .hardware-dial input:disabled {pointer-events:none}
+#dpLibrary p,#dpPadHint {font-size:13px;line-height:1.55;color:var(--text-muted)}
+#dpLibrary p {margin-top:8px}
+#dpPadHint {padding:10px 0;border-block:1px solid var(--border)}
+#rhythmStorageNotice,#draftSaved {font-size:13px;line-height:1.4;color:var(--text)}
+#rhythmStorageNotice {border-inline-start:3px solid #eb7444;padding-inline-start:8px}
+.pad-mode-active :is(#rhythmStorageNotice,#draftSaved) {display:none}
+.app .pad-mode {position:relative;min-width:0}
+.app .dp-toolbar {position:relative;flex-wrap:wrap;gap:8px;align-content:center}
+.dp-toolbar .dp-layer-chips {order:1;flex-wrap:wrap}
+.app .dp-toolbar .dp-hint {
+  position:absolute;z-index:4;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);
+  max-width:95%;margin:4px 0 0;pointer-events:none;white-space:normal;
+  padding:8px 14px;border-radius:9px;background:#191b20f2;color:#ffdf86;
+  font-size:14px;line-height:1.45;text-align:center;transition:opacity .18s;
+}
+.app.dp-coarse .dp-pad { -webkit-touch-callout:none }
+.app.dp-coarse .dp-label {font-size:15px}
+.app.dp-coarse .dp-toolbar .dp-pill {min-height:48px;padding:8px 12px;font-size:15px}
+.app.dp-coarse .dp-toolbar .dp-loop {min-height:54px;padding-inline:20px}
+.app.dp-coarse .dp-layer-chip {width:44px;height:44px;font-size:16px}
+.app.dp-coarse .dp-pad.editing {z-index:3;animation:none;outline:3px solid var(--accent);outline-offset:2px}
+.app.dp-coarse .dp-handle {touch-action:none;border-color:#202326}
+.app.dp-coarse .dp-handle::after {content:"";position:absolute;inset:-15px}
+.app.dp-coarse .dp-edit-bar {
+  position:relative;inset:auto;order:-1;transform:none;min-height:54px;
+  padding:0;gap:10px;border:0;box-shadow:none;backdrop-filter:none;
+  background:none;transition:none;color:var(--text);
+}
+.app .dp-edit-bar.on {position:absolute;inset:0 0 auto}
+.app .pad-mode:has(.dp-edit-bar.on) .dp-toolbar {visibility:hidden}
+[data-theme=real] .app .dp-edit-bar.on {inset:18px 18px auto}
+.dp-edit-layers {display:flex;gap:5px;align-items:center;min-width:0;overflow-x:auto}
+.dp-edit-layers span {font-size:14px;margin-inline:6px;white-space:nowrap}
+.app .dp-edit-bar button {
+  flex:none;min-width:48px;min-height:48px;white-space:nowrap;
+  background:var(--panel-light);color:var(--text);font-size:15px;
+}
+.app .dp-edit-bar button:is(.primary,[aria-pressed=true]) {background:var(--accent);color:var(--panel)}
+.app .dp-edit-hint {font-size:14px;margin-right:auto}
+@media (pointer:coarse) {.dp-menu .dp-menu-opt {min-height:44px}}
+.app.dp-coarse .dp-toolbar .dp-loop-count {background:var(--text);color:var(--panel)}
+[data-theme=real] .app .dp-layer-chip {background:var(--panel);color:var(--ink)}
+[data-theme=real] .app .dp-layer-chip.active {background:var(--ink);color:white}
+
+/* Long chains scroll independently so that the transport remains reachable. */
+:root:not([data-theme=real]) .pad-mode-active #bankTabs {flex:1 1 0;min-width:0;margin-right:42px}
+:root:not([data-theme=real]) .pad-mode-active .bank-col {max-width:100%}
+:root:not([data-theme=real]) .pad-mode-active :is(#bankList,#seqSlots) {
+  position:relative;overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  padding:10px 12px 10px 4px;margin-block:-10px;min-width:0;
+}
+:root:not([data-theme=real]) .dp-coarse.pad-mode-active :is(#bankList,#seqSlots) {scrollbar-width:none}
+:root:not([data-theme=real]) .dp-coarse.pad-mode-active :is(#bankList,#seqSlots)::-webkit-scrollbar {display:none}
+:root:not([data-theme=real]) .pad-mode-active :is(#bankList,#seqSlots) > * {flex:none;touch-action:pan-x}
+.app.pad-mode-active #dpArrangePlayBtn {flex:none}
+[data-theme=real] .pad-mode-active #bankTabs:has([data-slot="18"]) #seqSlots {
+  display:flex;grid-column:span 19;gap:var(--line);overflow-x:auto;scrollbar-width:none;
+  position:relative;min-width:0;overscroll-behavior-x:contain;
+}
+[data-theme=real] .pad-mode-active #seqSlots:has([data-slot="18"]) > button {
+  flex:0 0 var(--key);touch-action:pan-x;
+}
+[data-theme=real] .pad-mode-active #seqSlots:has([data-slot="18"]) + #dpArrangePlayBtn {grid-column:span 1}
+.app.tablet-stack.metro-active #metroSettings {grid-column:2/-1}
+.app.tablet-stack #metroSigs {grid-template-columns:repeat(4,1fr)}
+
+/* Touch targets share the same grid and spacing in all three workspaces. */
+.app.dp-coarse .settings-inner {min-height:0;max-height:710px;overflow-y:auto;scrollbar-width:thin}
+.app.dp-coarse .settings-inner > * {flex-shrink:0}
+.app.dp-coarse .settings-inner :is(.chip,.sample-manager-btn,.rhythm-action-btn,#rhythmNew,#rhythmGroup) {
+  min-height:42px;font-size:13px;
+}
+.app.dp-coarse #rhythmNew {min-width:38px;font-size:20px}
+.app.dp-coarse #rhythmGroup::after {top:15px}
+.app.dp-coarse #rhythmChips .rhythm-length {font-size:11px}
+.app.dp-coarse .section-label {font-size:14px}
+.app.dp-coarse #languageChips {grid-template-columns:1fr 1fr}
+:root:not([data-theme=real]) .app.dp-coarse .transport-cluster {grid-template-columns:auto 144px}
+:root:not([data-theme=real]) .app.dp-coarse .mode-btn {width:44px;height:40px}
+:root:not([data-theme=real]) .app.dp-coarse .top-bar {gap:10px}
+:root:not([data-theme=real]) .app.dp-coarse:not(.metro-active) #bankTabs.song {--strip-key:38px}
+
+/* On narrow tablets the drawer uses the space below the instrument. */
+.app.tablet-stack {flex-direction:column;width:var(--app-width);min-width:0;transition:none}
+.app.tablet-stack .main-area {flex:none}
+.app.tablet-stack .settings {
+  width:100%;min-width:0;min-height:0;border-left:none;border-top:1px solid var(--border);
+  animation:none!important;transform:none;box-shadow:none;
+}
+.app.tablet-stack.collapsed .settings {display:none}
+.app.tablet-stack .settings-header {position:static;padding:14px 22px 0;min-height:44px}
+.app.tablet-stack .settings-inner {
+  display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:16px 24px;align-items:start;
+  padding:14px 22px 24px;width:100%;max-height:none;min-height:0;overflow:visible;
+}
+.app.tablet-stack .setting-section {min-width:0}
+.app.tablet-stack .setting-section:has(#rhythmChips),
+.app.tablet-stack #metroSettings {grid-area:1 / 2 / 3 / 3}
+.app.tablet-stack .setting-section:has(#sampleChips) {grid-area:1 / 3 / 3 / 4}
+.app.tablet-stack .setting-section:has(#lightingToggle) {grid-area:2 / 1}
+.app.tablet-stack #panelToggle {right:12px}
+.app.tablet-stack #panelToggle svg {transform:rotate(-90deg)}
+.app.tablet-stack.collapsed #panelToggle svg {transform:rotate(90deg)}
+:root:not([data-theme=real]) .app.tablet-stack .pad-mode {margin-inline:12px}
+:root:not([data-theme=real]) .app.tablet-stack .top-controls-right {gap:4px}
+:root:not([data-theme=real]) .app.tablet-stack .top-bar {gap:7px}
+:root:not([data-theme=real]) .app.tablet-stack .volume-control {width:110px}
+:root:not([data-theme=real]) .app.tablet-stack .master-vol-track {width:68px;min-width:0}
+:root:not([data-theme=real]) .app.tablet-stack .dp-edit-bar .dp-edit-hint {font-size:13px}

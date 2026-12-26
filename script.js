@@ -8,10 +8,58 @@ const LANGUAGES = ["en", "zh"];
 const i18n = {
   en: {
     settings: "Settings",
+    offlineAudioMissing: "Could not load the drum sounds. Keep offline-samples.js next to index.html and try again.",
+    diTitle: "Drum import",
+    diChoose: "Choose or drop an audio file",
+    diFormats: "WAV, MP3, M4A and more · Up to 5 minutes / 64 MB",
+    diInfo: "Audio stays on this device. Clear drum loops work best. Other instruments can cause missed or extra hits.",
+    diLoading: "Reading audio and detecting hits…",
+    diDecode: "Could not read this audio. Try a WAV or MP3 file.",
+    diLimit: "Choose an audio clip up to 5 minutes and 64 MB.",
+    diError: "Analysis failed. Try another clip.",
+    diNone: "No clear hits here. Try a different section or increase sensitivity.",
+    diReplace: "Change file",
+    diWaveHint: "Click the waveform to set the first beat",
+    diStart: "Start (s)",
+    diBars: "Bars",
+    diAlign: "Auto-align",
+    diAlignHint: "Estimate the first beat and BPM again from this position",
+    diPlay: "Play or stop preview",
+    diOriginal: "Original",
+    diPreview: "Drums",
+    diCompare: "Play together",
+    diHits: "{n} hits",
+    diSensitivity: "Sensitivity",
+    diAll: "To end",
+    diOrder: "Arrangement",
+    diSummary: "{bars} bars → {banks} banks",
+    diMode: "Bank grouping",
+    diSmart: "Up to 8 banks",
+    diCompact: "Up to 4 banks",
+    diExact: "Exact only",
+    diSeparate: "Separate",
+    diMerged: "• Local variations in {n} bars",
+    diUnchanged: "All detected hits kept. Select a bar to preview from there.",
+    diBar: "Bar {i} · Bank {name}",
+    diMatch: "{n} in group · Next ›",
+    diRepeat: "Matching bars",
+    songSeek: "Go to bar",
+    diDetach: "Make unique",
+    diRelink: "Rejoin",
+    diHome: "Return to the first bar",
+    diFrom: "From bar {n}",
+    diHint: "Edit shared banks on top and individual slots below. Press ▶ beside Order to loop the arrangement.",
+    diName: "New rhythm name",
+    diApply: "Import to sequencer",
+    diDuplicate: "Choose a new name. Existing rhythms are kept.",
+    diRecording: "Finish recording before importing audio.",
+    diListenError: "Could not play the preview. Check your kit and audio settings.",
+    diStorage: "Browser storage is unavailable. Continue with a temporary rhythm for this session?",
+    diDraft: "Your unsaved pattern will also be saved as “{name}”.",
     language: "Language",
+    lighting: "Pad lighting",
     rhythm: "Rhythm",
     sample: "Sample",
-    random: "Random",
     accent: "Accent",
     mute: "Mute",
     solo: "Solo",
@@ -33,10 +81,25 @@ const i18n = {
     addSlot: "Add a step to the play order",
     rowLoop: "Loop",
     rowBank: "Bank",
+    songOrder: "Order",
+    songPlay: "Loop arrangement",
+    songRepeat: "Repeat this bank (1–999)",
+    songSlot: "Bars {a}–{b} · {name} · Right-click for repeats, double-click to clear",
+    previousPage: "Scroll left",
+    nextPage: "Scroll right",
     seqSlotEmpty: "Empty step — click to assign a bank",
     setRepeat: "Set repeat count",
     repeatHint: "How many times to play this bank (1-8)",
-    audioSpectrum: "Audio Spectrum",
+    themeStudio: "Studio", themeToy: "Toy", themeReal: "Real",
+    themeSwitch: "Cycle themes · Studio / Toy / Real",
+    scene_pulse: "Pulse", scene_bounce: "Bounce",
+    scene_tape: "Reels", scene_press: "Pistons", scene_scope: "Scope",
+    scenePick: "Choose animation",
+    scene_train: "Night Train",
+    scene_pond: "Koi Pond",
+    scene_highway: "Sunset Run",
+    scene_band: "Bot Crew",
+    scene_visitors: "Visitors",
     clearConfirmTitle: "Clear all?",
     clearConfirmText: "This will clear all set pad sounds and accent markers.",
     cancel: "Cancel",
@@ -47,19 +110,18 @@ const i18n = {
     timeSigTitle: "Click numbers to edit time signature",
     timeSigTop: "Time Signature Numerator",
     timeSigBottom: "Time Signature Denominator",
-    smartDrumsToggle: "Smart Drums On/Off",
-    smartDrumsRandom: "Random Generate",
-    loud: "Loud",
-    quiet: "Quiet",
-    simple: "Simple",
-    complex: "Complex",
     channelSelect: "Channel Selection",
+    electronicGroup: "Electronic", beatsGroup: "Hip-Hop / Latin", otherGroup: "Other",
+    groupPick: "Browse rhythm styles", currentGroup: "Back to current rhythm",
     custom: "Custom",
     saveRhythm: "Save Rhythm",
     renameRhythm: "Rename",
     deleteRhythm: "Delete",
     rhythmNamePlaceholder: "My rhythm",
     rhythmNameExists: "This name already exists. Please choose another.",
+    rhythmSaveFailed: "The browser could not save this change. Check available storage and try again before closing the page.",
+    rhythmTemporary: "Recent edits are only in this tab. Free up browser storage and save again.",
+    draftSaved: "Edits saved as {name}",
     overwriteConfirm: "Overwrite existing rhythm?",
     deleteRhythmConfirm: "Delete this custom rhythm?",
     newRhythm: "New Rhythm",
@@ -139,6 +201,9 @@ const i18n = {
     smDelete: "Delete",
     smDeleteConfirm: "Delete this sample?",
     smSaved: "Samples saved to this browser",
+    smAdded: "Samples added. Save to keep them.",
+    smStorageFailed: "Could not save. Check browser storage and permissions.",
+    rhythmConflict: "Another tab changed this rhythm. Save your edits under a new name before closing.",
     smRemoved: "Sample deleted",
     smDecodeFail: "Could not decode this audio",
     smFileRejected: "Unsupported file type",
@@ -158,6 +223,10 @@ const i18n = {
     smAddLayer: "Add",
     // Drum pad mode
     seqMode: "Seq",
+    metroMode:"Metronome", metroSig:"Time signature", metroDiv:"Subdivisions per beat",
+    metroTap:"TAP TEMPO", metroHint:"Tap to set BPM. Each number is one beat, including in eighth-note meters.",
+    metroHelp:"Click a beat to cycle through accent, normal and silent.",
+    metroStrong:"Accent", metroNormal:"Normal", metroRest:"Silent",
     padMode: "Pads",
     padModeTitle: "Drum Pads",
     recordToSeq: "Record to seq",
@@ -182,6 +251,7 @@ const i18n = {
     playNeedLoop: "No loop recorded yet \u2014 tap LOOP and hit some pads to record",
     dpSaveRhythm: "Save as Pad Rhythm",
     dpSaveEmpty: "No loops or arrangement to save yet",
+    dpSaveTemporary: "Browser storage is unavailable. This rhythm is only available in this tab.",
     dpRhythmNeedPadMode: "This rhythm is only available in Pad mode. Switch now?",
     seqRhythmNeedSeqMode: "Sequencer rhythms can't be used in Pad mode",
     goToPadMode: "Switch to Pad",
@@ -214,12 +284,18 @@ const i18n = {
     keyMapDone: "Done",
     keyMapHint: "Tap a pad's key, then press a new key to remap",
     keyMapListening: "Press a key…",
-    keyMapConflict: "Key already used by another pad",
+    keyMapConflict: "Key is already in use",
     keyMapPad: "Pad {n}",
     dpChannel: "Channel",
     dpLayer: "Layer",
     dpDone: "Done",
     dpEditHint: "Drag to move · drag corners to resize",
+    dpResetLayout: "Reset layout",
+    dpResetConfirm: "Restore the size and position of all eight pads?",
+    dpEmptyLibrary: "Record a Loop, then save it as a rhythm here.",
+    dpSavedRhythms: "Pad rhythms",
+    dpTouchHint: "Hold a pad to adjust its size, channel or layer.",
+    dpMouseHint: "Right-click a pad to choose its channel or layer.",
     dpMenuChannelSection: "Channel",
     dpMenuLayerSection: "Layer",
     dpRecordOn: "Recording — hits are written into the sequencer grid",
@@ -246,10 +322,58 @@ const i18n = {
   },
   zh: {
     settings: "设置",
+    offlineAudioMissing: "未能加载内置鼓声。请确认 offline-samples.js 和 index.html 在同一目录，再重试。",
+    diTitle: "自动扒鼓",
+    diChoose: "选择音频或拖到这里",
+    diFormats: "支持 WAV、MP3、M4A 等格式，最长 5 分钟，最大 64 MB",
+    diInfo: "音频仅在本机处理。鼓声清晰的片段效果更好，复杂混音可能出现漏拍或误判。",
+    diLoading: "正在读取音频并识别鼓点…",
+    diDecode: "无法读取这段音频，请尝试 WAV 或 MP3 文件。",
+    diLimit: "请选择 5 分钟以内、大小不超过 64 MB 的音频。",
+    diError: "分析失败，请更换片段后重试。",
+    diNone: "这段没有识别到明显鼓点，可换个起点或调高灵敏度。",
+    diReplace: "更换音频",
+    diWaveHint: "点击波形设置第一拍",
+    diStart: "起点（秒）",
+    diBars: "小节数",
+    diAlign: "自动对齐",
+    diAlignHint: "从当前起点重新估算第一拍和 BPM",
+    diPlay: "播放或停止试听",
+    diOriginal: "原音",
+    diPreview: "鼓点",
+    diCompare: "叠加对比",
+    diHits: "共 {n} 个鼓点",
+    diSensitivity: "灵敏度",
+    diAll: "至结尾",
+    diOrder: "小节编排",
+    diSummary: "{bars} 小节 → {banks} 个 Bank",
+    diMode: "Bank 归组",
+    diSmart: "智能 ≤ 8 组",
+    diCompact: "精简 ≤ 4 组",
+    diExact: "仅合并相同",
+    diSeparate: "每小节独立",
+    diMerged: "• 标记了 {n} 个有变化的小节",
+    diUnchanged: "已保留全部鼓点。点击小节可从该处试听。",
+    diBar: "第 {i} 小节 · Bank {name}",
+    diMatch: "同组 {n} 处 · 下一处 ›",
+    diRepeat: "重复段落",
+    songSeek: "跳转到小节",
+    diDetach: "独立此小节",
+    diRelink: "重新合并",
+    diHome: "回到第一小节",
+    diFrom: "从第 {n} 小节试听",
+    diHint: "上排编辑公用鼓型，下排调整局部变化。点「编排」右侧的 ▶ 循环连播。",
+    diName: "新节奏名称",
+    diApply: "导入音序",
+    diDuplicate: "请填写未使用的节奏名称，已有节奏会保留。",
+    diRecording: "请先结束录音，再导入音频。",
+    diListenError: "无法试听，请检查鼓组和音频设置。",
+    diStorage: "浏览器无法保存节奏，是否继续导入？本次修改仅在当前页面有效。",
+    diDraft: "当前未保存的编排也会另存为「{name}」。",
     language: "语言",
+    lighting: "鼓垫灯效",
     rhythm: "节奏型",
     sample: "鼓组",
-    random: "随机鼓机",
     accent: "重音",
     mute: "静音",
     solo: "独奏",
@@ -271,10 +395,25 @@ const i18n = {
     addSlot: "增加一个播放步骤",
     rowLoop: "Loop",
     rowBank: "Bank",
+    songOrder: "编排",
+    songPlay: "循环播放整段编排",
+    songRepeat: "连续播放次数（1–999）",
+    songSlot: "第 {a}–{b} 小节 · {name} · 右键设置重复次数，双击清空",
+    previousPage: "向左翻页",
+    nextPage: "向右翻页",
     seqSlotEmpty: "空步骤—点击选择一个 bank",
     setRepeat: "设置重复次数",
     repeatHint: "该 bank 连续播放几遍（1-8）",
-    audioSpectrum: "音频频谱",
+    themeStudio: "黑白", themeToy: "童趣", themeReal: "真实",
+    themeSwitch: "切换主题 · 黑白 / 童趣 / 真实",
+    scene_pulse: "脉冲", scene_bounce: "弹跳",
+    scene_tape: "双卷盘", scene_press: "节拍活塞", scene_scope: "示波器",
+    scenePick: "选择动画",
+    scene_train: "夜行列车",
+    scene_pond: "锦鲤池",
+    scene_highway: "落日公路",
+    scene_band: "机械舞团",
+    scene_visitors: "天外来客",
     clearConfirmTitle: "确定要清空吗？",
     clearConfirmText: "这会清除所有已设置好的鼓垫声音和重音标记。",
     cancel: "取消",
@@ -285,13 +424,9 @@ const i18n = {
     timeSigTitle: "点击数字修改拍号",
     timeSigTop: "拍号分子",
     timeSigBottom: "拍号分母",
-    smartDrumsToggle: "智能鼓机开关",
-    smartDrumsRandom: "随机生成",
-    loud: "响亮",
-    quiet: "安静",
-    simple: "简单",
-    complex: "复杂",
     channelSelect: "通道选择",
+    electronicGroup: "电子", beatsGroup: "嘻哈 / 拉丁", otherGroup: "其他",
+    groupPick: "浏览节奏分类", currentGroup: "返回当前节奏",
     custom: "自定义",
     saveRhythm: "保存节奏",
     renameRhythm: "重命名",
@@ -377,6 +512,9 @@ const i18n = {
     smDelete: "删除",
     smDeleteConfirm: "确定要删除这个采样吗？",
     smSaved: "采样已保存到本机浏览器",
+    smAdded: "已加入采样库，点击保存以保留。",
+    smStorageFailed: "浏览器无法保存，请检查存储空间或权限。",
+    rhythmConflict: "其他页面改动了同名节奏。当前编辑仅在本页保留，请在关闭前换个名字另存。",
     smRemoved: "采样已删除",
     smDecodeFail: "无法解码该音频",
     smFileRejected: "不支持的文件类型",
@@ -396,6 +534,10 @@ const i18n = {
     smAddLayer: "添加",
     // Drum pad mode
     seqMode: "音序",
+    metroMode:"节拍器", metroSig:"拍号", metroDiv:"每拍细分",
+    metroTap:"点按测速", metroHint:"连续点按设置 BPM。每个数字算一拍，八分拍号按八分音符计速。",
+    metroHelp:"点击拍数，依次切换重音、普通和静音",
+    metroStrong:"重音", metroNormal:"普通", metroRest:"静音",
     padMode: "打击",
     padModeTitle: "打击模式",
     recordToSeq: "录制到节奏",
@@ -420,6 +562,7 @@ const i18n = {
     playNeedLoop: "还没有录制 loop，先点 LOOP 敲几下录制吧",
     dpSaveRhythm: "保存为打击节奏",
     dpSaveEmpty: "还没有可保存的 loop 或接龙内容",
+    dpSaveTemporary: "浏览器未能保存，此节奏仅在当前页面可用。",
     dpRhythmNeedPadMode: "此节奏仅适用于打击模式，是否切换？",
     seqRhythmNeedSeqMode: "打击模式不支持音序节奏",
     goToPadMode: "切换到打击模式",
@@ -452,12 +595,21 @@ const i18n = {
     keyMapDone: "完成",
     keyMapHint: "点击任意 pad 的按键，再按下新按键即可重新映射",
     keyMapListening: "请按新按键…",
-    keyMapConflict: "该按键已被其他 pad 使用",
+    keyMapConflict: "该按键已被占用",
     keyMapPad: "Pad {n}",
     dpChannel: "通道",
     dpLayer: "层级",
     dpDone: "完成",
     dpEditHint: "拖动移动位置 · 拖动四角调整大小",
+    dpResetLayout: "重置布局",
+    dpResetConfirm: "恢复全部八个打击垫的默认位置和大小？",
+    dpEmptyLibrary: "录好 Loop 后，点「保存到节奏」即可在这里找到它。",
+    dpSavedRhythms: "打击节奏",
+    dpTouchHint: "长按打击垫，可调整大小、通道和层级。",
+    dpMouseHint: "右键点击打击垫，可切换通道和层级。",
+    rhythmSaveFailed: "浏览器未能保存本次操作。请检查本地存储空间，关闭页面前重试。",
+    rhythmTemporary: "最近的编辑仅保留在当前页面，请腾出浏览器存储空间后重新保存。",
+    draftSaved: "编辑内容已另存为「{name}」",
     dpMenuChannelSection: "通道",
     dpMenuLayerSection: "层级",
     dpRecordOn: "正在录制，实时打击将写入音序网格",
@@ -527,6 +679,19 @@ function setLanguage(lang) {
   try { localStorage.setItem("fourfour_lang", lang); } catch {}
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   applyTranslations();
+  document.querySelectorAll("#languageChips .chip").forEach(chip => {
+    chip.classList.toggle("active", chip.dataset.lang === lang);
+  });
+  if (metro.active) renderMetroBeats();
+  if (dpPadModeActive) {
+    closeDpMenu();
+    dpCloseLoopMenu();
+    dpShowHint("");
+    dpRefreshPads();
+    dpUpdateLoopUI();
+  }
+  const rhythmGrid = document.getElementById("rhythmChips");
+  if (rhythmGrid.dataset.group) showRhythmGroup(rhythmGrid.dataset.group);
   syncDomToBank();
   buildTrackVolumes();
   buildBeatMarkers();
@@ -538,10 +703,13 @@ function setLanguage(lang) {
 let currentKit = "Acoustic";
 let currentRhythm = "Rock";
 let currentBank = 0;
-let bankCount = 2; // 动态 bank 组数（默认 A、B 两组），范围 1..MAX_BANKS
+let editingSlot = null; // A sequence occurrence can override individual cells of a shared bank.
+let bankCount = 2; // 音序按需扩展，打击模式的 Loop 仍使用 MAX_BANKS
 let sequence = [null, null]; // 播放序列槽位：每项 null=空槽 或 { bank, repeat }；全空表示默认顺序播放
 let playOrder = []; // buildPlayOrder() 展开后的播放队列 [{ bank, repeat }]
 let playSlotIdx = 0; // 当前播放到 playOrder 的第几项
+let soundingBar = null; // 调度需领先音频，界面只在听到新小节后跟进
+let songBars = 0;
 let slotRepeatLeft = 1; // 当前槽位剩余重复遍数
 let slotPrimed = false; // 当前槽位是否已进入第一遍（区分启动时的首次回绕）
 
@@ -552,12 +720,16 @@ let bankStates = Array.from({ length: bankCount }, makeEmptyBank);
 
 // bank 序号 -> 字母名（A, B, C ...）
 function bankName(idx) {
-  return String.fromCharCode(65 + idx);
+  let label = "";
+  for (let n = idx + 1; n > 0; n = Math.floor((n - 1) / 26)) {
+    label = String.fromCharCode(65 + (n - 1) % 26) + label;
+  }
+  return label;
 }
 
 // 扩容到 n 组 bank（仅新增空 bank，不缩容、不删除已有内容）
 function ensureBankCount(n) {
-  const target = Math.max(1, Math.min(MAX_BANKS, n | 0));
+  const target = Math.max(1, n | 0);
   while (bankStates.length < target) bankStates.push(makeEmptyBank());
   bankCount = bankStates.length;
   if (currentBank >= bankCount) currentBank = 0;
@@ -566,6 +738,7 @@ function ensureBankCount(n) {
 // 构建播放队列：sequence 非空则用其展开；否则按字母顺序取有内容的 bank 各播 1 遍
 function buildPlayOrder() {
   playOrder = [];
+  soundingBar = null;
   if (sequence.length) {
     sequence.forEach((s, i) => {
       if (s && Number.isInteger(s.bank) && s.bank >= 0 && s.bank < bankCount) {
@@ -580,6 +753,12 @@ function buildPlayOrder() {
     if (!playOrder.length) playOrder.push({ bank: 0, repeat: 1, slotIdx: -1 });
   }
   if (playSlotIdx >= playOrder.length) playSlotIdx = 0;
+  songBars = 0;
+  for (const entry of playOrder) {
+    entry.firstBar = songBars + 1;
+    songBars += entry.repeat;
+  }
+  slotRepeatLeft = Math.min(slotRepeatLeft, playOrder[playSlotIdx].repeat);
 }
 
 // 复位播放指针到序列首位，供 start/restart 调用
@@ -589,12 +768,11 @@ function resetPlayheadSeq() {
   const slot = playOrder[0] || { bank: 0, repeat: 1 };
   slotRepeatLeft = slot.repeat;
   slotPrimed = false;
-  setBank(slot.bank);
+  setBank(slot.bank, sequence[slot.slotIdx]);
   currentStep = STEPS - 1; // 使首次 advanceStep 落到第 0 步
 }
 
 const sequencer = document.getElementById("sequencer");
-const glowCanvas = document.getElementById("glowCanvas");
 const bankTabs = document.getElementById("bankTabs");
 const bankListEl = document.getElementById("bankList");
 const seqSlotsEl = document.getElementById("seqSlots");
@@ -620,19 +798,13 @@ const topBpmValue = document.getElementById("topBpmValue");
 const topBpmMinus = document.getElementById("topBpmMinus");
 const topBpmPlus = document.getElementById("topBpmPlus");
 const topBpm = document.getElementById("topBpm");
-const playheadBar = document.getElementById("playheadBar");
 const schemeSelector = document.getElementById("schemeSelector");
 const lightingToggle = document.getElementById("lightingToggle");
 const pageLoader = document.getElementById("pageLoader");
-const motionLayer = document.getElementById("motionLayer");
-const spectrumCanvas = document.getElementById("spectrumCanvas");
-const displayStage = document.getElementById("displayStage");
-const sdPad = document.getElementById("sdPad");
-const sdPower = document.getElementById("sdPower");
-const sdDice = document.getElementById("sdDice");
+const sceneCanvas = document.getElementById("sceneCanvas");
 const appEl = document.querySelector(".app");
 
-// 窗口大小或浏览器缩放变化时：100%~125% 区间内对 .app 做 CSS zoom 缩放，
+// 窗口大小或浏览器缩放变化时：对 .app 做 CSS zoom 缩放，
 // 同时考虑窗口可用宽高，确保 UI 不会被 body flex 容器挤到一起；
 // 超过 125% 不再继续缩放，直接由 body overflow 产生滚动条。
 function updateAppScale() {
@@ -641,14 +813,22 @@ function updateAppScale() {
   const availableWidth = Math.max(1, window.innerWidth - 32);
   const availableHeight = Math.max(1, window.innerHeight - 16);
   const isCollapsed = appEl && appEl.classList.contains('collapsed');
-  const naturalWidth = isCollapsed ? 1320 : 1360;
+  const tabletStack = window.matchMedia("(pointer:coarse) and (min-width:700px) and (max-width:1023px)").matches;
+  appEl.classList.toggle("tablet-stack", tabletStack);
+  const naturalWidth = tabletStack ? Math.min(1120, Math.max(980, Math.floor(availableWidth * 1.21))) : isCollapsed ? 1320 : 1360;
   const naturalHeight = 788;
   // 当可用宽高不足时，需要把 .app 缩放到适应窗口；同时抵消浏览器缩放
   const widthScale = naturalWidth / availableWidth;
   const heightScale = naturalHeight / availableHeight;
-  const needed = Math.max(scale, widthScale, heightScale);
-  // 限制在 100%~125% 区间内
-  const clamped = Math.max(1, Math.min(needed, 1.25));
+  const hardware = document.documentElement.dataset.theme === "real";
+  // Allow the real panel to fill large monitors while preserving desk margins.
+  const needed = hardware
+    ? Math.max(scale / 1.55, widthScale * 1.075, heightScale)
+    : Math.max(scale, widthScale, heightScale);
+  // 触屏横向 1024px 时整机可见；竖屏仍限制缩小幅度，避免鼓垫过小。
+  const limit = window.matchMedia("(pointer: coarse)").matches ? 1.42 : 1.25;
+  const clamped = tabletStack ? Math.max(1, widthScale) :
+    hardware ? Math.min(needed, 1.45) : Math.max(1, Math.min(needed, limit));
   document.documentElement.style.setProperty("--app-scale", clamped.toFixed(3));
   document.documentElement.style.setProperty("--app-width", naturalWidth + "px");
   updateAppHeight();
@@ -668,6 +848,11 @@ if (appEl && typeof ResizeObserver !== "undefined") {
 }
 
 const pointerCoarse = window.matchMedia("(pointer: coarse)").matches;
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Read once and subscribe. Querying matches from a RAF before Chromium dispatches
+// the change event can consume that change and leave the old effects running.
+let reducedMotion = motionPreference.matches;
+motionPreference.addEventListener("change", event => { reducedMotion = event.matches; });
 const memory = navigator.deviceMemory || 4;
 const cores = navigator.hardwareConcurrency || 4;
 const dpr = window.devicePixelRatio || 1;
@@ -685,6 +870,7 @@ const volumeControl = document.getElementById("volumeControl");
 let beatNumbers = document.querySelectorAll(".beat-number");
 let beatDots = document.querySelectorAll(".beat-dot");
 let beatMarkerEls = [];
+let activeMergedMarker = null;
 const beatMarkers = document.getElementById("beatMarkers");
 const trackVolumesContainer = document.getElementById("trackVolumes");
 
@@ -692,7 +878,9 @@ let pads = [];
 let isPlaying = false;
 let isLoadingAudio = false;
 let isRecording = false;
-let recordStartTime = 0;
+let recordPending = null;
+let recordMonitor = null;
+let recordedFrames = 0;
 let recordRaf = null;
 let lastRecordSeconds = -1;
 let currentStep = 0;
@@ -710,10 +898,15 @@ const SCHEDULER_INTERVAL = 25; // 调度器心跳间隔（毫秒）
 const notesInQueue = [];
 const activeSources = new Set(); // 当前已调度但尚未播放完毕的音频源
 
-const SCHEMES = ['aura', 'keylight'];
-let lightingScheme = 'aura'; // aura 为默认：Reveal 光源扩散系统（旧版光效）全程启用
-let lightingEnabled = true;
-let schemeBeforeOff = 'aura';
+const SCHEMES = ['aura', 'keylight', 'off'];
+const LIGHTING_KEY = "fourfour_lighting";
+let lightingScheme = "aura";
+try {
+  const saved = localStorage.getItem(LIGHTING_KEY);
+  if (SCHEMES.includes(saved)) lightingScheme = saved;
+} catch {} // Private browsing may disable storage.
+let lightingEnabled = lightingScheme !== "off";
+let schemeBeforeOff = lightingEnabled ? lightingScheme : "aura";
 if (appEl) {
   appEl.classList.add(`tier-${lightingTier}`);
   appEl.setAttribute('data-lighting-scheme', lightingScheme);
@@ -724,17 +917,12 @@ let isMuted = false;
 let volumeBeforeMute = 0.8;
 let timeSignature = { top: 4, bottom: 4 };
 let accentSteps = [];
-let accentHitTimer = null;
-let glowCtx = null;
-let glowRaf = null;
-let glowPadRects = [];
-let glowScale = 1;
 var trackLabels = [];
-let accentGlowActive = false;
 const trackVolumes = Array(instruments.length).fill(0.8);
 const mutedTracks = Array(instruments.length).fill(false);
 const soloTracks = Array(instruments.length).fill(false);
 let kitChannelAssignments = {}; // { kitName: { bankIdx: { rowIdx: channelKey } } }
+const dpChannelsByKit = Object.create(null); // 打击垫独立于音序 Bank
 
 const kits = window.FOURFOUR_PRESETS.kits;
 
@@ -798,7 +986,8 @@ function writeKitsNow() {
       KIT_STORAGE_KEY,
       JSON.stringify({ v: KIT_STORAGE_VERSION, kits, deleted: smDeletedBuiltins })
     );
-  } catch (e) {}
+    return true;
+  } catch (e) { return false; }
 }
 
 function saveKits() {
@@ -874,18 +1063,8 @@ prefixSamples();
 
 let audioCtx = null;
 let masterOut = null;
-let spectrumAnalyser = null;
-let spectrumCtx = null;
-let spectrumDataArray = null;
-let spectrumRafId = null;
-let spectrumWaking = false; // 频谱渲染循环是否在跑（按需唤醒，能量归零后停靠）
-let spectrumBars = []; // 每条状态：value=惯性电平（快攻慢放），peak=峰值保持帽
-let spectrumCssW = 0;
-let spectrumCssH = 0;
-let spectrumBarGrad = null; // 基线锚定的共享垂直渐变（尺寸变化时惰性重建）
-let spectrumLastFrame = 0;
-let spectrumLastActive = 0;
-let sampleBuffers = {};
+let sampleBuffers = Object.create(null);
+const pendingDecodes = new WeakMap();
 let loadPromise = null;
 // 采样管理：用户自定义采样加载完成前的门控 Promise（见文件末尾的采样管理模块）
 let userSamplesReadyPromise = null;
@@ -943,6 +1122,7 @@ let recordedBuffersR = [];
 
 // 8 轨：按音高/重要性从下到上为 Kick, Snare, Tom Hi, Rim, Hi-Hat, Ride, Crash, Perc
 const patterns = window.FOURFOUR_PRESETS.patterns;
+const arrangements = window.FOURFOUR_PRESETS.arrangements || {};
 
 // 某些节奏预设中，特定鼓件使用固定 layer 而非最大层
 // 支持按当前套件（currentKit）覆盖，例如 Rock 的 Hi-Hat 在默认套件用第 2 层，在 Acoustic 用第 1 层
@@ -954,34 +1134,124 @@ const patternChannels = window.FOURFOUR_PRESETS.patternChannels;
 // 节奏预设中的重音标记位置
 const patternAccents = window.FOURFOUR_PRESETS.patternAccents;
 
+// 内置节奏的默认速度与鼓组
+const patternSettings = window.FOURFOUR_PRESETS.patternSettings;
+
 const CUSTOM_BLANK_NAME = "__custom__";
 const CUSTOM_PATTERN_KEY = "fourfour_custom_patterns";
 let customPatterns = {};
+let unsavedRhythmEdits = false;
 
 /* ---------- 打击模式独立节奏命名空间（声明须于 init 代码之前，避免 TDZ） ---------- */
 const DP_RHYTHM_STORAGE_KEY = "fourfour_dp_rhythms_v1";
 let dpRhythms = {}; // { [name]: { layers: [{grid,length}], bpm, kit, createdAt } }
 let dpCurrentRhythm = null; // 当前选中的打击节奏名 (null = 空白)
 
-function loadCustomPatterns() {
-  try {
-    const saved = localStorage.getItem(CUSTOM_PATTERN_KEY);
-    if (saved) customPatterns = JSON.parse(saved);
-  } catch {}
+// Entries are replaced as whole snapshots. Only merge names edited in this
+// tab. localStorage has no transaction across simultaneous browser processes.
+const rhythmBases = new Map();
+function readRhythmLibrary(key, raw) {
+  const data = raw && JSON.parse(raw);
+  const library = Object.create(null);
+  if (!data || typeof data !== "object" || Array.isArray(data)) return library;
+  if (key === DP_RHYTHM_STORAGE_KEY) return Object.assign(library, data);
+  for (const [name, entry] of Object.entries(data)) {
+    if (!Array.isArray(entry?.banks) && !Array.isArray(entry?.pattern)) continue;
+    let target = name;
+    // Older user songs can collide with presets added in a later version.
+    if (!name || name === CUSTOM_BLANK_NAME || name in patterns) {
+      const base = name && name !== CUSTOM_BLANK_NAME ? name : t("newRhythm");
+      let n = 2;
+      do { target = base + " (" + n++ + ")"; }
+      while (target in patterns || target in data || target in library);
+    }
+    library[target] = entry;
+  }
+  return library;
 }
 
-function saveCustomPatternsToStorage() {
+function loadRhythmLibrary(key) {
+  let library = Object.create(null), raw;
   try {
-    localStorage.setItem(CUSTOM_PATTERN_KEY, JSON.stringify(customPatterns));
-  } catch {}
+    raw = localStorage.getItem(key);
+    library = readRhythmLibrary(key, raw);
+    rhythmBases.set(key, {raw, entries:{...library}});
+  } catch {
+    // An unreadable library must not be overwritten with a blank one.
+    rhythmBases.delete(key);
+  }
+  return library;
+}
+
+function writeRhythmLibrary(key, next, copyFrom) {
+  try {
+    const raw = localStorage.getItem(key);
+    const base = rhythmBases.get(key) ?? {entries:{}};
+    let merged = next;
+    let restore;
+    if (raw !== base.raw) {
+      merged = readRhythmLibrary(key, raw);
+      const names = new Set([...Object.keys(base.entries), ...Object.keys(next)]);
+      for (const name of names) {
+        const original = Object.hasOwn(base.entries, name) ? base.entries[name] : undefined;
+        const updated = Object.hasOwn(next, name) ? next[name] : undefined;
+        if (original === updated) continue;
+        if (JSON.stringify(original) !== JSON.stringify(merged[name])) {
+          // Save As keeps the remote version of the original name. Apply this
+          // change locally only after the copy has been safely persisted.
+          if (name !== copyFrom) return "rhythmConflict";
+          restore = name;
+          continue;
+        }
+        if (updated === undefined) delete merged[name];
+        else merged[name] = updated;
+      }
+    }
+    const encoded = JSON.stringify(merged);
+    localStorage.setItem(key, encoded);
+    if (restore !== undefined) {
+      if (Object.hasOwn(merged, restore)) next[restore] = merged[restore];
+      else delete next[restore];
+    }
+    // A merged library can contain other tabs' songs absent from this editor.
+    // Continue comparing against storage until this tab explicitly reloads it.
+    rhythmBases.set(key, {raw:merged === next ? encoded : undefined, entries:{...next}});
+    return null;
+  } catch { return "rhythmSaveFailed"; }
+}
+
+function loadCustomPatterns() {
+  customPatterns = loadRhythmLibrary(CUSTOM_PATTERN_KEY);
+}
+
+function saveCustomPatternsToStorage(next = customPatterns, copyFrom) {
+  const error = writeRhythmLibrary(CUSTOM_PATTERN_KEY, next, copyFrom);
+  const notice = document.getElementById("rhythmStorageNotice");
+  if (!error) notice.hidden = true;
+  else if (next === customPatterns) {
+    notice.dataset.i18n = error === "rhythmConflict" ? error : "rhythmTemporary";
+    notice.textContent = t(notice.dataset.i18n);
+    notice.hidden = false;
+  }
+  return error;
+}
+
+function commitRhythmLibrary(next, copyFrom) {
+  const error = saveCustomPatternsToStorage(next, copyFrom);
+  if (error) {
+    openDialogModal({title:t("tip"), message:t(error), type:"alert", confirmText:t("ok")});
+    return false;
+  }
+  customPatterns = next;
+  return true;
 }
 
 function isBuiltInRhythm(name) {
-  return name !== CUSTOM_BLANK_NAME && !!patterns[name];
+  return name !== CUSTOM_BLANK_NAME && Object.hasOwn(patterns, name);
 }
 
 function isCustomRhythm(name) {
-  return name !== CUSTOM_BLANK_NAME && !!customPatterns[name];
+  return name !== CUSTOM_BLANK_NAME && Object.hasOwn(customPatterns, name);
 }
 
 function getUniqueCustomName() {
@@ -1004,18 +1274,54 @@ function hasActivePads(bank) {
   return bankStates[bank].some((row) => row.some((layer) => layer > 0));
 }
 
-function setBank(idx) {
+function setBank(idx, slot = null) {
   if (mergedTimeline) return; // 合并时间线下不区分 bank
   if (idx < 0 || idx >= bankStates.length) return;
-  if (idx === currentBank) return;
+  if (idx === currentBank && editingSlot === slot) return;
+  editingSlot = slot;
   currentBank = idx;
+  seqSlotsEl.querySelector(".viewing")?.classList.remove("viewing");
+  if (slot) {
+    const key = seqSlotsEl.querySelector('[data-slot="' + sequence.indexOf(slot) + '"]');
+    key?.classList.add("viewing");
+    revealSongKey(key);
+  }
+  updateSongPosition();
   bankTabs.querySelectorAll(".bank-btn").forEach((btn) => {
     const on = parseInt(btn.dataset.bank, 10) === currentBank;
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-pressed", String(on));
+    if (on) revealSongKey(btn);
   });
   syncDomToBank();
-  updateVisualization();
+}
+
+function layerAt(bank, row, col, slot = editingSlot) {
+  if (!mergedTimeline && slot?.bank === bank) {
+    const change = slot.changes?.[row*STEPS + col];
+    if (change != null) return change;
+  }
+  return bankStates[bank][row][col];
+}
+
+function editLayer(bank, row, col, layer) {
+  if (!mergedTimeline && editingSlot?.bank === bank) {
+    const key = row*STEPS + col;
+    const changes = editingSlot.changes ??= {};
+    if (layer === bankStates[bank][row][col]) delete changes[key];
+    else changes[key] = layer;
+    if (!Object.keys(changes).length) delete editingSlot.changes;
+    seqSlotsEl.querySelector(".viewing")?.classList.toggle("varied", !!editingSlot.changes);
+  } else {
+    bankStates[bank][row][col] = layer;
+  }
+}
+
+function copySongSlot(slot) {
+  if (!slot) return null;
+  const copy = {bank:slot.bank, repeat:Math.max(1, slot.repeat | 0)};
+  if (slot.changes) copy.changes = {...slot.changes};
+  return copy;
 }
 
 function advanceBank() {
@@ -1036,7 +1342,7 @@ function syncDomToBank() {
       // 合并时间线：col 为全局列，映射到具体 bank
       const bank = mergedTimeline ? Math.floor(col / STEPS) : currentBank;
       const c = mergedTimeline ? col % STEPS : col;
-      updatePadVisuals(pad, bankStates[bank][rowIdx][c], maxLayer);
+      updatePadVisuals(pad, layerAt(bank, rowIdx, c), maxLayer);
     });
   });
   trackLabels.forEach((label, rowIdx) => {
@@ -1058,10 +1364,10 @@ function resolvePatternCell(patternRow, col, defaultLayer) {
   return 0;
 }
 
-function buildPatternRow(name, rowIdx) {
-  const pattern = patterns[name];
+function buildPatternRow(name, rowIdx, bank = 0) {
+  const pattern = arrangements[name]?.[bank] ?? patterns[name];
   if (!pattern) return Array(STEPS).fill(0);
-  const maxLayer = getMaxLayer(rowIdx);
+  const maxLayer = getMaxLayer(rowIdx, bank);
   const defaultLayer = getPatternLayer(name, rowIdx, maxLayer);
   return Array.from({ length: STEPS }, (_, col) => {
     const layer = resolvePatternCell(pattern[rowIdx], col, defaultLayer);
@@ -1071,23 +1377,22 @@ function buildPatternRow(name, rowIdx) {
 
 function applyPatternToBank(name, bank) {
   if (!patterns[name]) return;
-  bankStates[bank] = instruments.map((_, rowIdx) => buildPatternRow(name, rowIdx));
+  bankStates[bank] = instruments.map((_, rowIdx) => buildPatternRow(name, rowIdx, bank));
 }
 
 function applyPattern(name) {
   applyPatternToBank(name, currentBank);
   syncDomToBank();
-  updateVisualization();
 }
 
 // 由存储的 bank 格（每行 [col, layer] 列表）构造一个 bank 网格
-function bankFromCells(bankPattern) {
+function bankFromCells(bankPattern, bank = 0) {
   return instruments.map((_, rowIdx) => {
-    const maxLayer = getMaxLayer(rowIdx);
-    const row = (bankPattern && bankPattern[rowIdx]) || [];
+    const maxLayer = getMaxLayer(rowIdx, bank);
+    const row = Array.isArray(bankPattern?.[rowIdx]) ? bankPattern[rowIdx] : [];
     return Array.from({ length: STEPS }, (_, col) => {
       const cell = row.find((item) => Array.isArray(item) && item[0] === col);
-      return cell ? Math.min(cell[1], maxLayer) : 0;
+      return Number.isInteger(cell?.[1]) ? clampNum(cell[1], 0, maxLayer) : 0;
     });
   });
 }
@@ -1106,9 +1411,12 @@ function onBankingChanged() {
 }
 
 function applyPatternAllBanks(name) {
+  editingSlot = null;
   sequence = [null, null];
+  // A long import must not leave hundreds of blank banks on the next preset.
+  const initialCount = bankCount > MAX_BANKS ? 2 : Math.max(2, bankCount);
   if (name === CUSTOM_BLANK_NAME) {
-    bankStates = Array.from({ length: Math.max(2, bankCount) }, makeEmptyBank);
+    bankStates = Array.from({ length: initialCount }, makeEmptyBank);
     syncBankCount();
     accentSteps = [];
     buildBeatMarkers();
@@ -1116,12 +1424,16 @@ function applyPatternAllBanks(name) {
     return;
   }
   if (patterns[name]) {
-    const n = Math.max(2, bankCount);
+    const bars = arrangements[name]?.length || 1;
+    const n = Math.max(initialCount, bars);
     bankStates = Array.from({ length: n }, (_, bank) =>
-      bank === 0
-        ? instruments.map((_, rowIdx) => buildPatternRow(name, rowIdx))
+      bank < bars
+        ? instruments.map((_, rowIdx) => buildPatternRow(name, rowIdx, bank))
         : makeEmptyBank()
     );
+    if (bars > 1) {
+      sequence = Array.from({ length: bars }, (_, bank) => ({ bank, repeat: 1 }));
+    }
     syncBankCount();
     accentSteps = patternAccents[name] ? [...patternAccents[name]] : [];
     buildBeatMarkers();
@@ -1132,45 +1444,35 @@ function applyPatternAllBanks(name) {
     const data = customPatterns[name];
     if (Array.isArray(data.banks) && data.banks.length) {
       // 多 bank（长度可变）：按 banks 数量设定 bankCount
-      bankStates = data.banks.map((bankPattern) => bankFromCells(bankPattern));
+      bankStates = data.banks.map(bankFromCells);
       syncBankCount();
     } else if (Array.isArray(data.pattern)) {
       // 旧版单 bank：bank 0 填充，其余空白（至少 2 组）
-      const n = Math.max(2, bankCount);
+      const n = initialCount;
       bankStates = Array.from({ length: n }, (_, bank) =>
         bank === 0 ? bankFromCells(data.pattern) : makeEmptyBank()
       );
       syncBankCount();
     } else {
-      bankStates = Array.from({ length: Math.max(2, bankCount) }, makeEmptyBank);
+      bankStates = Array.from({ length: initialCount }, makeEmptyBank);
       syncBankCount();
     }
     // 还原播放序列（保留空槽 null；旧数据无此字段则保持 [null,null]）
     if (Array.isArray(data.sequence)) {
       sequence = data.sequence.map((s) =>
         s && Number.isInteger(s.bank) && s.bank >= 0 && s.bank < bankCount
-          ? { bank: s.bank, repeat: Math.max(1, s.repeat | 0) }
+          ? copySongSlot(s)
           : null
       );
-      while (sequence.length < 2) sequence.push(null);
+      if (!sequence.length) sequence.push(null);
     }
-    accentSteps = data.accents ? [...data.accents] : [];
+    accentSteps = Array.isArray(data.accents) ? [...data.accents] : [];
     buildBeatMarkers();
     onBankingChanged();
   }
 }
 
-function serializeCurrentPattern() {
-  return bankStates[0].map((row) => {
-    const cells = [];
-    row.forEach((layer, col) => {
-      if (layer > 0) cells.push([col, layer]);
-    });
-    return cells;
-  });
-}
-
-// 序列化全部 4 个 bank（合并时间线保存用），旧数据无此字段时按单 bank 处理
+// 保存每个 Bank 的非空格，旧数据无此字段时按单 Bank 处理。
 function serializeAllBanks() {
   return bankStates.map((bank) =>
     bank.map((row) => {
@@ -1183,10 +1485,21 @@ function serializeAllBanks() {
   );
 }
 
+function captureRhythm() {
+  const banks = serializeAllBanks();
+  return {
+    pattern: banks[0], banks, bankCount,
+    channels: Object.fromEntries(Object.entries(kitChannelAssignments[currentKit] || {})
+      .filter(([bank]) => bank < bankCount).map(([bank, rows]) => [bank, {...rows}])),
+    sequence: sequence.map(copySongSlot),
+    accents: [...accentSteps], bpm, kit: currentKit, createdAt: Date.now(),
+  };
+}
+
 async function saveCurrentRhythm(name) {
   if (!name || !name.trim()) return false;
   const trimmed = name.trim();
-  if (isBuiltInRhythm(trimmed)) {
+  if (trimmed === CUSTOM_BLANK_NAME || trimmed in patterns) {
     await openDialogModal({
       title: t("tip"),
       message: t("rhythmNameExists"),
@@ -1195,17 +1508,9 @@ async function saveCurrentRhythm(name) {
     });
     return false;
   }
-  customPatterns[trimmed] = {
-    pattern: serializeCurrentPattern(),
-    banks: serializeAllBanks(),
-    bankCount,
-    sequence: sequence.map((s) => (s ? { bank: s.bank, repeat: s.repeat } : null)),
-    accents: [...accentSteps],
-    bpm,
-    kit: currentKit,
-    createdAt: Date.now(),
-  };
-  saveCustomPatternsToStorage();
+  const source = trimmed !== currentRhythm ? currentRhythm : undefined;
+  if (!commitRhythmLibrary({...customPatterns, [trimmed]: captureRhythm()}, source)) return false;
+  unsavedRhythmEdits = false;
   currentRhythm = trimmed;
   renderRhythmChips();
   selectRhythmChip(trimmed);
@@ -1218,7 +1523,7 @@ async function renameCurrentRhythm(newName) {
   if (!newName || !newName.trim()) return false;
   const trimmed = newName.trim();
   if (trimmed === currentRhythm) return true;
-  if (patterns[trimmed] || customPatterns[trimmed]) {
+  if (trimmed === CUSTOM_BLANK_NAME || trimmed in patterns || isCustomRhythm(trimmed)) {
     await openDialogModal({
       title: t("tip"),
       message: t("rhythmNameExists"),
@@ -1227,9 +1532,9 @@ async function renameCurrentRhythm(newName) {
     });
     return false;
   }
-  customPatterns[trimmed] = customPatterns[currentRhythm];
-  delete customPatterns[currentRhythm];
-  saveCustomPatternsToStorage();
+  const next = {...customPatterns, [trimmed]:customPatterns[currentRhythm]};
+  delete next[currentRhythm];
+  if (!commitRhythmLibrary(next)) return false;
   currentRhythm = trimmed;
   renderRhythmChips();
   selectRhythmChip(trimmed);
@@ -1238,23 +1543,23 @@ async function renameCurrentRhythm(newName) {
 
 function deleteCurrentRhythm() {
   if (!isCustomRhythm(currentRhythm)) return;
-  delete customPatterns[currentRhythm];
-  saveCustomPatternsToStorage();
+  const next = {...customPatterns};
+  delete next[currentRhythm];
+  if (!commitRhythmLibrary(next)) return;
   renderRhythmChips();
   selectRhythm("Rock");
 }
 
 function autoSaveCustomRhythm() {
-  if (!isCustomRhythm(currentRhythm)) return;
+  if (dpPadModeActive || metro.active) return;
+  if (!isCustomRhythm(currentRhythm)) {
+    unsavedRhythmEdits = true;
+    return;
+  }
   customPatterns[currentRhythm] = {
     ...customPatterns[currentRhythm],
-    pattern: serializeCurrentPattern(),
-    banks: serializeAllBanks(),
-    bankCount,
-    sequence: sequence.map((s) => (s ? { bank: s.bank, repeat: s.repeat } : null)),
-    accents: [...accentSteps],
-    bpm,
-    kit: currentKit,
+    ...captureRhythm(),
+    createdAt:customPatterns[currentRhythm].createdAt ?? Date.now(),
   };
   saveCustomPatternsToStorage();
 }
@@ -1269,13 +1574,15 @@ function selectRhythmChip(name) {
   const container = document.getElementById("rhythmChips");
   if (!container) return;
   container.querySelectorAll(".chip").forEach((chip) => {
-    chip.classList.toggle("active", chip.dataset.rhythm === name);
+    chip.classList.toggle("active", !chip.dataset.dpRhythm && chip.dataset.rhythm === name);
   });
+  showRhythmGroup(rhythmGroupFor(name));
 }
 
 function updateRhythmActions() {
   const actions = document.getElementById("rhythmActions");
   if (!actions) return;
+  actions.hidden = !!dpPadModeActive;
   actions.classList.add("visible");
   const isCustom = isCustomRhythm(currentRhythm);
   const renameBtn = document.getElementById("renameRhythmBtn");
@@ -1285,33 +1592,38 @@ function updateRhythmActions() {
 }
 
 async function selectRhythm(name) {
+  if (dpPadModeActive || metro.active) return;
+  const previousKit = currentKit;
   currentRhythm = name;
+  unsavedRhythmEdits = false;
   selectRhythmChip(name);
   updateRhythmActions();
 
   trackVolumes.fill(0.8);
   if (isBuiltInRhythm(name)) {
-    if (name === "Rock") {
-      setBpm(110);
-      setKit("Acoustic");
-    } else if (name === "Funk") {
-      setBpm(82);
-    } else if (name === "Techno") {
-      setBpm(132);
-      setKit("808");
-    }
-  } else if (isCustomRhythm(name) && customPatterns[name].bpm) {
-    setBpm(customPatterns[name].bpm);
+    const settings = patternSettings[name];
+    if (settings?.bpm) setBpm(settings.bpm);
+    if (settings?.kit && settings.kit !== currentKit) setKit(settings.kit);
+  } else if (isCustomRhythm(name)) {
+    if (Number.isFinite(customPatterns[name].bpm)) setBpm(customPatterns[name].bpm);
     if (customPatterns[name].kit && customPatterns[name].kit !== currentKit) {
       setKit(customPatterns[name].kit);
     }
   }
   trackVolumes.forEach((v, i) => setTrackVolume(i, v));
-  await applyPatternChannels(name);
+  applyPatternChannels(name);
   applyPatternAllBanks(name);
-  setBank(0);
+  if (seqPlayArrangement && !mergedTimeline) {
+    playSlotIdx = 0;
+    slotRepeatLeft = playOrder[0]?.repeat || 1;
+    slotPrimed = true;
+    updateSeqSlotHighlight();
+  }
+  const entry = playOrder[0];
+  if (entry && (sequence[entry.slotIdx]?.changes || seqPlayArrangement || entry.bank !== 0)) {
+    setBank(entry.bank, sequence[entry.slotIdx] ?? null);
+  } else setBank(0);
   syncDomToBank();
-  updateVisualization();
   dpRefreshPads(); // 打击模式 pad 的通道名可能随节奏预设变化
   // 合并时间线下：按新节奏的内容重置时间线长度并重建网格
   if (mergedTimeline) {
@@ -1326,50 +1638,114 @@ async function selectRhythm(name) {
   refreshRevealEls();
   refreshSelectedCenters();
   scheduleRevealUpdate();
+  // Do not suspend a grid change on decoding. Wait only after the new state
+  // is complete, and include any new bank-specific voices on same-kit loads.
+  if (audioCtx) {
+    if (currentKit === previousKit) loadPromise = null;
+    await ensureAudio();
+  }
+}
+
+const rhythmGroups = [
+  { key: "rock", label: "Rock", names: ["Rock", "Rock Drive", "Rock Half", "Rock Fast"] },
+  { key: "funk", label: "Funk", names: ["Funk", "Funk Dry", "Funk Disco", "Funk Break"] },
+  { key: "electronic", label: "electronicGroup", names: ["Techno", "House", "House Dub", "Drum & Bass", "D&B Roll"] },
+  { key: "beats", label: "beatsGroup", names: ["Hip-Hop", "Lo-Fi Hop", "Trap", "Reggaeton"] }
+];
+
+function rhythmGroupFor(name) {
+  if (name === CUSTOM_BLANK_NAME || isCustomRhythm(name)) return "custom";
+  return rhythmGroups.find(group => group.names.includes(name))?.key || "other";
+}
+
+function showRhythmGroup(key) {
+  const grid = document.getElementById("rhythmChips");
+  const picker = document.getElementById("rhythmGroup");
+  const group = picker.groups.find(item => item.key === key) || picker.groups[0];
+  grid.dataset.group = group.key;
+  document.getElementById("rhythmNew").hidden = !!dpPadModeActive || group.key === "custom";
+  picker.dataset.i18n = group.label;
+  picker.textContent = t(group.label);
+  grid.querySelectorAll(".chip").forEach(btn => {
+    btn.hidden = btn.dataset.group !== group.key;
+  });
+  grid.scrollTop = 0;
+  const current = document.getElementById("rhythmCurrent");
+  const selected = dpPadModeActive ? dpCurrentRhythm : currentRhythm;
+  const home = dpPadModeActive ? "pads" : rhythmGroupFor(selected);
+  current.hidden = !selected || group.key === home;
+  current.textContent = selected === CUSTOM_BLANK_NAME ? t("custom") : selected || "";
+  current.onclick = () => showRhythmGroup(home);
+  scheduleRevealPositionRefresh();
 }
 
 function renderRhythmChips() {
-  const container = document.getElementById("rhythmChips");
-  if (!container) return;
-  container.innerHTML = "";
-
-  Object.keys(patterns).forEach((name) => {
-    const btn = document.createElement("button");
-    btn.className = "chip";
-    btn.dataset.rhythm = name;
-    btn.textContent = name;
-    if (currentRhythm === name) btn.classList.add("active");
-    container.appendChild(btn);
-  });
-
-  Object.keys(customPatterns).forEach((name) => {
-    const btn = document.createElement("button");
-    btn.className = "chip custom-rhythm-chip";
-    btn.dataset.rhythm = name;
-    btn.textContent = name;
-    if (currentRhythm === name) btn.classList.add("active");
-    container.appendChild(btn);
-  });
-
-  // 打击模式节奏芯片
-  Object.keys(dpRhythms).forEach((name) => {
-    const btn = document.createElement("button");
-    btn.className = "chip dp-rhythm-chip";
-    btn.dataset.rhythm = name;
-    btn.dataset.dpRhythm = "1";
-    btn.textContent = name;
-    if (dpPadModeActive && dpCurrentRhythm === name) btn.classList.add("active");
-    container.appendChild(btn);
-  });
-
-  const addBtn = document.createElement("button");
-  addBtn.className = "chip chip-add";
-  addBtn.dataset.rhythm = CUSTOM_BLANK_NAME;
-  addBtn.textContent = "+";
-  addBtn.title = t("custom");
-  if (currentRhythm === CUSTOM_BLANK_NAME) addBtn.classList.add("active");
-  container.appendChild(addBtn);
+  const grid = document.getElementById("rhythmChips");
+  const picker = document.getElementById("rhythmGroup");
+  const groups = [];
+  if (!dpPadModeActive) {
+    groups.push(...rhythmGroups);
+    const other = Object.keys(patterns).filter(name => rhythmGroupFor(name) === "other");
+    if (other.length) groups.push({key:"other", label:"otherGroup", names:other});
+    groups.push({key:"custom", label:"custom", names:Object.keys(customPatterns)});
+  }
+  const savedPads = Object.keys(dpRhythms);
+  if (dpPadModeActive || savedPads.length) groups.push({key:"pads", label:"padMode", names:savedPads});
+  picker.closest(".rhythm-header").hidden = !!dpPadModeActive;
+  document.getElementById("dpLibrary").hidden = !dpPadModeActive;
+  document.getElementById("dpEmptyLibrary").hidden = savedPads.length > 0;
+  grid.hidden = !!dpPadModeActive && !savedPads.length;
+  picker.groups = groups;
+  document.getElementById("rhythmNew").onclick = () => grid.querySelector(".chip-add")?.click();
+  picker.onclick = e => {
+    e.stopPropagation();
+    openChoiceMorph(picker, groups, grid.dataset.group, key => showRhythmGroup(key));
+  };
+  grid.innerHTML = "";
+  for (const group of groups) {
+    for (const name of group.names) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.dataset.group = group.key;
+      btn.dataset.rhythm = name;
+      const pad = group.key === "pads";
+      const custom = group.key === "custom";
+      if (pad) {
+        btn.dataset.dpRhythm = "1";
+        btn.classList.add("dp-rhythm-chip");
+      }
+      if (custom) btn.classList.add("custom-rhythm-chip");
+      btn.classList.toggle("active", pad ? !!dpPadModeActive && dpCurrentRhythm === name : !dpPadModeActive && currentRhythm === name);
+      const title = document.createElement("span");
+      title.className = "rhythm-name";
+      title.textContent = name;
+      btn.appendChild(title);
+      btn.title = name;
+      if (!custom && !pad) {
+        const bars = arrangements[name]?.length || 1;
+        const length = bars > 1 ? "A–" + bankName(bars - 1) : "A";
+        const info = document.createElement("span");
+        info.className = "rhythm-length";
+        info.textContent = length + " · " + patternSettings[name].bpm + " BPM";
+        btn.title += " · " + info.textContent;
+        btn.appendChild(info);
+      }
+      grid.appendChild(btn);
+    }
+  }
+  const add = document.createElement("button");
+  add.type = "button";
+  add.className = "chip chip-add";
+  add.dataset.rhythm = CUSTOM_BLANK_NAME;
+  add.dataset.group = "custom";
+  add.dataset.i18n = "newRhythm";
+  add.textContent = t("newRhythm");
+  add.classList.toggle("active", currentRhythm === CUSTOM_BLANK_NAME);
+  if (!dpPadModeActive) grid.prepend(add);
+  showRhythmGroup(dpPadModeActive ? "pads" : rhythmGroupFor(currentRhythm));
 }
+
 
 function renderSampleChips() {
   const container = document.getElementById("sampleChips");
@@ -1404,23 +1780,21 @@ function hidePageLoader() {
 }
 
 async function ensureAudio() {
-  if (loadPromise) return loadPromise;
+  if (loadPromise) {
+    if (audioCtx?.state === "suspended" || audioCtx?.state === "interrupted") await audioCtx.resume();
+    return loadPromise;
+  }
   setAudioLoading(true);
-  loadPromise = (async () => {
-    // 先等用户自定义采样加载完成并注入套件，确保首次采样解码包含自定义音层
-    if (userSamplesReadyPromise) await userSamplesReadyPromise;
+  const pending = loadPromise = (async () => {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       audioCtx.onstatechange = () => {
-        // 当系统音频从 suspended/interrupted 恢复为 running 时，
-        // 重新对齐调度时间，避免过期 note 堆积造成爆音或丢音。
-        if (audioCtx && audioCtx.state === "running" && isPlaying) {
-          if (schedulerTimer) clearTimeout(schedulerTimer);
-          if (drawRaf) cancelAnimationFrame(drawRaf);
-          notesInQueue.length = 0;
-          nextNoteTime = audioCtx.currentTime - (60.0 / bpm / 4) + 0.05;
-          currentStep = STEPS - 1;
-          lastDrawnStep = -1;
+        if (!isPlaying) return;
+        if (schedulerTimer) clearTimeout(schedulerTimer);
+        if (drawRaf) cancelAnimationFrame(drawRaf);
+        // AudioContext.currentTime and its queued nodes pause together. Keep the
+        // queue and playhead, including an overdub or a pending bank change.
+        if (audioCtx.state === "running") {
           scheduler();
           drawLoop();
         }
@@ -1429,238 +1803,903 @@ async function ensureAudio() {
     if (!masterOut) {
       masterOut = audioCtx.createGain();
       masterOut.connect(audioCtx.destination);
-      initSpectrumAnalyser();
     }
-    if (audioCtx.state === "suspended") {
+    if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
       await audioCtx.resume();
     }
-    await loadSamples();
+    // Unlock Web Audio during the user gesture, before waiting for IndexedDB.
+    if (userSamplesReadyPromise) await userSamplesReadyPromise;
+    return loadSamples();
   })();
   try {
-    await loadPromise;
+    const complete = await pending;
+    // A partial kit stays playable. Retry missing layers at the next request.
+    if (loadPromise === pending && !complete) loadPromise = null;
+  } catch (error) {
+    if (loadPromise === pending) loadPromise = null;
+    throw error;
   } finally {
-    setAudioLoading(false);
-  }
-  return loadPromise;
-}
-
-function initSpectrumAnalyser() {
-  if (!audioCtx || !masterOut || spectrumAnalyser) return;
-  spectrumAnalyser = audioCtx.createAnalyser();
-  // 1024 点 FFT → 512 个 bin，改善左侧低频条的分辨率；
-  // 0.68 平滑保留鼓点瞬态，条形惯性由渲染层自己负责
-  spectrumAnalyser.fftSize = 1024;
-  spectrumAnalyser.smoothingTimeConstant = 0.68;
-  masterOut.connect(spectrumAnalyser);
-
-  if (spectrumCanvas) {
-    spectrumCtx = spectrumCanvas.getContext("2d");
-    resizeSpectrumCanvas();
-    // 待机画面由纯 CSS 承担（.screen-idle），频谱渲染等首次播放/试听再唤醒
+    if (loadPromise === pending || !loadPromise) setAudioLoading(false);
   }
 }
 
-/* ---------- 频谱渲染引擎：对数频率轴 + 惯性，按需唤醒 ---------- */
-const SPECTRUM_MIN_BARS = 40;
-const SPECTRUM_MAX_BARS = 80;
-const SPECTRUM_PITCH = 12; // 目标条距（条宽 + 间隙，px）
-const SPECTRUM_GAP = 2; // 条间隙（px）
-const SPECTRUM_RELEASE_TAU = 0.14; // 释放惯性时间常数（秒）：快攻慢放
-const SPECTRUM_LOW_MIN_BINS = 2.4; // 左侧低频的最小采样带宽，避免多根条重复读同一个 bin
-const SPECTRUM_PARK_ENERGY = 0.004; // 平均能量低于该值视为静默
-const SPECTRUM_PARK_DELAY = 700; // 静默持续该时长后停靠渲染循环（毫秒）
-
-function spectrumAverageRange(data, start, end) {
-  const len = data.length;
-  if (!len) return 0;
-  const from = Math.max(0, Math.min(len - 1, start));
-  const to = Math.max(from + 0.001, Math.min(len, end));
-  const first = Math.floor(from);
-  const last = Math.min(len - 1, Math.ceil(to) - 1);
-  let sum = 0;
-  let weight = 0;
-
-  for (let b = first; b <= last; b++) {
-    const left = Math.max(from, b);
-    const right = Math.min(to, b + 1);
-    const w = Math.max(0, right - left);
-    sum += data[b] * w;
-    weight += w;
+// 鼓机动画。固定 56 像素高的画面，按实际屏宽扩展风景。
+// 事件采用 Web Audio 的时钟，避免把提前调度的鼓声提前画出来。
+function createScenes(canvas) {
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const pending = [];
+  const hits = new Float32Array(8);
+  let width = 448, travel = 0, lastTime = null, nextPaint = 0, frame = 0;
+  const ink = "#101322", iron = "#31354a", steel = "#82879a", rim = "#d6d2bf";
+  const gold = "#ffc465", pearl = "#fff1b6", red = "#db5940";
+  function box(x,y,w,h,color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), w, h);
   }
-
-  return weight > 0 ? sum / weight : data[first];
-}
-
-function resizeSpectrumCanvas() {
-  if (!spectrumCanvas || !spectrumCtx) return;
-  const rect = spectrumCanvas.getBoundingClientRect();
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  // 显式固定 CSS 尺寸，避免 canvas 按固有（attribute）尺寸渲染，
-  // 防止高分屏下画布把右侧扬声器挤出 display-stage 而被裁剪
-  spectrumCanvas.style.width = rect.width + "px";
-  spectrumCanvas.style.height = rect.height + "px";
-  spectrumCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
-  spectrumCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
-  spectrumCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  spectrumCssW = rect.width;
-  spectrumCssH = rect.height;
-  spectrumBarGrad = null; // 基线位置随尺寸变化，渲染帧内惰性重建
-  spectrumSyncBars();
-}
-
-// 条数随宽度自适应（目标间距 12px，限制在 40–80 之间），数量变化时重建状态数组
-function spectrumSyncBars() {
-  if (!spectrumCssW) return;
-  const usable = Math.max(0, spectrumCssW - 12);
-  const count = Math.max(
-    SPECTRUM_MIN_BARS,
-    Math.min(SPECTRUM_MAX_BARS, Math.round(usable / SPECTRUM_PITCH))
-  );
-  if (spectrumBars.length !== count) {
-    spectrumBars = Array.from({ length: count }, () => ({ value: 0 }));
-  }
-}
-
-// 播放或试听发出声音时唤醒渲染循环；停靠由 drawSpectrum 内按能量自动完成
-function wakeSpectrum() {
-  if (!spectrumCtx || spectrumWaking) return;
-  spectrumWaking = true;
-  spectrumLastFrame = performance.now();
-  spectrumLastActive = spectrumLastFrame;
-  drawSpectrum();
-}
-
-function drawSpectrum() {
-  if (spectrumRafId) {
-    cancelAnimationFrame(spectrumRafId);
-    spectrumRafId = null;
-  }
-
-  function frame() {
-    if (!spectrumAnalyser || !spectrumCtx || !spectrumCanvas) {
-      parkSpectrum();
-      return;
+  function disc(x,y,r,color) {
+    for (let j=-r; j<=r; j++) {
+      const dx = Math.round(Math.sqrt(r*r-j*j));
+      box(x-dx,y+j,2*dx+1,1,color);
     }
-
-    const now = performance.now();
-    const dt = Math.min(0.1, Math.max(0.001, (now - spectrumLastFrame) / 1000));
-    spectrumLastFrame = now;
-
-    const binCount = spectrumAnalyser.frequencyBinCount;
-    if (!spectrumDataArray || spectrumDataArray.length !== binCount) {
-      spectrumDataArray = new Uint8Array(binCount);
+  }
+  function noise(i) {
+    let a = Math.imul(i ^ 7391, 0x45d9f3b);
+    a = Math.imul(a ^ (a >>> 16), 0x45d9f3b);
+    return (a ^ (a >>> 16)) >>> 0;
+  }
+  const sky = document.createElement("canvas");
+  function makeSky() {
+    sky.width = width;
+    sky.height = 56;
+    const bg = sky.getContext("2d");
+    const gradient = bg.createLinearGradient(0,0,0,42);
+    gradient.addColorStop(0,"#111325");
+    gradient.addColorStop(.47,"#393454");
+    gradient.addColorStop(.8,"#aa6262");
+    gradient.addColorStop(1,"#ffa762");
+    bg.fillStyle = gradient;
+    bg.fillRect(0,0,width,56);
+    for (let i=0; i<width/4; i++) {
+      bg.fillStyle = ["#706680","#514969","#c3a598"][i%3];
+      bg.fillRect(noise(i)%width,noise(i+714)%28,1,1);
     }
-    spectrumAnalyser.getByteFrequencyData(spectrumDataArray);
-
-    // 对数频率轴 40Hz–16kHz：每条用浮点 bin 区间加权取样；
-    // 左侧低频额外保留最小采样带宽，避免前排条读到同一 bin 而整块跳动。
-    // 高频做 +tilt 补偿（鼓机采样高频能量天然衰减，否则右侧常年扒底）
-    const fMin = 40;
-    const nyquist = audioCtx.sampleRate / 2;
-    const fMax = Math.min(16000, nyquist * 0.95);
-    const n = spectrumBars.length;
-    const logSpan = Math.log(fMax / fMin);
-
-    let energy = 0;
-    for (let i = 0; i < n; i++) {
-      const f0 = fMin * Math.exp((logSpan * i) / n);
-      const f1 = fMin * Math.exp((logSpan * (i + 1)) / n);
-      const b0 = (f0 / nyquist) * binCount;
-      const b1 = (f1 / nyquist) * binCount;
-      const lowBias = 1 - i / Math.max(1, n - 1);
-      const minBins = 1 + (SPECTRUM_LOW_MIN_BINS - 1) * lowBias * lowBias;
-      const center = (b0 + b1) / 2;
-      const halfWidth = Math.max((b1 - b0) / 2, minBins / 2);
-      const avg = spectrumAverageRange(spectrumDataArray, center - halfWidth, center + halfWidth);
-      const tilt = 0.65 + 0.55 * (i / Math.max(1, n - 1));
-      const level = Math.min(1, (avg / 255) * tilt);
-
-      const bar = spectrumBars[i];
-      // 惯性：攻击瞬时跟随，释放按 τ 指数回落
-      bar.value = level > bar.value ? level : bar.value * Math.exp(-dt / SPECTRUM_RELEASE_TAU);
-      energy += bar.value;
-    }
-    energy /= n;
-
-    // 绘制：画布透明（凹陷屏幕底色透出），纯 fillRect 无 shadowBlur
-    spectrumCtx.clearRect(0, 0, spectrumCssW, spectrumCssH);
-    const baseY = spectrumCssH - 3; // 底部基线
-    const maxH = spectrumCssH - 6; // 顶部留 3px 呼吸空间 + 3px 基线
-    const usable = Math.max(0, spectrumCssW - 12);
-    const barW = (usable - (n - 1) * SPECTRUM_GAP) / n;
-    if (maxH > 0 && barW > 0) {
-      if (!spectrumBarGrad) {
-        // 共享垂直渐变锚定满刻度：条底恒为深灰，条顶随高度趋向纯白
-        spectrumBarGrad = spectrumCtx.createLinearGradient(0, baseY, 0, baseY - maxH);
-        spectrumBarGrad.addColorStop(0, "#4b4b4f");
-        spectrumBarGrad.addColorStop(0.55, "#a9a9ae");
-        spectrumBarGrad.addColorStop(0.85, "#e2e2e4");
-        spectrumBarGrad.addColorStop(1, "#ffffff");
+  }
+  function hills(speed,y,color,seed) {
+    const offset = Math.floor(travel*speed);
+    let from = -offset%24;
+    for (let i=Math.floor(offset/24); from<width; i++,from+=24) {
+      const a = noise(i+seed)%12, b = noise(i+seed+1)%12;
+      for (let k=0; k<24; k+=2) {
+        const top = y-Math.round(a+(b-a)*k/24);
+        box(from+k,top,2,48-top,color);
       }
-      for (let i = 0; i < n; i++) {
-        const bar = spectrumBars[i];
-        const x = 6 + i * (barW + SPECTRUM_GAP);
-        const bh = bar.value * maxH;
-        if (bh > 0.5) {
-          spectrumCtx.fillStyle = spectrumBarGrad;
-          spectrumCtx.fillRect(x, baseY - bh, barW, bh);
+    }
+  }
+  function wheel(x,y,r) {
+    disc(x,y,r,ink);
+    disc(x,y,r-1,steel);
+    disc(x,y,r-2,iron);
+    const angle = travel/5;
+    box(x+Math.cos(angle)*(r-2),y+Math.sin(angle)*(r-2),1,1,pearl);
+    box(x,y,1,1,rim);
+  }
+  function carriage(x,y,i) {
+    box(x-4,40,6,2,steel);
+    box(x,y,34,14,ink);
+    box(x-1,y,36,2,steel);
+    box(x+1,y-1,32,1,rim);
+    box(x+1,y+2,32,9,"#385057");
+    box(x+1,y+10,32,1,gold);
+    box(x+1,y+11,32,2,"#85362e");
+    for(let j=0;j<6;j++){
+      const light = hits[(i*6+j)%8];
+      box(x+2+j*5,y+4,4,5,light>.3?pearl:(j+i)%3?gold:"#d88647");
+      box(x+2+j*5,y+4,4,1,light>.3?"#ffffff":"#ffdd89");
+      if ((j+i)%2===0) box(x+3+j*5,y+8,2,1,iron);
+    }
+    wheel(x+6,44,3);
+    wheel(x+27,44,3);
+  }
+  function train() {
+    ctx.drawImage(sky,0,0);
+    const moon = Math.floor(width*.81);
+    disc(moon,15,10,"#735365");
+    disc(moon,15,9,"#ffb979");
+    disc(moon,15,8,"#ffdfa0");
+    box(moon-6,12,3,2,"#ffcd89");
+    box(moon+2,18,4,1,"#ffcd89");
+    for(let i=0;i<11;i++){
+      const x = (noise(21+i)%width), y = 4+noise(i+99)%18;
+      if(Math.abs(x-moon)<13) continue;
+      const r = hits[(i+2)%8]>.35 ? 2 : i%4===0 ? 1 : 0;
+      box(x-r,y,r*2+1,1,pearl);
+      box(x,y-r,1,r*2+1,pearl);
+    }
+    for(let i=0;i<8;i++){
+      const x = (noise(i+40)%width-Math.floor(travel*.08)%(width+45)+width+45)%(width+45)-40;
+      const y=16+noise(i+23)%13;
+      box(x,y,34,1,"#ac7077");
+      box(x+8,y-1,18,1,"#996375");
+    }
+    hills(.17,36,"#51405a",15);
+    hills(.35,43,"#302e46",89);
+    const offset=Math.floor(travel*.57);
+    for(let i=Math.floor(offset/9),x=-offset%9;x<width;i++,x+=9){
+      const h=4+noise(i+32)%9;
+      box(x,47-h,8,h,ink);
+      if(i%3===0) box(x+2,44-h,1,4,ink);
+      for(let k=0;k<3;k++) box(x+1+k*2,49-h+(noise(i+k)%2)*2,1,1,k===0?gold:"#b87456");
+    }
+    box(0,46,width,10,ink);
+    box(0,47,width,1,steel);
+    box(0,48,width,1,iron);
+    for(let x=-Math.floor(travel)%8;x<width;x+=8) box(x,49,5,2,"#514152");
+    for(let x=-Math.floor(travel)%48;x<width;x+=48){
+      box(x,52,40,1,iron);
+      box(x+3,53,34,1,iron);
+      box(x+5,54,30,2,"#212237");
+    }
+    const engine = Math.round(width*.59);
+    const rise = Math.round(hits[7]*2);
+    for(let i=0;i<4;i++) carriage(engine-38*(4-i),29-Math.round(hits[4+i]*2),i);
+    // 蒸汽从烟囱漂向车尾，军鼓加大新冒出的烟团。
+    for(let i=11;i>=0;i--){
+      const u=((travel*.62+i*10)%120)/120;
+      const x=engine+39-112*u;
+      const y=22-14*Math.sqrt(u)+2*Math.sin(16*u+travel*.04);
+      const r=Math.round(2+u*3+hits[6]*3*(1-u));
+      disc(x,y,r,u>.74?"#514964":u>.46?"#83748a":"#c2b4b2");
+      disc(x+1,y-1,Math.max(1,r-2),u>.74?"#665977":u>.46?"#a7949e":"#f2ded0");
+    }
+    const y=24-rise;
+    box(engine,y,17,17,red);
+    box(engine-2,y-2,21,2,ink);
+    box(engine,y-3,17,1,rim);
+    box(engine+3,y+2,11,9,ink);
+    // 司机的耳朵和眼睛
+    const cat=y+5-Math.round(hits[6]*3);
+    box(engine+5,cat,7,6,pearl);
+    box(engine+5,cat-2,2,2,pearl);
+    box(engine+10,cat-2,2,2,pearl);
+    box(engine+7,cat+2,1,2,ink);
+    box(engine+10,cat+2,1,2,ink);
+    box(engine+17,y+5,29,12,iron);
+    box(engine+18,y+6,27,2,steel);
+    box(engine+21,y+2,6,3,gold);
+    box(engine+36,y-2,6,8,ink);
+    box(engine+34,y-4,10,3,red);
+    box(engine+34,y-4,10,1,gold);
+    for(let x=19;x<=45;x+=12) box(engine+x,y+5,2,11,rim);
+    box(engine+46,y+8,4,5,gold);
+    box(engine+47,y+9,3,3,pearl);
+    for(let i=0;i<4;i++) box(engine+51+i*3,y+10,2,1,hits[3]>.25?pearl:"#b78464");
+    box(engine-2,y+15,52,3,red);
+    box(engine-2,y+15,52,1,gold);
+    for(let i=0;i<3;i++) wheel(engine+6+i*13,42,5);
+    wheel(engine+44,44,3);
+    box(engine+6+2*Math.cos(travel/5),42+2*Math.sin(travel/5),27,1,rim);
+    for(let i=0;i<5;i++) box(engine+48+i,42+i,4,1,red);
+    // 前景轨旁的信号灯。
+    for(let x=36-Math.floor(travel)%222;x<width;x+=222){
+      box(x,25,2,28,ink);
+      box(x-2,21,6,10,ink);
+      box(x-1,22,4,3,hits[7]>.25?pearl:red);
+      box(x-1,27,4,2,hits[7]>.25?red:"#5a3542");
+      box(x-2,50,6,3,iron);
+    }
+  }
+  // 场景只负责绘制。共用音频时钟、击打包络和唯一的帧循环。
+  const fishRows = [7,6,3,4,5,0];
+  function pond(){
+    box(0,0,width,56,"#103339");
+    const t=travel*.035;
+    for(let i=0;i<110;i++){
+      const x=noise(i)%width+Math.sin(t+i)*3, y=noise(i+247)%56;
+      box(x,y,2+noise(i+86)%13,1,i%4?"#164249":"#22565a");
+    }
+    for(let i=0;i<12;i++){
+      const x=(i+.25)*width/12+Math.sin(t+i)*2;
+      const y=i%2?54-noise(i)%8:noise(i)%9;
+      const r=6+noise(i+13)%6;
+      disc(x,y+2,r,"#0a262b");
+      disc(x,y,r,i%3?"#32715a":"#489469");
+      box(x-r+2,y-3,r-2,1,"#6aaa72");
+      for(let j=0;j<r;j++)box(x+j,y-Math.floor(j/3),1,1+Math.floor(j/3),"#103339");
+      if(i%3===1){
+        const open=Math.round(hits[i%8]*2);
+        disc(x-3-open,y,3,"#e9818e");
+        disc(x+3+open,y,3,"#e9818e");
+        disc(x,y-2-open,3,"#ffe0cf");
+        disc(x,y+1,2,"#ffbc58");
+      }
+    }
+    // 每条鱼沿自己的曲线游动，尾鳍的摆幅随敲击增强。
+    for(let i=0;i<6;i++){
+      const dir=i%2?-1:1, beat=hits[fishRows[i]];
+      const x=((width+86)*(.15+i*.166)+travel*.54*dir)%(width+86);
+      const head=(x+width+86)%(width+86)-43;
+      const y=27+Math.sin(i*3.7+t*.68)*10;
+      const white=i%3===1?"#ffc65b":"#ffe4bd", orange=i%3===1?"#f58c3c":"#f35936";
+      for(let j=30;j>=0;j--){
+        const a=head-j*dir;
+        const b=y+Math.sin(j*.245-t*3+i)*(1+beat+j*j*.005);
+        const r=j<22?Math.round(5*Math.sin(Math.PI*(j+3)/26)**.8):1;
+        if(j>23){
+          const k=Math.round((j-23)*.65);
+          box(a,b-k,1,2,white);box(a,b+k,1,2,white);
+        }else{
+          if(j>=8&&j<14)box(a,b-r-3,1,2*r+7,"#d0b78d");
+          box(a,b-r,1,2*r+1,white);
+          if(j<5||(j>=9&&j<14)||j===18)box(a,b-r,1,r+2,orange);
+          if(j===3){box(a,b-3,1,1,ink);box(a,b+3,1,1,ink)}
         }
       }
     }
-
-    // 生命周期：有能量即续帧；静默超过阈值则停靠，避免 60fps 空转
-    if (energy > SPECTRUM_PARK_ENERGY) {
-      spectrumLastActive = now;
-    } else if (now - spectrumLastActive > SPECTRUM_PARK_DELAY) {
-      parkSpectrum();
-      return;
+    for(let i=0;i<8;i++){
+      if(hits[i]<.04)continue;
+      const r=3+Math.round((1-Math.min(1,hits[i]))*16);
+      for(let j=0;j<56;j++){
+        const angle=j*Math.PI/28;
+        box((i+.5)*width/8+r*Math.cos(angle),26+10*Math.sin(i*4)+r*.54*Math.sin(angle),1,1,hits[i]>.25?"#94d4bd":"#488785");
+      }
     }
-    spectrumRafId = requestAnimationFrame(frame);
   }
 
-  frame();
+  function highway(){
+    const mid=width/2, bend=Math.sin(travel*.012)*width*.06;
+    const horizon=mid+bend;
+    box(0,0,width,56,"#25183c");
+    for(let j=0;j<6;j++) box(0,8+j*3,width,3,["#3c2152","#622659","#902e61","#be3e58","#db5b50","#fa8646"][j]);
+    for(let i=0;i<45;i++)box(noise(i)%width,noise(i+100)%13,1,1,i%3?"#ae629c":"#ffdfcb");
+    disc(horizon,17,13+Math.round(hits[7]*2),"#ffcd68");
+    for(let i=0;i<5;i++)box(horizon-15,14+i*3,31,i<3?1:2,"#e85652");
+    for(let i=-1;i<width/7+2;i++){
+      const x=i*7+Math.round(bend*.18);
+      if(Math.abs(x-horizon)<20)continue;
+      const h=3+noise(i+23)%16;
+      box(x,27-h,8,h,"#291b42");
+      box(x,27-h,1,h,"#673265");
+      for(let j=0;j<3;j++)box(x+2+j*2,28-h+noise(i+j)%4,1,2,i%4?"#935089":"#5bd5de");
+    }
+    box(0,26,width,30,"#1a142f");
+    for(let y=0;y<30;y++){
+      const q=y/30, c=horizon-bend*q*q, r=8+q*width*.33;
+      const stripe=(Math.floor(124/(y+6)+travel*.09)%2)===0;
+      box(c-r,26+y,Math.ceil(r*2),1,"#35304c");
+      for(const side of [-1,1]){
+        box(c+side*r-3,26+y,7+Math.floor(4*q),1,stripe?"#ff4276":"#ffa089");
+        if(stripe)box(c+side*r*.51-1,26+y,3+Math.floor(3*q),1,"#f8ce9c");
+      }
+    }
+    for(let i=0;i<6;i++){
+      const q=((travel*.004+i/6)%1)**2;
+      for(const side of [-1,1]){
+        const x=horizon+side*(22+width*.51*q)-q*bend;
+        const y=25+26*q, h=4+Math.round(29*q);
+        box(x,y-h,1+Math.floor(q*2),h,"#110f27");
+        box(x-(side>0?8:0),y-h,9,1,"#51dce3");
+        box(x-(side>0?7:0),y-h+1,7,1,hits[3]>.2?pearl:"#597fbe");
+      }
+    }
+    const x=mid+Math.sin(travel*.027)*10,y=40-Math.round(hits[7]*2);
+    box(x-24,50,48,2,"#1b112b");
+    box(x-18,45,7,5,ink);box(x+11,45,7,5,ink);
+    box(x-11,y-6,22,2,"#ff8877");
+    for(let i=0;i<5;i++)box(x-11-i,y-5+i,22+i*2,1,"#161630");
+    box(x-8,y-4,13,1,"#576091");
+    box(x-19,y,38,8,"#ae2152");box(x-18,y,36,2,"#ff5369");
+    box(x-19,y+2,38,4,ink);box(x-17,y+7,34,1,"#ff936d");
+    box(x-4,y+4,8,2,pearl);
+    for(const d of [-1,1]) {
+      for(let i=0;i<3;i++)box(x+d*(9+i*3)-1,y+3,2,2,hits[6]>.2?"#fffdeb":"#ff484d");
+      box(x+10*d-2,y+8,4,1+Math.round(hits[6]*5),"#55dcf8");
+    }
+  }
+
+  const paints=["#f47b62","#e9b944","#ace99a","#6cd6ca","#75aefa","#ae93e6","#f992bf","#ffc979"];
+  function band(){
+    box(0,0,width,56,"#171820");
+    const step=width/8;
+    for(let i=0;i<8;i++){
+      const x=Math.round((i+.5)*step), c=paints[i], v=hits[i];
+      const phase=travel*.16+i*1.4, sway=Math.round(Math.sin(phase)*2);
+      const y=20+Math.round(Math.cos(phase)*2-v*8);
+      box(x-17,49,35,1,"#494553");
+      for(let k=0;k<3;k++)box(x-13+k*10,51,7,1,v>.2?c:"#33313d");
+      box(x-10,45,21,2,"#0c0c17");
+      for(const d of [-1,1]){
+        const leg=x+d*5;
+        box(leg-1,y+16,3,10,"#838091");
+        box(leg-3,y+24,7,3,c);
+        const arm=y+12-Math.round(v*8)+d*sway;
+        box(x+9*d-3,y+11,7,2,"#838091");
+        box(x+12*d-1,Math.min(arm,y+12),2,Math.abs(y+12-arm)+2,"#838091");
+        box(x+12*d-2,arm-2,5,5,c);
+      }
+      box(x-7,y+9,15,11,c);
+      box(x-5,y+12,11,5,ink);
+      for(let k=0;k<4;k++)box(x-4+3*k,y+13,2,3,v*5>k?pearl:"#615462");
+      const head=x+sway;
+      box(head-9,y-4,19,13,c);
+      box(head-7,y-5,15,1,pearl);
+      box(head-7,y-2,15,8,ink);
+      for(const d of [-1,1]){
+        box(head+d*9-1,y,3,5,c);
+        box(head+d*4-1,y+1,3,v>.24?1:3,v>.24?pearl:c);
+        if(v>.24)box(head+d*4,y,1,1,pearl);
+      }
+      if(i%3===0){
+        box(head,y-9,1,5,steel);disc(head,y-10,1,c);
+      }else if(i%3===1){
+        for(const d of [-1,1])box(head+d*6-1,y-8,3,4,c);
+      }else box(head-4,y-7,9,2,c);
+      if(v>.2)for(const d of [-1,1]){
+        box(x+16*d,y-3,1,5,pearl);box(x+16*d-2,y-1,5,1,pearl);
+      }
+    }
+  }
+
+  function visitors(){
+    box(0,0,width,56,"#131632");
+    const t=travel*.036;
+    for(let i=0;i<100;i++){
+      const x=noise(i)%width,y=noise(i+36)%34;
+      box(x,y,1,1,i%5?"#596698":"#f3d9bf");
+      if(hits[i%8]>.35&&i%5===0){box(x-1,y,3,1,pearl);box(x,y-1,1,3,pearl)}
+    }
+    disc(width*.19,15,9,"#db746e");
+    box(width*.19-8,12,15,2,"#ffab77");
+    for(let i=-19;i<=19;i++)box(width*.19+i,16-i*.24,1,2,"#ffc480");
+    hills(.13,44,"#484578",43);hills(.3,50,"#2d3055",31);
+    box(0,44,width,12,"#1d203b");
+    for(let i=0;i<50;i++)box(noise(i)%width,45+noise(i+9)%10,3+i%7,1,"#35395a");
+    for(let i=0;i<7;i++){
+      const x=(i+.4)*width/7;
+      if(Math.abs(x-width*.52)<65)continue;
+      const y=33+noise(i)%9;
+      box(x,y,3,49-y,"#548b87");
+      box(x-4,y+7,11,3,"#548b87");box(x-4,y+3,2,6,"#548b87");box(x+5,y+4,2,5,"#548b87");
+    }
+    const x=width*.52+Math.sin(t*.5)*25,y=12+Math.round(Math.sin(t)*2);
+    const beam=hits[7]>.22;
+    for(let j=y+6;j<48;j++){
+      const r=7+Math.floor((j-y)*.55);
+      box(x-r,j,2*r,1,beam?(j%3?"#54ac9d":"#77c6a6"):(j%3?"#306772":"#397b7c"));
+    }
+    disc(x,y,10,"#7ee5cc");disc(x,y,8,"#305169");
+    box(x-4,y-5,9,7,"#c4f678");box(x-3,y-3,2,2,ink);box(x+2,y-3,2,2,ink);
+    box(x-19,y,39,6,"#737aa8");box(x-23,y+2,47,2,"#c7d2da");
+    box(x-14,y+6,29,2,"#444976");
+    for(let i=0;i<8;i++)box(x-18+i*5,y+3,3,2,hits[i]>.14?pearl:"#67eff2");
+    const cow=34+Math.round(Math.sin(t*1.2)*3-Math.min(1,hits[7])*6);
+    box(x-9,cow,15,8,"#fff0ce");
+    box(x-7,cow,5,4,ink);box(x+1,cow+4,4,4,ink);
+    box(x-11,cow-2,2,5,ink);
+    for(const d of [-1,1]){
+      box(x+d*5-1,cow+8,2,3,pearl);box(x+d*5-1,cow+11,2,1,ink);
+    }
+    box(x+4,cow-3,9,8,"#fff0ce");box(x+3,cow-4,2,3,gold);box(x+12,cow-4,2,3,gold);
+    box(x+5,cow,2,1,ink);box(x+10,cow,2,1,ink);
+    box(x+5,cow+2,7,3,"#ef9d91");
+    if(hits[6]>.15){
+      box(x+18,cow-6,1,6,pearl);box(x+18,cow+1,1,1,pearl);
+    }
+  }
+
+
+  // Vector instruments use the same 56-unit coordinate system as the pixel scenes.
+  // One attack/decay curve per voice. Hits drive brightness and height.
+  function hardwareScope() {
+    const c = ctx;
+    c.save();
+    c.scale(canvas.width / width, canvas.height / 56);
+    c.fillStyle = "#111315";
+    c.fillRect(0,0,width,56);
+    const span = width - 32, pitch = span / 8;
+    const base = 35;
+    c.lineWidth = .5;
+    c.strokeStyle = "#767c824a";
+    c.setLineDash([1,2]);
+    c.beginPath();
+    c.moveTo(16,base);
+    c.lineTo(width-16,base);
+    c.stroke();
+    c.setLineDash([]);
+    for (let i=0; i<8; i++) {
+      const x = 16 + i*pitch;
+      const strength = Math.min(1,hits[i]);
+      const h = 4 + (i*7%11) + strength * 9;
+      const color = ["#8fb7e0","#d4a06b","#bdc3c9","#ff7042"][i%4];
+      c.strokeStyle = c.fillStyle = color;
+      c.globalAlpha = .72 + strength*.28;
+      c.beginPath();
+      c.moveTo(x,base);
+      c.bezierCurveTo(x+pitch*.22,base,x+pitch*.27,base-h*.72,x+pitch*.31,base-h);
+      c.bezierCurveTo(x+pitch*.36,base-h*.3,x+pitch*.57,base,x+pitch,base);
+      c.lineWidth = .85;
+      c.stroke();
+      c.beginPath();
+      c.arc(x+pitch*.31,base-h,1.05+strength*.65,0,Math.PI*2);
+      c.fill();
+      c.globalAlpha = .45;
+      c.fillRect(x+pitch*.31,base-h,.36,h);
+      c.fillRect(x,base+4,.6,1.5);
+    }
+    if (isPlaying && !reducedMotion && lastDrawnStep >= 0) {
+      const x = 16 + span * ((Math.max(0,lastDrawnStep) % STEPS + .5) / STEPS);
+      c.fillStyle = "#ecedea";
+      c.fillRect(x,9,.6,33);
+    }
+    c.restore();
+  }
+
+  // The glass, graticule and scale only change with the instrument and pixel size.
+  const panel = document.createElement("canvas");
+  let panelMode = null;
+  const wave = [];
+  function drawInstrumentPanel(scope) {
+    if (panelMode !== scope || panel.width !== canvas.width || panel.height !== canvas.height) {
+      panelMode = scope;
+      panel.width = canvas.width;
+      panel.height = canvas.height;
+      const p = panel.getContext("2d", {alpha:false});
+      p.scale(panel.width / width, panel.height / 56);
+      const wash = p.createLinearGradient(0,0,0,56);
+      wash.addColorStop(0,"#090909"); wash.addColorStop(.5,"#191919"); wash.addColorStop(1,"#070707");
+      p.fillStyle = wash;
+      p.fillRect(0,0,width,56);
+      p.lineWidth = .45;
+      p.lineCap = "round";
+      for (let x=width/2%5; x<width; x+=5) {
+        const major = Math.round((x-width/2)/5)%4===0;
+        p.beginPath();
+        p.moveTo(x,2); p.lineTo(x,major?5:3.3);
+        p.moveTo(x,54); p.lineTo(x,major?51:52.7);
+        p.strokeStyle = major ? "#aaa" : "#505050";
+        p.stroke();
+      }
+      wave.length = 0;
+      if (scope) {
+        p.fillStyle = "#494949";
+        for (let y=8;y<=48;y+=5) for (let x=8;x<width-6;x+=5) p.fillRect(x,y,1,.5);
+        // Cache the spatial components. Only the three phase offsets change per trace.
+        const count = Math.max(320, Math.ceil((width-12)/(pointerCoarse ? 1.3 : .8)));
+        for (let k=0;k<=count;k++) {
+          const u = 8*k/count, a = 2*Math.PI*u;
+          wave.push({
+            x:6+(width-12)*k/count, voice:Math.min(7,Math.floor(u)), mix:Math.sin(a/2)**2,
+            s1:Math.sin(a/2), c1:Math.cos(a/2), s2:Math.sin(2*a), c2:Math.cos(2*a),
+            s5:Math.sin(5*a), c5:Math.cos(5*a)
+          });
+        }
+      }
+    }
+    ctx.drawImage(panel,0,0,width,56);
+  }
+
+  function instrument(mode) {
+    if (mode === "scope" && theme === "real") return hardwareScope();
+    const c=ctx, tau=2*Math.PI, phase=travel/20, mid=width/2;
+    const white="#f6f6f6", silver="#aaa", dim="#505050", black="#090909";
+    const peak=Math.min(1,Math.max(...hits));
+    c.save();
+    c.scale(canvas.width/width,canvas.height/56);
+    c.lineCap="round";
+    function path(points,color=white,weight=.6) {
+      c.beginPath();
+      for(let j=0;j<points.length;j+=2)c.lineTo(points[j],points[j+1]);
+      c.strokeStyle=color;c.lineWidth=weight;c.stroke();
+    }
+    function ring(x,y,r,color=white,fill=null,weight=.6){
+      c.beginPath();c.arc(x,y,r,0,tau);
+      if(fill){c.fillStyle=fill;c.fill()}
+      c.lineWidth=weight;c.strokeStyle=color;c.stroke();
+    }
+    function lamp(x,y,r,power){
+      c.save();
+      c.shadowColor=white;c.shadowBlur=(2+power*4)*canvas.height/56;
+      ring(x,y,r,white,white);
+      c.restore();
+    }
+    drawInstrumentPanel(mode==="scope");
+    if(mode==="tape"){
+      const span=width*.21;
+      // Dual capstans, tension arms and moving oxide marks.
+      for(const side of [-1,1]){
+        const x=mid+side*span, y=26, angle=phase*1.58+side*.45;
+        const r=15+side*2*Math.sin(phase*.16);
+        const arm=mid+side*span*.52, lift=41-4*hits[side<0?0:1];
+        path([x+side*r,y, x+side*18,43, arm,lift,mid+side*16,46,mid,46],white,.8);
+        path([arm+side*6,31,arm,lift],silver,2);
+        ring(arm+side*6,31,1.5,silver,black);
+        ring(arm,lift,3,white,black);ring(arm,lift,1,silver,silver);
+        ring(x,y,20,white,"#161616",.85);
+        for(let j=0;j<48;j++){
+          const a=angle+j*tau/48, u=Math.cos(a),v=Math.sin(a);
+          path([x+18.5*u,y+18.5*v,x+19.4*u,y+19.4*v],j%4?dim:white,.55);
+        }
+        for(let k=0;k<4;k++)ring(x,y,r-k*1.1,k?dim:silver);
+        for(let j=0;j<3;j++){
+          const a=angle+j*tau/3;
+          c.save();c.translate(x,y);c.rotate(a);
+          path([4,0,14,0],silver,4.5);path([5,-1.9,13,-1.9],white);
+          ring(12,0,1.25,black,black);c.restore();
+        }
+        ring(x,y,5,white,black);ring(x,y,2,silver,silver);
+        lamp(x+18*Math.cos(angle),y+18*Math.sin(angle),.8,peak);
+        for(let k=0;k<4;k++){
+          const i=k+(side>0?4:0), h=hits[i], yy=16+k*8;
+          const n=Math.floor((mid-span-34)/3);
+          for(let j=0;j<n;j++){
+            const xx=mid+side*(span+28+j*3);
+            path([xx,yy-2,xx,yy+2],j<n*(.08+.68*h)?white:dim,1.25);
+          }
+          if(h>.1)lamp(mid+side*(span+24),yy,.65,h);
+        }
+      }
+      c.font="bold 8px monospace";c.textAlign="center";c.fillStyle=white;
+      c.fillText(String(Math.floor(phase/4)%1000).padStart(3,"0")+"."+String(Math.floor(phase%4)+1),mid,23);
+      for(let j=-4;j<=4;j++)path([mid+j*3,30,mid+j*3,40],j%2?dim:silver,1.4);
+      path([mid-13,43,mid+13,43],white,2);
+      lamp(mid-12+24*(phase%1),46,.7,peak);
+    }else if(mode==="press"){
+      const pitch=(width-12)/8;
+      path([6,39,width-6,39],dim,2);
+      hits.forEach((h,i)=>{
+        const x=6+(i+.5)*pitch, a=phase*Math.PI+i*Math.PI/4;
+        const dx=Math.sin(a)*6,dy=Math.cos(a)*6;
+        const y=39+dy-Math.sqrt(19*19-dx*dx)-5*h;
+        for(const d of [-1,1]){
+          const rail=x+d*pitch*.28;
+          path([rail,9,rail,29],dim);
+          for(let j=0;j<5;j++)path([rail,10+j*4,rail+d*(j%2?1:2),10+j*4],silver,.45);
+        }
+        ring(x,39,9,silver,black);ring(x,39,7,dim);
+        path([x-dx,39-dy,x+dx,39+dy],dim,3);
+        path([x,y,x+dx,39+dy],silver,2.5);
+        path([x,y,x+dx,39+dy],black,.65);
+        ring(x+dx,39+dy,1.6,white,black);
+        const w=pitch*.19;
+        path([x-w,y,x+w,y],black,6);
+        for(const o of [-3,0,3])path([x-w,y+o,x+w,y+o],o?white:dim,o ? .7 : 1.6);
+        lamp(x,y,1+h,h);
+        if(h>.07)for(let k=-2;k<=2;k++)path([x+k*2,y-5,x+k*3,y-5-h*(5-Math.abs(k))],white);
+      });
+    }else{
+      const trails = lightingTier==="minimal" ? 1 : pointerCoarse ? 3 : 5;
+      for(let j=trails;j>=0;j--){
+        const a = j*.23-phase*3;
+        const s1=Math.sin(a/2), c1=Math.cos(a/2), s2=Math.sin(a*2), c2=Math.cos(a*2);
+        const s5=Math.sin(a*5), c5=Math.cos(a*5);
+        c.beginPath();
+        for (const p of wave) {
+          const ripple = p.s2*c2 + p.c2*s2 + .25*(p.c5*c5 - p.s5*s5);
+          const v = (p.s1*c1 + p.c1*s1)*4 + p.mix*(6+hits[p.voice]*8)*ripple;
+          c.lineTo(p.x,28+v*(1-j*.09)+j*.8);
+        }
+        if (!j && pointerCoarse) {
+          // Soft edge without a full-width blur pass on high-DPI touch screens.
+          c.strokeStyle="#ffffff30"; c.lineWidth=2; c.stroke();
+        }
+        c.shadowColor=white;c.shadowBlur=j || pointerCoarse ? 0 : canvas.height*.045;
+        c.strokeStyle=j?'rgba(255,255,255,'+(.36-j*.055)+')':white;
+        c.lineWidth=j ? .45 : .85;
+        c.stroke();
+        c.shadowBlur=0;
+      }
+      const sweep=6+(width-12)*(phase%4)/4;
+      path([sweep,6,sweep,50],silver,.45);lamp(sweep,28,1.2,peak);
+    }
+    c.restore();
+  }
+
+  // The metronome drives this display directly from its audio-clock cursor.
+  let meter=null;
+  function meterDisplay(bounce){
+    const c=ctx, n=meter.levels.length, div=meter.division, count=n*div;
+    const pitch=(width-16)/count, at=i=>8+(i+.5)*pitch;
+    const event=meter.pulse, now=audioCtx?.currentTime || 0;
+    const active=event ? event.beat*div+event.part : -1;
+    const end=meter.queue[0]?.time ?? meter.next;
+    const phase=event && !reducedMotion ? Math.max(0,Math.min(1,(now-event.time)/Math.max(.001,end-event.time))) : 0;
+    const energy=reducedMotion ? 1 : Math.exp(-phase*5);
+    const base=bounce?41:29, light=toy?"#ffdf86":"#fff", soft=toy?"#90e8ca":"#cecece";
+    c.save();
+    c.scale(canvas.width/width,canvas.height/56);
+    const bg=c.createLinearGradient(0,0,0,56);
+    bg.addColorStop(0,toy?"#22213c":"#080808");
+    bg.addColorStop(.55,toy?"#393964":"#191919");
+    bg.addColorStop(1,toy?"#252442":"#080808");
+    c.fillStyle=bg;c.fillRect(0,0,width,56);
+    c.lineCap="round";c.lineJoin="round";
+    function stroke(color,weight){
+      c.strokeStyle=color;c.lineWidth=weight;c.stroke();
+    }
+    function line(x,y,u,v,color,w=.55){
+      c.beginPath();c.moveTo(x,y);c.lineTo(u,v);stroke(color,w);
+    }
+    function circle(x,y,r,color,fill){
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+      if(fill){c.fillStyle=color;c.fill()}else stroke(color,.75);
+    }
+    for(let beat=0;beat<n;beat++){
+      const x=8+beat*pitch*div;
+      line(x,6,x,50,"#ffffff15");
+      const selected=event?.beat===beat;
+      line(x+2,5,x+pitch*div-2,5,selected?light:"#ffffff36",selected?1.1:.6);
+    }
+    line(width-8,6,width-8,50,"#ffffff15");
+    if(!bounce)line(8,base,width-8,base,"#ffffff40");
+    for(let i=0;i<count;i++){
+      const x=at(i), main=i%div===0, live=i===active;
+      const level=live?event.level:meter.levels[Math.floor(i/div)];
+      const strong=main && level===2;
+      const h=strong?15:main?9:4;
+      const color=strong?light:soft;
+      c.save();
+      c.globalAlpha=live?1:main ? .66 : .38;
+      if(live && level){c.shadowColor=color;c.shadowBlur=energy*canvas.height*.09}
+      if(!level){
+        circle(x,base,Math.min(pitch*.25,main?2.4:1.2),live?light:soft,false);
+      }else if(bounce){
+        const w=Math.min(pitch*.34,main?13:5);
+        const y=base+(live?energy*2:0);
+        line(x-w,y,x+w,y,color,strong?2.3:main?1.5:.85);
+        line(x-w*.7,y+3,x+w*.7,y+3,"#ffffff40");
+        if(live && !reducedMotion){
+          c.globalAlpha=energy;
+          for(const d of [-1,1])line(x+d*w,y-2,x+d*(w+phase*9),y-2-phase*h,color,.8);
+        }
+      }else{
+        const a=h*(live?1+energy*.32:.78), w=Math.min(pitch*.42,h*1.35);
+        c.beginPath();c.moveTo(x-w,base);
+        c.bezierCurveTo(x-w*.35,base,x-w*.45,base+a*.34,x-w*.2,base);
+        c.lineTo(x,base-a);c.lineTo(x+w*.18,base+a*.63);
+        c.bezierCurveTo(x+w*.45,base-a*.24,x+w*.57,base,x+w,base);
+        stroke(color,live?1.2:.75);
+        if(live)circle(x,base-a,1.5,color,true);
+      }
+      c.restore();
+    }
+    if(bounce){
+      const i=Math.max(0,active);
+      // On the last hop, wrap at the actual screen edge, even in 2/4.
+      const x=at(i)+(i===count-1 ? pitch+16 : pitch)*phase;
+      const height=!event?12:!event.level?0:event.part?10:event.level===2?28:19;
+      const y=base-5-4*height*phase*(1-phase);
+      for(const pos of [x,x-width]){
+        if(pos < -5 || pos > width+5)continue;
+        c.save();
+        c.shadowBlur=canvas.height*.06;c.shadowColor=light;
+        circle(pos,y,3.3,light,event?.level!==0);
+        c.restore();
+      }
+    }else if(event){
+      const x=8+pitch*(active+phase);
+      line(8,50,Math.min(width-8,x),50,soft,.7);
+      circle(Math.min(width-8,x),50,1.4,light,true);
+    }
+    c.restore();
+  }
+  const meterScenes={pulse:()=>meterDisplay(false),bounce:()=>meterDisplay(true)};
+  function storageKey(){return meter?"fourfour_meter_scene":toy?"fourfour_scene":theme==="real"?"fourfour_real_scene":"fourfour_studio_scene"}
+  function setMeter(value){
+    resetSceneClock();
+    meter=value;
+    setTheme();
+  }
+  function refreshMeter(continuous=false){
+    if(!meter || document.hidden) return;
+    if(continuous && (reducedMotion || !paintDue(performance.now()))) return;
+    paint();
+  }
+
+
+  const toyScenes={train,pond,highway,band,visitors};
+  const studioScenes={tape:()=>instrument("tape"),press:()=>instrument("press"),scope:()=>instrument("scope")};
+  const picker=document.getElementById("scenePicker");
+  const themeButton=document.getElementById("themeButton");
+  function read(key){try{return localStorage.getItem(key)}catch{return null}}
+  function save(key,value){try{localStorage.setItem(key,value)}catch{}}
+  const themes = ["studio", "toy", "real"];
+  const savedTheme = read("fourfour_theme");
+  let theme = themes.includes(savedTheme) ? savedTheme : "studio";
+  let toy = theme === "toy", scene;
+  function choices(){return meter?meterScenes:toy?toyScenes:studioScenes}
+  function paint(){choices()[scene]()}
+  function changeScene(key){
+    scene=key;
+    picker.dataset.i18n="scene_"+key;
+    picker.textContent=t(picker.dataset.i18n);
+    canvas.dataset.i18nAttr="aria-label:scene_"+key;
+    canvas.setAttribute("aria-label",picker.textContent);
+    save(storageKey(),key);
+    paint();
+  }
+  // Keep the settings drawer position separate from Studio and Toy.
+  let regularClosed = appEl.classList.contains("collapsed"), hardwareClosed = true;
+  function setTheme(){
+    const wasReal = document.documentElement.dataset.theme === "real";
+    const real = theme === "real";
+    document.documentElement.dataset.theme = theme;
+    if (real !== wasReal) {
+      if (wasReal) hardwareClosed = appEl.classList.contains("collapsed");
+      else regularClosed = appEl.classList.contains("collapsed");
+      appEl.classList.toggle("collapsed", real ? hardwareClosed : regularClosed);
+      appEl.classList.toggle("animate-settings", !real && regularClosed);
+      updatePanelToggleAria();
+      updateAppScale();
+      requestAnimationFrame(refreshRevealEls);
+    }
+    document.querySelectorAll(".pad.current").forEach(pad => pad.classList.remove("current"));
+    themeButton.dataset.i18n=toy?"themeToy":theme==="real"?"themeReal":"themeStudio";
+    themeButton.textContent=t(themeButton.dataset.i18n);
+    themeButton.setAttribute("aria-label", t("themeSwitch")+" · "+themeButton.textContent);
+    const saved=read(storageKey());
+    const firstScene = real && !meter ? "scope" : Object.keys(choices())[0];
+    scene = Object.hasOwn(choices(),saved) ? saved : firstScene;
+    resize();
+    changeScene(scene);
+  }
+  themeButton.addEventListener("click",()=>{
+    closeChannelMorph();
+    theme = themes[(themes.indexOf(theme)+1)%themes.length];
+    toy = theme === "toy";
+    save("fourfour_theme",theme);
+    setTheme();
+  });
+  picker.addEventListener("click",e=>{
+    e.stopPropagation();
+    const items=Object.keys(choices()).map(key=>({key,label:"scene_"+key}));
+    openChoiceMorph(picker,items,scene,changeScene);
+  });
+  function resize(){
+    const next=Math.max(160,Math.round(56*canvas.clientWidth/(canvas.clientHeight||110))||448);
+    const scale=toy && !meter?1:Math.min(pointerCoarse?3:4,Math.max(2,Math.ceil((canvas.clientHeight||110)*devicePixelRatio/56)));
+    if(canvas.width===next*scale && canvas.height===56*scale && (!toy || sky.width===next))return;
+    width=next;
+    canvas.width=width*scale;
+    canvas.height=56*scale;
+    if(toy)makeSky();
+    paint();
+  }
+  // Carry fractional frame time forward, including on 90/100/144 Hz displays.
+  function paintDue(now) {
+    if (now + .5 < nextPaint) return false;
+    const rate = lightingTier === "minimal" ? 20 : (pointerCoarse || (toy && !meter)) ? 30 : 60;
+    const interval = 1000/rate;
+    nextPaint = (nextPaint && now-nextPaint < interval ? nextPaint : now) + interval;
+    return true;
+  }
+  function tick(now){
+    frame=0;
+    if(document.hidden || reducedMotion || meter) return;
+    if(audioCtx?.state && audioCtx.state!=="running") return clear();
+    if(paintDue(now)){
+      const time=audioCtx?.currentTime || 0;
+      if(lastTime!==null) travel+=Math.max(0, time-lastTime)*(bpm/60)*20;
+      lastTime=time;
+      // Evaluate the same fast attack and slow release at the audio clock, regardless
+      // of frame skips. Simultaneous hits share an envelope without adding brightness.
+      hits.fill(0);
+      let kept=0;
+      for(const hit of pending){
+        const age=time-hit.time;
+        if(age>=.7) continue;
+        pending[kept++]=hit;
+        if(age<0) continue;
+        const envelope=1.46*(1-Math.exp(-age/.015))*Math.exp(-age/.125);
+        hits[hit.row]=Math.max(hits[hit.row],hit.strength*envelope);
+      }
+      pending.length=kept;
+      paint();
+    }
+    if(isPlaying || pending.length) wake();
+    else {lastTime=null; nextPaint=0;}
+  }
+  function wake(){
+    if(!meter && !document.hidden && !reducedMotion && !frame) frame=requestAnimationFrame(tick);
+  }
+  function resetSceneClock(){
+    cancelAnimationFrame(frame);
+    frame=nextPaint=0;
+    lastTime=null;
+    pending.length=0;
+    hits.fill(0);
+  }
+  function clear(){
+    resetSceneClock();
+    if(!document.hidden) paint();
+  }
+  function note(row,time,strength){
+    if(row<0 || row>=hits.length || document.hidden || reducedMotion || meter) return;
+    pending.push({row,time,strength});
+    wake();
+  }
+  function syncMotion(){
+    clear();
+    if (meter && reducedMotion) document.getElementById("metroArm")?.removeAttribute("transform");
+    if(isPlaying) wake();
+  }
+  document.addEventListener("visibilitychange",syncMotion);
+  motionPreference.addEventListener("change",syncMotion);
+  setTheme();
+  if(typeof ResizeObserver!=="undefined") new ResizeObserver(resize).observe(canvas);
+  return {wake,clear,note,resize,setMeter,refreshMeter};
+}
+const visualizer = createScenes(sceneCanvas);
+
+// Browsers block fetch(file:///.../*.wav). A local classic script can provide
+// the exact WAV bytes. The standalone HTML already contains this same pack.
+let audioPackPromise;
+function loadLocalAudioPack() {
+  if (!audioPackPromise) {
+    audioPackPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "offline-samples.js";
+      script.onload = () => window.FOURFOUR_AUDIO ? resolve() : reject(new Error("Invalid audio pack"));
+      script.onerror = () => reject(new Error("Missing offline-samples.js"));
+      document.head.append(script);
+    }).catch(error => {
+      audioPackPromise = null;
+      openDialogModal({title:t("tip"), message:t("offlineAudioMissing"), type:"alert", confirmText:t("ok")});
+      throw error;
+    });
+  }
+  return audioPackPromise;
 }
 
-function parkSpectrum() {
-  spectrumWaking = false;
-  if (spectrumRafId) {
-    cancelAnimationFrame(spectrumRafId);
-    spectrumRafId = null;
+async function decodeSample(url) {
+  if (typeof url === "string" && /^\/?samples\//.test(url)
+      && (location.protocol === "file:" || window.FOURFOUR_AUDIO)) {
+    if (!window.FOURFOUR_AUDIO) await loadLocalAudioPack();
+    const key = decodeURIComponent(url.split("?")[0].replace(/^\//, ""));
+    url = window.FOURFOUR_AUDIO[key];
+    if (!url) throw new Error("Missing audio sample: " + key);
   }
-  spectrumBars.forEach((bar) => {
-    bar.value = 0;
-  });
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return audioCtx.decodeAudioData(await res.arrayBuffer());
 }
 
 async function loadChannelBuffers(channel) {
   const key = channel.key;
   const urls = channel.samples;
-  if (!urls || sampleBuffers[key]) return;
-
+  if (!urls || !urls.length) return true;
   const urlList = (Array.isArray(urls) ? urls : [urls]).map(resolveSampleRef);
-  sampleBuffers[key] = [];
-  const jobs = urlList.map((url, i) =>
-    (async () => {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const arr = await res.arrayBuffer();
-        sampleBuffers[key][i] = await audioCtx.decodeAudioData(arr);
-      } catch (err) {
-        console.warn("加载采样失败:", key, url, err);
-      }
-    })()
-  );
-
-  await Promise.all(jobs);
+  // Each kit switch or channel invalidation detaches the old array. Late reads
+  // can only modify their original array, even if the key has since been reused.
+  const cache = sampleBuffers;
+  const buffers = cache[key] ??= new Array(urlList.length);
+  if (pendingDecodes.has(buffers)) return pendingDecodes.get(buffers);
+  if (urlList.every((_, i) => buffers[i])) return true;
+  const pending = Promise.all(urlList.map(async (url, i) => {
+    if (buffers[i]) return;
+    try {
+      buffers[i] = await decodeSample(url);
+    } catch (err) {
+      console.warn("加载采样失败:", key, url, err);
+    }
+  })).then(() => {
+    pendingDecodes.delete(buffers);
+    if (!buffers.some(Boolean) && cache[key] === buffers) delete cache[key];
+    return urlList.every((_, i) => !!buffers[i]);
+  });
+  pendingDecodes.set(buffers, pending);
+  return pending;
 }
 
 async function loadSamples() {
-  const jobs = [];
-  for (let rowIdx = 0; rowIdx < instruments.length; rowIdx++) {
-    jobs.push(loadChannelBuffers(getActiveChannel(rowIdx)));
+  const channels = instruments.map((_, row) => dpPadModeActive ? getActiveChannel(row) : getDefaultChannel(row));
+  if (!dpPadModeActive) {
+    // A different bank in the same song may use another voice on this row.
+    const assigned = new Set(Object.values(kitChannelAssignments[currentKit] || {}).flatMap(Object.values));
+    for (const ch of getAllChannelsForKit(kits[currentKit])) {
+      if (assigned.has(ch.key)) channels.push(ch);
+    }
   }
-  await Promise.all(jobs);
+  const unique = new Map(channels.map(ch => [ch.key, ch]));
+  return (await Promise.all(Array.from(unique.values(), loadChannelBuffers))).every(Boolean);
 }
 
 function getAllChannelsForKit(kit) {
@@ -1690,24 +2729,26 @@ function channelDisplayName(channel) {
   return t(channel.label);
 }
 
-function getActiveChannel(rowIdx) {
+function getDefaultChannel(rowIdx) {
   const kit = kits[currentKit];
-  const all = getAllChannelsForKit(kit);
-  const defaultKey = instruments[rowIdx];
-  const assignedKey = kitChannelAssignments[currentKit]?.[currentBank]?.[rowIdx];
-  const key = assignedKey || defaultKey;
-  return (
-    all.find((ch) => ch.key === key) || {
-      key: defaultKey,
-      label: kit?.labels?.[rowIdx] ?? defaultKey,
-      labelZh: kit?.labelsZh?.[rowIdx] || "",
-      samples: kit?.samples?.[defaultKey],
-    }
-  );
+  const key = instruments[rowIdx];
+  return {key, label:kit?.labels?.[rowIdx] ?? key,
+    labelZh:kit?.labelsZh?.[rowIdx] || "", samples:kit?.samples?.[key]};
 }
 
-function getMaxLayer(rowIdx) {
-  const channel = getActiveChannel(rowIdx);
+function getActiveChannel(rowIdx, bank = currentBank) {
+  const assignedKey = dpPadModeActive
+    ? dpChannelsByKit[currentKit]?.[rowIdx]
+    : kitChannelAssignments[currentKit]?.[bank]?.[rowIdx];
+  if (assignedKey && assignedKey !== instruments[rowIdx]) {
+    const channel = getAllChannelsForKit(kits[currentKit]).find(ch => ch.key === assignedKey);
+    if (channel) return channel;
+  }
+  return getDefaultChannel(rowIdx);
+}
+
+function getMaxLayer(rowIdx, bank = currentBank) {
+  const channel = getActiveChannel(rowIdx, bank);
   const urls = channel?.samples;
   return Math.max(1, Array.isArray(urls) ? urls.length : 1);
 }
@@ -1715,7 +2756,6 @@ function getMaxLayer(rowIdx) {
 function playInstrument(name, when, layer, channelKey, step, forceAccent) {
   const buffers = sampleBuffers[channelKey ?? name];
   if (!audioCtx || !buffers || buffers.length === 0) return;
-  wakeSpectrum(); // 试听/演奏即唤醒频谱；静默后由能量衰减自动停靠
   const maxLayer = Math.max(1, buffers.length);
   const idx = Math.max(0, Math.min((layer ?? maxLayer) - 1, maxLayer - 1));
   const buf = buffers[idx];
@@ -1727,11 +2767,12 @@ function playInstrument(name, when, layer, channelKey, step, forceAccent) {
   const instIdx = instruments.indexOf(name);
   const anySolo = soloTracks.some(Boolean);
   const isAudible = !mutedTracks[instIdx] && (!anySolo || soloTracks[instIdx]);
-  const sampleGain = (currentKit === "Acoustic" && name === "Snare" && idx === 0) ? 0.7 : 1;
+  const voice = dpPadModeActive ? channelKey ?? name : name;
+  const sampleGain = (currentKit === "Acoustic" && voice === "Snare" && idx === 0) ? 0.7 : 1;
   const kit = kits[currentKit] ?? {};
   const kitMasterGain = kit.masterGain ?? 1;
-  const kitChannelGain = kit.channelGains?.[name] ?? 1;
-  const isAccent = forceAccent === true || accentSteps.includes(step);
+  const kitChannelGain = kit.channelGains?.[voice] ?? 1;
+  const isAccent = forceAccent === true || (!dpPadModeActive && accentSteps.includes(step));
   let finalGain = volume * (trackVolumes[instIdx] ?? 1) * kitMasterGain * kitChannelGain * sampleGain;
   // 重音=在普通增益基础上乘一个倍率（相对），而非绝对写死 1.0；
   // 否则当套件 channelGain>1（如响度均衡后的 Acoustic）时，普通命中会比重音还响，重音失效
@@ -1745,20 +2786,24 @@ function playInstrument(name, when, layer, channelKey, step, forceAccent) {
     try { src.disconnect(); } catch (e) {}
   };
   src.start(t);
+  if (gain.gain.value > 0) visualizer.note(instIdx, t, isAccent ? 1.35 : 1);
+  return src;
 }
 
 function playStep(step, time) {
   if (!audioCtx) return;
   const when = time ?? audioCtx.currentTime + 0.05;
-  // 合并时间线：step 为全局 0..63，映射到 bank 与列；普通模式直接用当前 bank
-  const bank = mergedTimeline ? Math.floor(step / STEPS) : currentBank;
-  const col = mergedTimeline ? step % STEPS : step;
   // 打击模式与音序完全隔离：不回放音序网格（仅下方 loop 层发声）
   if (!dpPadModeActive) {
+    // Schedule against the transport cursor, not the visible/editable slot.
+    const entry = seqPlayArrangement && !mergedTimeline ? playOrder[playSlotIdx] : null;
+    const bank = mergedTimeline ? Math.floor(step / STEPS) : entry?.bank ?? currentBank;
+    const col = mergedTimeline ? step % STEPS : step;
+    const slot = entry ? sequence[entry.slotIdx] ?? null : editingSlot;
     bankStates[bank].forEach((row, rowIdx) => {
-      const layer = row[col];
+      const layer = layerAt(bank, rowIdx, col, slot);
       if (layer > 0) {
-        const channel = getActiveChannel(rowIdx);
+        const channel = getActiveChannel(rowIdx, bank);
         playInstrument(instruments[rowIdx], when, layer, channel.key, step);
       }
     });
@@ -1770,15 +2815,14 @@ function playStep(step, time) {
       const seg = dpArrOrder[dpArrSeg];
       if (seg && seg.type === "bank") {
         const bk = dpBanks[seg.bank];
-        if (bk) playLayersAt(bk.layers, dpArrSegStep, when);
+        if (bk) return playLayersAt(bk.layers, dpArrSegStep, when);
       }
     } else {
-      // 工作区模式：循环回到第 0 步记录锚点；locked 录第一遍整拍 click 带数拍
-      if (step === 0) dpLoopAnchorTime = when;
+      // locked 录第一遍整拍 click 带数拍
       if (dpLoopMode === "locked" && dpLoopRecording && dpLoopLayers.length === 0 && step % 4 === 0) {
         dpClick(when, step === 0);
       }
-      playLayersAt(dpLoopLayers, step, when, (dpLoopRecording && dpReRecordIdx >= 0) ? dpReRecordIdx : -1);
+      return playLayersAt(dpLoopLayers, step, when, dpLoopRecording ? dpReRecordIdx : -1);
     }
   }
 }
@@ -1786,6 +2830,7 @@ function playStep(step, time) {
 // 对给定层集在步位 s 发声（工作区与接龙共用）：短层按自身长度自然循环，offset 之前静音。
 // 不传 step：重音(accentSteps)是音序概念，与打击无关；传入会造成各次打击音量不一致。
 function playLayersAt(layers, s, when, skipIdx) {
+  const hits = [];
   for (let li = 0; li < layers.length; li++) {
     if (li === skipIdx) continue; // 重录时默该层
     const layer = layers[li];
@@ -1796,14 +2841,39 @@ function playLayersAt(layers, s, when, skipIdx) {
       const v = layer.grid[r][pos];
       if (v > 0) {
         const acc = (layer.accents && layer.accents[r]) ? layer.accents[r][pos] : 0;
-        const channel = getActiveChannel(r);
-        playInstrument(instruments[r], when, Math.min(v, getMaxLayer(r)), channel.key, undefined, acc === 1);
+        const key = dpNoteChannel(layer, r, pos);
+        const source = playInstrument(instruments[r], when, v, key, undefined, acc === 1);
+        if (source) hits.push({ layer, row: r, source });
       }
     }
   }
+  return hits;
+}
+
+// 旧节奏没有逐音符通道。新节奏只有在换鼓组后找不到原通道时才回退到当前垫。
+function dpNoteChannel(layer, row, pos) {
+  const key = layer.channels?.[row]?.[pos];
+  // 尚未解码或读取失败的音色保持静音，不能因此触发当前垫的另一个采样。
+  if (key && (sampleBuffers[key] || getAllChannelsForKit(kits[currentKit]).some(ch => ch.key === key))) return key;
+  return getActiveChannel(row).key;
+}
+
+// 打击垫可能已经改了通道；起播前把快照中仍在使用的音色也加载好。
+async function dpLoadLoopChannels() {
+  const keys = new Set(instruments.map((_, row) => getActiveChannel(row).key));
+  const collect = layer => layer.channels?.forEach(row => {
+    for (const key of Object.values(row)) keys.add(key);
+  });
+  dpLoopLayers.forEach(collect);
+  dpBanks.forEach(bank => bank.layers.forEach(collect));
+  const channels = getAllChannelsForKit(kits[currentKit]).filter(ch => keys.has(ch.key));
+  await Promise.all(channels.map(ch => loadChannelBuffers(ch)));
 }
 
 function updatePadVisuals(pad, layer, maxLayer) {
+  if (pad.renderedLayer === layer && pad.renderedMax === maxLayer) return;
+  pad.renderedLayer = layer;
+  pad.renderedMax = maxLayer;
   pad.classList.toggle("active", layer > 0);
   const ratio = maxLayer > 0 ? Math.min(1, layer / maxLayer) : 0;
   pad.style.setProperty("--layer-ratio", ratio);
@@ -1823,180 +2893,43 @@ function updatePadVisuals(pad, layer, maxLayer) {
     }
   }
 
-  // Keep canvas glow cache in sync
-  const row = parseInt(pad.dataset.row, 10);
-  const col = parseInt(pad.dataset.col, 10);
-  const gridCols = dpGridCols();
-  if (!Number.isNaN(row) && !Number.isNaN(col) && glowPadRects[row * gridCols + col]) {
-    glowPadRects[row * gridCols + col].layerRatio = ratio;
-  }
-}
-
-// 当前音序网格每行列数（合并时间线为 64，普通为 16）
-function dpGridCols() {
-  return pads.length && pads[0] && pads[0].length ? pads[0].length : STEPS;
 }
 
 // 批量合并 pad 点击后的刷新操作，避免快速连点时重复计算
 let padRefreshRaf = null;
 let pendingPadRefresh = false;
 function schedulePadRefresh() {
+  if (!revealEnabled() || revealLayoutRaf) return;
   pendingPadRefresh = true;
   if (padRefreshRaf) return;
   padRefreshRaf = requestAnimationFrame(() => {
     padRefreshRaf = null;
     if (!pendingPadRefresh) return;
     pendingPadRefresh = false;
-    updateVisualization();
     refreshSelectedCenters();
     scheduleRevealUpdate();
   });
 }
 
-function initGlowCanvas() {
-  if (!glowCanvas) return;
-  glowCtx = glowCanvas.getContext("2d", { alpha: true });
-  resizeGlowCanvas();
-  cacheGlowPadRects();
-}
-
-function resizeGlowCanvas() {
-  if (!glowCanvas || !dpSeqScroll) return;
-  const cssWidth = dpSeqScroll.clientWidth;
-  const cssHeight = dpSeqScroll.clientHeight;
-  // 画布四周留出出血边距，让重音光晕能溢出音序网格边缘（例如底鼓行向下扩散），
-  // 不会被画布边界硬性截断出分界线
-  const bleed = 70;
-  glowCanvas.dataset.bleed = String(bleed);
-  // iPad: render at 1x to keep GPU cost low; desktop: up to DPR 1.5
-  glowScale = pointerCoarse ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
-  glowCanvas.width = Math.max(1, Math.floor((cssWidth + bleed * 2) * glowScale));
-  glowCanvas.height = Math.max(1, Math.floor((cssHeight + bleed * 2) * glowScale));
-  glowCanvas.style.width = cssWidth + bleed * 2 + "px";
-  glowCanvas.style.height = cssHeight + bleed * 2 + "px";
-  glowCanvas.style.left = -bleed + "px";
-  glowCanvas.style.top = -bleed + "px";
-  if (glowCtx) {
-    glowCtx.setTransform(glowScale, 0, 0, glowScale, 0, 0);
-  }
-}
-
-function cacheGlowPadRects() {
-  if (!dpSeqScroll) return;
-  glowPadRects = [];
-  const seqRect = dpSeqScroll.getBoundingClientRect();
-  const gridCols = dpGridCols();
-  pads.forEach((row, r) => {
-    row.forEach((pad, c) => {
-      if (!pad) return;
-      const rect = pad.getBoundingClientRect();
-      glowPadRects[r * gridCols + c] = {
-        x: rect.left - seqRect.left,
-        y: rect.top - seqRect.top,
-        w: rect.width,
-        h: rect.height,
-        layerRatio: parseFloat(pad.style.getPropertyValue("--layer-ratio")) || 1,
-      };
-    });
-  });
-}
-
-function drawRoundedRect(ctx, x, y, w, h, r) {
-  const radius = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-  ctx.lineTo(x + radius, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.closePath();
-}
-
-function drawAccentGlow(opacity) {
-  if (!glowCtx || !glowCanvas) return;
-  const cssWidth = dpSeqScroll ? dpSeqScroll.clientWidth : 0;
-  const cssHeight = dpSeqScroll ? dpSeqScroll.clientHeight : 0;
-  const bleed = parseInt(glowCanvas.dataset.bleed || "0", 10);
-  glowCtx.clearRect(0, 0, cssWidth + bleed * 2, cssHeight + bleed * 2);
-  if (lightingScheme !== 'aura' || !lightingEnabled || opacity <= 0.001) return;
-
-  // Glow parameters tuned to match the original 0 0 26px 6px box-shadow
-  const baseBlur = 26;
-  const baseSpread = 6;
-  const baseAlpha = 0.32;
-
-  pads.forEach((row, r) => {
-    row.forEach((pad, c) => {
-      if (!pad || !pad.classList.contains("active")) return;
-      const rect = glowPadRects[r * STEPS + c];
-      if (!rect) return;
-      const ratio = rect.layerRatio;
-      const blur = baseBlur * ratio;
-      const spread = baseSpread * ratio;
-      const alpha = baseAlpha * ratio * opacity;
-      // 出血边距偏移：rect 坐标相对音序器，画布原点在 -bleed
-      const ox = rect.x + bleed;
-      const oy = rect.y + bleed;
-
-      glowCtx.save();
-      // Outer soft halo
-      glowCtx.shadowColor = `rgba(255, 255, 255, ${alpha})`;
-      glowCtx.shadowBlur = blur;
-      glowCtx.fillStyle = "rgba(255, 255, 255, 0)";
-      drawRoundedRect(
-        glowCtx,
-        ox - spread,
-        oy - spread,
-        rect.w + spread * 2,
-        rect.h + spread * 2,
-        6 + spread
-      );
-      glowCtx.fill();
-
-      // Brighter inner core
-      glowCtx.shadowColor = `rgba(255, 255, 255, ${alpha * 0.6})`;
-      glowCtx.shadowBlur = blur * 0.4;
-      glowCtx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.25})`;
-      drawRoundedRect(glowCtx, ox, oy, rect.w, rect.h, 6);
-      glowCtx.fill();
-      glowCtx.restore();
-    });
-  });
+// 光晕跟随鼓垫的本地边框。只对已有标记做透明度动画，避免缩放和滚动时重算坐标。
+const accentAnimations = new Set();
+function stopAccentGlow() {
+  for (const effect of accentAnimations) effect.cancel();
+  accentAnimations.clear();
 }
 
 function animateAccentGlow(duration) {
-  if (!glowCanvas || !glowCtx) return;
-  accentGlowActive = true;
-  const start = performance.now();
-  if (glowRaf) cancelAnimationFrame(glowRaf);
-
-  function frame(now) {
-    const elapsed = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-    // Fast-in, slow-peak, fast-out envelope
-    const opacity = Math.sin(progress * Math.PI);
-    drawAccentGlow(opacity);
-    if (progress < 1) {
-      glowRaf = requestAnimationFrame(frame);
-    } else {
-      accentGlowActive = false;
-      drawAccentGlow(0);
-    }
+  if (document.documentElement.dataset.theme === "real") return;
+  stopAccentGlow();
+  const markers = sequencer.querySelectorAll(".pad.active .pad-layer-marker");
+  for (const marker of markers) {
+    if (!marker.animate) continue;
+    const effect = marker.animate([{opacity:0},{opacity:1},{opacity:0}], {
+      duration, easing:"ease-in-out"
+    });
+    accentAnimations.add(effect);
+    effect.onfinish = () => accentAnimations.delete(effect);
   }
-  glowRaf = requestAnimationFrame(frame);
-}
-
-function stopAccentGlow() {
-  accentGlowActive = false;
-  if (glowRaf) {
-    cancelAnimationFrame(glowRaf);
-    glowRaf = null;
-  }
-  drawAccentGlow(0);
 }
 
 // 当前音序滚动容器（合并时间线横向滚动），重建网格时更新
@@ -2005,8 +2938,7 @@ let dpSeqScroll = null;
 function buildSequencer(colCount = STEPS) {
   // 结构：固定通道名列 + 可滚动网格列（合并时间线下横向滚动时，
   // 通道名固定不动，pad 在通道名右侧立即被滚动区裁剪，不与通道名重叠）
-  const canvas = document.getElementById("glowCanvas");
-  if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+  stopAccentGlow();
   sequencer.innerHTML = "";
   pads = [];
   trackLabels = [];
@@ -2023,12 +2955,12 @@ function buildSequencer(colCount = STEPS) {
     gridEl.style.gridTemplateColumns = "";
   }
   scrollEl.appendChild(gridEl);
-  if (canvas) scrollEl.appendChild(canvas);
   sequencer.append(labelsEl, scrollEl);
   dpSeqScroll = scrollEl;
   // 合并时间线：seq-scroll 横向滚动时同步底部圆点行（scroll 事件不冒泡，须挂在真实滚动元素上）
   scrollEl.addEventListener("scroll", () => {
     if (mergedTimeline && dpDotsScroll) dpDotsScroll.scrollLeft = scrollEl.scrollLeft;
+    scheduleRevealPositionRefresh();
   });
 
   instruments.forEach((name, rowIdx) => {
@@ -2038,10 +2970,13 @@ function buildSequencer(colCount = STEPS) {
     label.type = "button";
     label.textContent = channelDisplayName(channel);
     label.dataset.row = rowIdx;
+    label.dataset.number = String(rowIdx+1).padStart(2,"0");
+    label.classList.toggle("dial-track", rowIdx === dialTrack);
     label.setAttribute("aria-haspopup", "listbox");
     label.setAttribute("aria-expanded", "false");
     label.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (document.documentElement.dataset.theme === "real") selectDialTrack(rowIdx);
       openChannelMorph(label, rowIdx);
     });
     labelsEl.appendChild(label);
@@ -2060,40 +2995,38 @@ function buildSequencer(colCount = STEPS) {
       marker.setAttribute("aria-hidden", "true");
       pad.appendChild(marker);
 
-      const hoverGlow = document.createElement("span");
-      hoverGlow.className = "pad-hover-glow";
-      hoverGlow.setAttribute("aria-hidden", "true");
-      pad.appendChild(hoverGlow);
-
       pad.addEventListener("click", () => {
+        if (dpPadModeActive || metro.active) return;
+        if (document.documentElement.dataset.theme === "real" && rowIdx !== dialTrack) selectDialTrack(rowIdx);
+        const bank = mergedTimeline ? Math.floor(col / STEPS) : currentBank;
+        const c = mergedTimeline ? col % STEPS : col;
+        const max = getMaxLayer(rowIdx, bank);
+        const previous = layerAt(bank, rowIdx, c);
+        const layer = previous >= max ? 0 : previous + 1;
+        editLayer(bank, rowIdx, c, layer);
+        updatePadVisuals(pad, layer, max);
+        schedulePadRefresh();
+        autoSaveCustomRhythm();
+        dpEnsureTimelineSize();
+        if (!layer) return;
+        const state = bankStates, slot = editingSlot, kit = currentKit, view = metro.viewVersion;
+        const channel = getActiveChannel(rowIdx, bank);
         ensureAudio().then(() => {
-          // 合并时间线：col 为全局 0..63，映射到具体 bank 与列
-          const bank = mergedTimeline ? Math.floor(col / STEPS) : currentBank;
-          const c = mergedTimeline ? col % STEPS : col;
-          const currentMaxLayer = getMaxLayer(rowIdx);
-          let layer = bankStates[bank][rowIdx][c];
-          layer = layer >= currentMaxLayer ? 0 : layer + 1;
-          bankStates[bank][rowIdx][c] = layer;
-          updatePadVisuals(pad, layer, currentMaxLayer);
-          if (layer > 0) {
-            const channel = getActiveChannel(rowIdx);
-            playInstrument(instruments[rowIdx], null, layer, channel.key);
-          }
-          schedulePadRefresh();
-          autoSaveCustomRhythm();
-          dpEnsureTimelineSize(); // 合并时间线：编辑到空白区后自动补列
-        });
+          if (state !== bankStates || kit !== currentKit || view !== metro.viewVersion ||
+              slot !== editingSlot || (!mergedTimeline && currentBank !== bank) ||
+              getActiveChannel(rowIdx, bank).key !== channel.key || layerAt(bank, rowIdx, c) !== layer) return;
+          playInstrument(instruments[rowIdx], null, layer, channel.key);
+        }).catch(error => console.warn("Pad preview", error));
       });
       gridEl.appendChild(pad);
       rowPads.push(pad);
     }
     pads.push(rowPads);
   });
-  initGlowCanvas();
 }
 
 function updateTrackLabels() {
-  document.querySelectorAll(".track-label").forEach((el) => {
+  document.querySelectorAll(".track-label[data-row]").forEach((el) => {
     const rowIdx = parseInt(el.dataset.row, 10);
     if (Number.isNaN(rowIdx)) return;
     const channel = getActiveChannel(rowIdx);
@@ -2104,9 +3037,12 @@ function updateTrackLabels() {
 let activeChannelMorph = null;
 
 function openChannelMorph(labelEl, rowIdx) {
+  openChoiceMorph(labelEl, getAllChannelsForKit(kits[currentKit]),
+    getActiveChannel(rowIdx).key, key => selectChannel(rowIdx, key));
+}
+
+function openChoiceMorph(labelEl, channels, currentKey, choose) {
   closeChannelMorph();
-  const kit = kits[currentKit];
-  const channels = getAllChannelsForKit(kit);
   if (channels.length < 2) return;
 
   const rect = labelEl.getBoundingClientRect();
@@ -2119,7 +3055,7 @@ function openChannelMorph(labelEl, rowIdx) {
   const fixedTop = rect.top + vvTop;
   const fixedBottom = rect.bottom + vvTop;
 
-  const currentKey = getActiveChannel(rowIdx).key;
+
   const menuWidth = 140;
   const menuHeight = channels.length * 32 + 8;
   const targetWidth = Math.max(menuWidth, rect.width);
@@ -2138,7 +3074,7 @@ function openChannelMorph(labelEl, rowIdx) {
   morph.style.width = `${rect.width}px`;
   morph.style.height = `${rect.height}px`;
   morph.style.borderRadius = "4px";
-  morph.dataset.row = rowIdx;
+  morph.trigger = labelEl;
   morph.dataset.originWidth = `${rect.width}px`;
   morph.dataset.originHeight = `${rect.height}px`;
   morph.dataset.originTop = `${fixedTop}px`;
@@ -2149,7 +3085,7 @@ function openChannelMorph(labelEl, rowIdx) {
 
   const labelClone = document.createElement("div");
   labelClone.className = "morph-label";
-  labelClone.textContent = channelDisplayName(getActiveChannel(rowIdx));
+  labelClone.textContent = labelEl.textContent;
   morph.appendChild(labelClone);
 
   const menu = document.createElement("div");
@@ -2158,6 +3094,7 @@ function openChannelMorph(labelEl, rowIdx) {
   channels.forEach((channel) => {
     const option = document.createElement("div");
     option.className = "morph-option";
+    option.tabIndex = -1;
     option.setAttribute("role", "option");
     option.setAttribute("aria-selected", String(channel.key === currentKey));
     option.textContent = channelDisplayName(channel);
@@ -2168,7 +3105,7 @@ function openChannelMorph(labelEl, rowIdx) {
       labelEl.textContent = newLabel;
       const morphLabel = morph.querySelector(".morph-label");
       if (morphLabel) morphLabel.textContent = newLabel;
-      selectChannel(rowIdx, channel.key);
+      choose(channel.key);
       closeChannelMorph();
     });
     menu.appendChild(option);
@@ -2185,6 +3122,7 @@ function openChannelMorph(labelEl, rowIdx) {
     void morph.offsetWidth;
     void morph.offsetHeight;
     requestAnimationFrame(() => {
+      if (activeChannelMorph !== morph) return;
       morph.setAttribute("data-open", "true");
       morph.style.width = morph.dataset.targetWidth;
       morph.style.height = morph.dataset.targetHeight;
@@ -2210,8 +3148,9 @@ function openChannelMorph(labelEl, rowIdx) {
 function closeChannelMorph() {
   if (!activeChannelMorph) return;
   const morph = activeChannelMorph;
-  const rowIdx = morph.dataset.row;
-  const labelEl = document.querySelector(`.track-label[data-row="${rowIdx}"]`);
+  const labelEl = morph.trigger;
+  activeChannelMorph = null;
+  document.removeEventListener('click', outsideMorphClick);
   if (labelEl) labelEl.setAttribute("aria-expanded", "false");
 
   morph.removeAttribute("data-open");
@@ -2222,7 +3161,6 @@ function closeChannelMorph() {
 
   setTimeout(() => {
     morph.remove();
-    if (activeChannelMorph === morph) activeChannelMorph = null;
     if (lightingScheme === "aura") {
       refreshRevealEls();
       scheduleRevealUpdate();
@@ -2240,41 +3178,60 @@ function outsideMorphClick(e) {
 }
 
 function morphKeydown(e) {
-  if (e.key === "Escape") {
-    e.preventDefault();
+  const menu = activeChannelMorph;
+  if (!menu) return;
+  if (e.key === "Tab") {
     closeChannelMorph();
+    return;
   }
+  if (!["Escape", "ArrowDown", "ArrowUp", "Enter", "Home", "End"].includes(e.key)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.key === "Escape") {
+    menu.trigger.focus({preventScroll:true});
+    closeChannelMorph();
+    return;
+  }
+  const options = [...menu.querySelectorAll(".morph-option")];
+  let index = options.indexOf(document.activeElement);
+  if (index < 0) index = Math.max(0, options.findIndex(el => el.getAttribute("aria-selected") === "true"));
+  if (e.key === "Enter") {
+    menu.trigger.focus({preventScroll:true});
+    options[index].click();
+    return;
+  }
+  if (e.key === "Home") index = 0;
+  else if (e.key === "End") index = options.length - 1;
+  else index = (index + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length;
+  options[index].focus({preventScroll:true});
 }
 
 async function selectChannel(rowIdx, channelKey) {
-  if (!kitChannelAssignments[currentKit]) kitChannelAssignments[currentKit] = {};
-  if (!kitChannelAssignments[currentKit][currentBank]) kitChannelAssignments[currentKit][currentBank] = {};
-  kitChannelAssignments[currentKit][currentBank][rowIdx] = channelKey;
-
-  const channel = getActiveChannel(rowIdx);
-
-  // Update label immediately on selection, without waiting for audio load
-  // or the morph menu to close.
-  const label = trackLabels[rowIdx];
-  if (label) label.textContent = channelDisplayName(channel);
-
-  await ensureAudio();
-  await loadChannelBuffers(channel);
-
-  const newMaxLayer = Math.max(1, Array.isArray(channel.samples) ? channel.samples.length : 1);
-
-  // 截断当前所有 bank 中该行的层数，避免超出新通道最大层
-  for (let bank = 0; bank < bankStates.length; bank++) {
-    bankStates[bank][rowIdx] = bankStates[bank][rowIdx].map((layer) =>
-      layer > 0 ? Math.min(layer, newMaxLayer) : 0
-    );
+  const kit = currentKit;
+  if (getActiveChannel(rowIdx).key === channelKey) return;
+  if (dpPadModeActive) {
+    (dpChannelsByKit[kit] ??= {})[rowIdx] = channelKey;
+    dpRefreshPads();
+  } else {
+    const bank = currentBank;
+    const assignment = kitChannelAssignments[kit] ??= {};
+    (assignment[bank] ??= {})[rowIdx] = channelKey;
+    const max = getMaxLayer(rowIdx, bank);
+    const clampLayer = layer => Math.max(0, Math.min(layer, max));
+    bankStates[bank][rowIdx] = bankStates[bank][rowIdx].map(clampLayer);
+    for (const slot of sequence) {
+      if (slot?.bank !== bank || !slot.changes) continue;
+      for (const key of Object.keys(slot.changes)) {
+        if (Math.floor(key / STEPS) === rowIdx) slot.changes[key] = clampLayer(slot.changes[key]);
+      }
+    }
+    syncDomToBank();
+    buildTrackVolumes();
+    autoSaveCustomRhythm();
   }
-
-  syncDomToBank();
-  buildTrackVolumes();
-  updateVisualization();
-  refreshSelectedCenters();
-  scheduleRevealUpdate();
+  const channel = getActiveChannel(rowIdx);
+  await ensureAudio();
+  if (currentKit === kit) await loadChannelBuffers(channel);
 }
 
 function buildTrackVolumes() {
@@ -2397,6 +3354,7 @@ function updateVolTrack(track, val) {
 
 function setTrackVolume(i, val) {
   trackVolumes[i] = Math.max(0, Math.min(1, val));
+  if (i === dialTrack) updateDial("gainDial", Math.round(trackVolumes[i] * 100));
   const track = document.querySelector(`.vol-track[data-index="${i}"]`);
   if (track) updateVolTrack(track, trackVolumes[i]);
 }
@@ -2416,14 +3374,24 @@ function _effectiveZoom(el) {
   return z || 1;
 }
 
+function pointerRectScale(track) {
+  // Chromium includes CSS zoom in its rect. Some WebKit versions return
+  // layout pixels instead. Compare the whole panel to avoid rounding a thumb.
+  const zoom = _effectiveZoom(track);
+  const measured = appEl.getBoundingClientRect().width / appEl.offsetWidth;
+  return Math.abs(measured - zoom) <= Math.abs(measured - 1) ? 1 : zoom;
+}
+
 function volRatioFromEvent(track, e) {
   const rect = track.getBoundingClientRect();
   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  return (clientX / _effectiveZoom(track) - rect.left) / rect.width;
+  const scale = pointerRectScale(track);
+  return (clientX / scale - rect.left) / rect.width;
 }
 
 function startVolDrag(e) {
   const track = e.currentTarget;
+  if (document.documentElement.dataset.theme === "real") selectDialTrack(Number(track.dataset.index));
   draggedVol = track;
   track.classList.add("dragging");
   const ratio = volRatioFromEvent(track, e);
@@ -2439,11 +3407,13 @@ window.addEventListener("mousemove", (e) => {
   setTrackVolume(parseInt(draggedVol.dataset.index, 10), ratio);
 });
 
-window.addEventListener("mouseup", () => {
-  if (draggedVol) draggedVol.classList.remove("dragging");
+function endVolHighlight() {
+  if (!draggedVol) return;
+  draggedVol.classList.remove("dragging");
   draggedVol = null;
   if (lightingTier === "reduced") refreshSelectedCenters();
-});
+}
+window.addEventListener("mouseup", endVolHighlight);
 
 window.addEventListener(
   "touchmove",
@@ -2455,11 +3425,8 @@ window.addEventListener(
   { passive: false }
 );
 
-window.addEventListener("touchend", () => {
-  if (draggedVol) draggedVol.classList.remove("dragging");
-  draggedVol = null;
-  if (lightingTier === "reduced") refreshSelectedCenters();
-});
+window.addEventListener("touchend", endVolHighlight);
+window.addEventListener("touchcancel", endVolHighlight);
 
 function updatePlayhead(step) {
   // 打击模式与音序完全独立：不驱动音序播放头，只刷新 pad 发声小圆点
@@ -2468,21 +3435,21 @@ function updatePlayhead(step) {
     dpUpdateBeatNumbers(step);
     return;
   }
-  // 显示区左缘已与第一列 pad 对齐；列间距 6px，列数取当前网格实际值
-  // （合并时间线下为 64，旧版硬编码 16 会导致播放头越出显示区）
-  const cols = dpGridCols();
-  playheadBar.style.width = `calc((100% - ${(cols - 1) * 6}px) / ${cols})`;
-  playheadBar.style.left = `calc(${step} * ((100% - ${(cols - 1) * 6}px) / ${cols} + 6px))`;
+  // 音序模式由底部拍号显示进度，隐藏的播放头无需逐步写入布局属性。
 }
 
 let prevStep = -1;
 
-	function highlightStep(step) {
-	  // 进度改用底部小圆点表示，不再给整列 pad 加描边；
-	  // 合并时间线下保持横向自动跟随
-	  prevStep = step;
-	  if (mergedTimeline) dpScrollStepIntoView(step);
-	}
+function highlightStep(step) {
+  if (document.documentElement.dataset.theme === "real" && !dpPadModeActive) {
+    for (const row of pads) {
+      row[prevStep]?.classList.remove("current");
+      if (isPlaying) row[step]?.classList.add("current");
+    }
+  }
+  prevStep = step;
+  if (mergedTimeline) dpScrollStepIntoView(step);
+}
 
 function getBeatConfig() {
   const { top, bottom } = timeSignature;
@@ -2507,6 +3474,7 @@ function getBeatConfig() {
 
 function buildBeatMarkers() {
   beatMarkers.innerHTML = "";
+  activeMergedMarker = null;
   beatMarkerEls = [];
 
   // 合并时间线：底部圆点行与上方音序列对齐（前置 80px 槽位 + 可横向滚动的圆点区 + 末尾 80px 槽位）。
@@ -2606,6 +3574,7 @@ function buildBeatMarkers() {
       span.className = "beat-marker beat-dot";
     }
     span.dataset.step = step;
+    span.dataset.number = step + 1;
     span.style.gridColumn = step + 2;
     beatMarkers.appendChild(span);
     beatMarkerEls.push(span);
@@ -2658,15 +3627,31 @@ function setupTimeSignature() {
   });
 }
 
+// One listener also handles interrupted animations. Repeated beats must not accumulate
+// listeners on hidden markers or when a theme disables the animation.
+function clearBeatLeave(event) {
+  if (event.animationName === "beat-leave" || event.animationName === "beat-leave-no-glow") {
+    event.target.classList.remove(event.animationName);
+  }
+}
+beatMarkers.addEventListener("animationend", clearBeatLeave);
+beatMarkers.addEventListener("animationcancel", clearBeatLeave);
+
 function updateBeatMarkers(step) {
-  // 合并时间线：当前步圆点亮起（白色），起点保持绿色、终点保持黄色
+  if (dpPadModeActive) return;
+  // 起止点由 buildBeatMarkers / dpApplyMarkerClasses 在编辑时同步。
   if (mergedTimeline) {
-    beatMarkerEls.forEach((marker) => {
-      const s = parseInt(marker.dataset.step, 10);
-      marker.classList.toggle("active", s === step);
-      marker.classList.toggle("start-marker", s === dpStartMarker);
-      marker.classList.toggle("loop-marker", s === dpLoopMarker);
-    });
+    const next = beatMarkerEls[step];
+    if (activeMergedMarker !== next) {
+      activeMergedMarker?.classList.remove("active");
+      next?.classList.add("active");
+      activeMergedMarker = next;
+    }
+    return;
+  }
+  // A printed step strip has one moving lamp, without the accent animation.
+  if (document.documentElement.dataset.theme === "real" || reducedMotion) {
+    beatMarkerEls.forEach((marker, i) => marker.classList.toggle("active", i === step));
     return;
   }
   // 底部标记同时作为 Accent 编辑器。
@@ -2680,21 +3665,14 @@ function updateBeatMarkers(step) {
       const isPostActive = offset >= 0 && offset <= 1;
       const shouldActive = isPreActive || isPostActive;
 
+      if (shouldActive === marker.classList.contains("active")) return;
       if (shouldActive) {
         marker.classList.add("active");
         marker.classList.remove("beat-leave", "beat-leave-no-glow");
-      } else if (marker.classList.contains("active")) {
+      } else {
         marker.classList.remove("active");
-        marker.classList.remove("beat-leave", "beat-leave-no-glow");
-        const leaveClass = lightingEnabled ? "beat-leave" : "beat-leave-no-glow";
+        const leaveClass = !pointerCoarse && lightingScheme === "aura" ? "beat-leave" : "beat-leave-no-glow";
         marker.classList.add(leaveClass);
-        const onEnd = (e) => {
-          if (e.animationName === leaveClass) {
-            marker.classList.remove(leaveClass);
-            marker.removeEventListener("animationend", onEnd);
-          }
-        };
-        marker.addEventListener("animationend", onEnd);
       }
     } else {
       marker.classList.toggle("active", markerStep === step);
@@ -2702,40 +3680,14 @@ function updateBeatMarkers(step) {
   });
 }
 
-function pulseMotion() {
-  if (lightingScheme !== 'aura' || !lightingEnabled) return;
-  // Mobile devices skip the motion-layer pulse to avoid frame drops.
-  if (pointerCoarse || lightingTier === "minimal") return;
-  motionLayer.classList.add("on");
-  setTimeout(() => motionLayer.classList.remove("on"), 90);
-}
-
 function triggerAccentPadHit(step) {
+  if (pointerCoarse || dpPadModeActive || reducedMotion || document.hidden) return;
   if (mergedTimeline) return; // 合并时间线下不启用重音爆发动画
   if (lightingScheme !== 'aura' || !lightingEnabled) return;
   if (!accentSteps.includes(step)) return;
   const duration = (0.5 * 60000) / bpm;
 
-  // Fast path: only need to know whether any non-empty pad exists in the grid.
-  let hasAny = false;
-  for (let r = 0; r < pads.length; r++) {
-    const rowState = bankStates[currentBank][r];
-    for (let c = 0; c < rowState.length; c++) {
-      if (pads[r][c] && rowState[c] > 0) {
-        hasAny = true;
-        break;
-      }
-    }
-    if (hasAny) break;
-  }
-  if (!hasAny) return;
-
-  // Mobile keeps only static highlights; skip the dynamic accent flash to avoid frame drops.
-  if (!pointerCoarse) {
-    animateAccentGlow(duration);
-    refreshSelectedCenters();
-    scheduleRevealUpdate();
-  }
+  animateAccentGlow(duration);
 }
 
 // 打击模式播放头循环长度：取所有已录 loop 层的最大跨度（至少一个小节 = STEPS）。
@@ -2743,15 +3695,51 @@ function triggerAccentPadHit(step) {
 function dpPlayheadLoopLength() {
   // locked 且尚未录入任何层：播放头空跑本层预设长度网格（配合数拍）
   if (dpLoopMode === "locked" && dpLoopLayers.length === 0) return dpFixedLen();
-  let len = STEPS;
-  dpLoopLayers.forEach((l) => {
-    const end = (l.offset || 0) + Math.max(1, Math.floor(l.length) || 0);
-    if (end > len) len = end;
-  });
-  return len;
+  return Math.max(STEPS, dpLayersLength(dpLoopLayers));
 }
 
-function advanceStep() {
+function stopSource(src) {
+  try { src.stop(); } catch (e) {}
+  try { src.disconnect(); } catch (e) {}
+  activeSources.delete(src);
+}
+
+function dpResetPlayhead() {
+  dpLastNote = null;
+  dpNextTick = 0;
+  if (dpLoopRecording) dpLoopRecordStartTick = dpLoopRecordStartStep;
+  if (dpPlayArrangement) buildDpArrangement();
+  currentStep = dpPlayArrangement ? 0 : dpPlayheadLoopLength() - 1;
+}
+
+// 恢复/重头播放不退出打击录制，也不触碰音序的 Bank 和游标。
+function dpRestartPlayback(resume = null) {
+  if (schedulerTimer) clearTimeout(schedulerTimer);
+  if (drawRaf) cancelAnimationFrame(drawRaf);
+  activeSources.forEach(stopSource);
+  notesInQueue.length = 0;
+  visualizer.clear();
+  dpResetPlayhead();
+  prevStep = lastDrawnStep = -1;
+  nextNoteTime = audioCtx.currentTime - 15 / bpm + 0.05;
+  // 编辑接龙后，尽量在原槽的下一步继续。该槽已删除时从接替它的槽头开始。
+  if (resume && dpPlayArrangement && dpArrOrder.length) {
+    const index = dpArrOrder.findIndex(seg => dpSeq[seg.slotIdx] === resume.slotRef);
+    dpArrSeg = index < 0 ? resume.slot % dpArrOrder.length : index;
+    const seg = dpArrOrder[dpArrSeg];
+    const repeat = index < 0 ? 0 : Math.min(resume.repeat, seg.repeat - 1);
+    const pos = index < 0 ? 0 : resume.pos % seg.steps;
+    dpArrSegStep = pos - 1;
+    dpArrRepLeft = seg.repeat - repeat;
+    dpArrGlobalStep = dpArrOrder.slice(0, dpArrSeg).reduce((n, s) => n + s.steps * s.repeat, 0)
+      + repeat * seg.steps + pos - 1;
+    nextNoteTime = Math.max(audioCtx.currentTime + 0.005, resume.time) - 15 / bpm;
+  }
+  scheduler();
+  drawLoop();
+}
+
+function advanceStep(scheduling = false) {
   const secondsPerBeat = 60.0 / bpm;
   nextNoteTime += 0.25 * secondsPerBeat; // 16th note = 1/4 beat
   // 打击模式：与音序完全隔离，播放头按已录 loop 的完整长度循环，
@@ -2769,7 +3757,6 @@ function advanceStep() {
             dpArrRepLeft = dpArrOrder[dpArrSeg].repeat;
           }
           dpArrSegStep = 0;
-          dpUpdateSeqSlotHighlight();
         }
       }
       dpArrGlobalStep = (dpArrGlobalStep + 1) % (dpArrTotal || 1);
@@ -2803,46 +3790,81 @@ function advanceStep() {
         const slot = playOrder[playSlotIdx];
         slotRepeatLeft = slot.repeat;
         slotPrimed = true; // 新槽第一遍开始
-        setBank(slot.bank);
-        updateSeqSlotHighlight();
       }
+      if (!scheduling) presentSongBar(playOrder[playSlotIdx], slotRepeatLeft);
     }
   }
 }
 
+function presentSongBar(entry, left) {
+  soundingBar = {entry, left};
+  setBank(entry.bank, sequence[entry.slotIdx] ?? null);
+  updateSeqSlotHighlight();
+}
+
 function scheduleAudioStep(step, time) {
-  notesInQueue.push({ step, time });
-  dpStepEpoch = time; // 打击模式：记录当前（最后调度）step 的精确触发时间，用于实时量化
-  playStep(step, time);
+  const note = { step, time };
+  const hits = playStep(step, time);
+  if (dpPadModeActive) {
+    note.tick = dpNextTick++;
+    if (dpPlayArrangement && dpArrOrder[dpArrSeg]) {
+      const seg = dpArrOrder[dpArrSeg];
+      note.slot = seg.slotIdx;
+      note.slotRef = dpSeq[seg.slotIdx];
+      note.repeat = seg.repeat - dpArrRepLeft;
+      note.pos = dpArrSegStep;
+    }
+    note.hits = hits || [];
+  } else if (seqPlayArrangement && !mergedTimeline && step === 0) {
+    note.songEntry = playOrder[playSlotIdx];
+    note.left = slotRepeatLeft;
+  }
+  notesInQueue.push(note);
 }
 
 function scheduler() {
   if (!isPlaying || !audioCtx) return;
+  if (metro.active) {
+    scheduleMetro();
+    schedulerTimer = setTimeout(scheduler, SCHEDULER_INTERVAL);
+    return;
+  }
   while (nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_TIME) {
     // 如果主线程被长时间抢占导致 nextNoteTime 已过期，跳过过期时间继续调度，
     // 避免一次性触发多个延迟 note 或完全丢失后续 step。
-    if (nextNoteTime < audioCtx.currentTime) {
-      nextNoteTime = audioCtx.currentTime + 0.05;
+    // advanceStep 会先加一步。首次起播时 nextNoteTime 本来就是第 0 步的前一步。
+    if (nextNoteTime + 15 / bpm < audioCtx.currentTime) {
+      nextNoteTime = audioCtx.currentTime + 0.05 - 15 / bpm;
     }
-    advanceStep();
+    advanceStep(true);
     scheduleAudioStep(currentStep, nextNoteTime);
   }
   schedulerTimer = setTimeout(scheduler, SCHEDULER_INTERVAL);
 }
 
-function drawLoop() {
+function drawLoop(frameTime) {
   if (!isPlaying || !audioCtx) return;
+  if (pointerCoarse && frameTime !== undefined) recordFramePerformance(frameTime);
+  if (metro.active) {
+    drawMetro();
+    drawRaf = requestAnimationFrame(drawLoop);
+    return;
+  }
   const now = audioCtx.currentTime;
   while (notesInQueue.length > 0 && notesInQueue[0].time <= now) {
-    lastDrawnStep = notesInQueue.shift().step;
+    const note = notesInQueue.shift();
+    if (dpPadModeActive) dpLastNote = note;
+    else if (note.songEntry && seqPlayArrangement && playOrder.includes(note.songEntry)) {
+      presentSongBar(note.songEntry, note.left);
+    }
+    lastDrawnStep = note.step;
   }
   if (lastDrawnStep !== prevStep) {
     highlightStep(lastDrawnStep);
     updatePlayhead(lastDrawnStep);
-    updateVisualization();
+    if (dpPadModeActive && dpPlayArrangement) dpUpdateSeqSlotHighlight(dpLastNote?.slot);
     updateBeatMarkers(lastDrawnStep);
     triggerAccentPadHit((lastDrawnStep + 1) % STEPS);
-    pulseMotion();
     // locked 录第一遍：可闻步落在整拍时闪一下拍子点
     if (dpPadModeActive && dpLoopMode === "locked" && dpLoopRecording && dpLoopLayers.length === 0 && lastDrawnStep % 4 === 0) {
       dpPulseBeatDot(lastDrawnStep === 0);
@@ -2852,25 +3874,37 @@ function drawLoop() {
   drawRaf = requestAnimationFrame(drawLoop);
 }
 
+let transportVersion = 0;
 async function start() {
-  if (isPlaying || isLoadingAudio) return;
+  if (isPlaying || (isLoadingAudio && !dpPadModeActive)) return;
   // 打击模式与音序完全隔离：free 尚无任何 loop 时，不发出音序节奏——提示先录制。
   // locked 允许无层启动（空跑固定网格 + 数拍，供边听边 punch）。
   if (dpPadModeActive && !dpPlayArrangement && dpLoopMode === "free" && dpLoopLayers.length === 0 && !dpLoopRecording) {
     dpShowHint(t("playNeedLoop"));
     return;
   }
-  await ensureAudio();
-  if (isPlaying || isLoadingAudio) return;
+  const requestedView = metro.viewVersion;
+  const request = ++transportVersion;
+  try {
+    await ensureAudio();
+    if (request !== transportVersion || requestedView !== metro.viewVersion) return;
+    if (dpPadModeActive) await dpLoadLoopChannels();
+  } catch (error) {
+    if (request !== transportVersion || requestedView !== metro.viewVersion) return;
+    if (!dpPadModeActive) throw error;
+    stop();
+    dpShowHint(t("offlineAudioMissing"));
+    return;
+  }
+  if (request !== transportVersion || requestedView !== metro.viewVersion || isPlaying || isLoadingAudio) return;
+  if (!metro.active && !dpPadModeActive && !Object.keys(sampleBuffers).length) return;
   isPlaying = true;
+  if (metro.active) resetMetro();
   playBtn.classList.add("playing");
   if (typeof dpArrangePlayBtnEl !== "undefined" && dpArrangePlayBtnEl) dpArrangePlayBtnEl.classList.toggle("playing", dpPadModeActive ? dpPlayArrangement : seqPlayArrangement);
   appEl.classList.add("is-playing");
   dpRefreshBeatNumbers();
-  playheadBar.classList.add("on");
-  displayStage.classList.remove("is-idle");
-  wakeSpectrum();
-  dpPerfStart = null; // 播放开始后打击量化改由音序网格时间轴驱动
+  visualizer.wake();
   refreshSelectedCenters();
   schedulePlaySourceFade();
   scheduleRevealUpdate();
@@ -2878,12 +3912,7 @@ async function start() {
   // 合并时间线：置于终点，使首次 advanceStep 回绕到起点（绿点）
   nextNoteTime = audioCtx.currentTime - (60.0 / bpm / 4) + 0.05;
   if (dpPadModeActive) {
-    if (dpPlayArrangement) {
-      buildDpArrangement(); // 重置接龙游标（dpArrSegStep 预置为首段 steps-1，首次 advanceStep 落到 0）
-      currentStep = 0;
-    } else {
-      currentStep = dpPlayheadLoopLength() - 1; // 首次 advanceStep 回到第 0 步
-    }
+    dpResetPlayhead();
   } else if (mergedTimeline) {
     currentStep = dpLoopMarker;
   } else if (seqPlayArrangement) {
@@ -2899,6 +3928,8 @@ async function start() {
 }
 
 function stop() {
+  ++transportVersion; // 取消等待解码或解锁 AudioContext 的起播请求
+  if (metro.active) resetMetro();
   isPlaying = false;
   dpRefreshBeatNumbers();
   prevStep = -1;
@@ -2907,27 +3938,27 @@ function stop() {
   if (typeof dpArrangePlayBtnEl !== "undefined" && dpArrangePlayBtnEl) dpArrangePlayBtnEl.classList.remove("playing");
   dpPlayArrangement = false;
   seqPlayArrangement = false;
+  soundingBar = null;
   lastDpHighlightSlot = -1;
   appEl.classList.remove("is-playing");
-  playheadBar.classList.remove("on");
-  displayStage.classList.add("is-idle");
+  visualizer.clear();
   pads.forEach((row) => {
     row.forEach((pad) => pad && pad.classList.remove("current"));
   });
   // 暂停时保留底部重音点/数字的当前样式，不触发离开动画
   sequencer.classList.remove("accent-hit-active");
   stopAccentGlow();
-  if (accentHitTimer) {
-    clearTimeout(accentHitTimer);
-    accentHitTimer = null;
-  }
-  document.querySelectorAll(".pad.accent-hit").forEach((pad) => pad.classList.remove("accent-hit"));
   // 停止时清除序列槽位呼吸高亮
   lastHighlightSlot = -1;
+  updateSongPosition();
   document.querySelectorAll(".seq-slot.playing-current").forEach((el) => el.classList.remove("playing-current"));
   // 打击模式：停止时结束进行中的 loop 录制（保留已录内容），清除播放闪烁
   if (dpLoopRecording) dpStopLoopRecord();
-  dpPerfStart = null;
+  dpLastNote = null;
+  if (dpAccentMode) {
+    dpAccentMode = false;
+    dpUpdateLoopUI();
+  }
   dpPadEls.forEach((el) => el.classList.remove("sounding"));
   // 取消可能挂起的 pad 刷新，避免停止后与旧的播放状态竞争
   if (padRefreshRaf) {
@@ -2936,11 +3967,7 @@ function stop() {
     pendingPadRefresh = false;
   }
   // 立即停止所有已调度但尚未播放完毕的音频源，避免 lookahead 导致暂停延迟
-  activeSources.forEach((src) => {
-    try { src.stop(); } catch (e) {}
-    try { src.disconnect(); } catch (e) {}
-  });
-  activeSources.clear();
+  activeSources.forEach(stopSource);
   // 暂停时不重新扫描全部 active 元素，只剔除已失效的光源，防止新光源在暂停瞬间造成闪光
   pruneSelectedCenters();
   // 效果层兜底：暂停立即熄灭播放按钮光源（不走淡出），并在 1s 内屏蔽
@@ -2956,8 +3983,7 @@ function stop() {
   if (timer) clearTimeout(timer);
   timer = null;
   notesInQueue.length = 0;
-  perfFrameSamples = [];
-  perfLastFrameTime = 0;
+  resetFramePerformance();
 }
 
 playBtn.addEventListener("click", () => {
@@ -2967,30 +3993,41 @@ playBtn.addEventListener("click", () => {
 });
 
 if (restartBtn) {
-  restartBtn.addEventListener("click", async () => {
-    await ensureAudio();
-    if (schedulerTimer) clearTimeout(schedulerTimer);
-    if (drawRaf) cancelAnimationFrame(drawRaf);
-    notesInQueue.length = 0;
+  restartBtn.addEventListener("click", () => {
+    if (dpPadModeActive) {
+      if (isPlaying) dpRestartPlayback();
+      else start();
+      return;
+    }
+    if (metro.active) {
+      if (isPlaying) stop();
+      start();
+      return;
+    }
+    if (!isPlaying) { start(); return; }
     // 合并时间线：置于终点，使首次 advanceStep 回绕到起点
     if (mergedTimeline) {
       currentStep = dpLoopMarker;
-    } else if (isPlaying) {
+    } else if (seqPlayArrangement) {
       resetPlayheadSeq(); // 播放中从头播放：复位序列指针（内部会设 currentStep=STEPS-1）
       updateSeqSlotHighlight();
     } else {
-      currentStep = STEPS - 1; // 未在播放：交给 start() 里的 resetPlayheadSeq 统一处理
+      currentStep = STEPS - 1; // 主播放保留当前 Bank 或局部槽
     }
-    lastDrawnStep = -1;
-    nextNoteTime = audioCtx ? audioCtx.currentTime - (60.0 / bpm / 4) + 0.05 : 0.05;
-    if (!isPlaying) {
-      start();
-    } else {
-      triggerAccentPadHit((currentStep + 1) % STEPS);
-      scheduler();
-      drawLoop();
-    }
+    rescheduleSequence();
   });
+}
+
+function rescheduleSequence() {
+  activeSources.forEach(stopSource);
+  visualizer.clear();
+  if (schedulerTimer) clearTimeout(schedulerTimer);
+  if (drawRaf) cancelAnimationFrame(drawRaf);
+  notesInQueue.length = 0;
+  lastDrawnStep = -1;
+  nextNoteTime = audioCtx.currentTime - 15 / bpm + 0.05;
+  scheduler();
+  drawLoop();
 }
 
 function jumpToStep(step) {
@@ -3000,7 +4037,6 @@ function jumpToStep(step) {
   highlightStep(target);
   updatePlayhead(target);
   updateBeatMarkers(target);
-  updateVisualization();
   if (isPlaying) {
     if (schedulerTimer) clearTimeout(schedulerTimer);
     if (drawRaf) cancelAnimationFrame(drawRaf);
@@ -3032,17 +4068,18 @@ beatMarkers.addEventListener("click", (e) => {
 
 function clearAll() {
   bankStates = Array.from({ length: bankCount }, makeEmptyBank);
+  for (const slot of sequence) if (slot) delete slot.changes;
+  if (!dpPadModeActive) renderSeqSlots();
   accentSteps = [];
   buildBeatMarkers();
   buildPlayOrder();
   syncDomToBank();
-  updateVisualization();
   refreshSelectedCenters();
   scheduleRevealUpdate();
 }
 
 function openClearConfirm() {
-  if (!clearConfirmModal) return;
+  if (!clearConfirmModal || dpPadModeActive || metro.active) return;
   const title = clearConfirmModal.querySelector("#clearConfirmTitle");
   const text = clearConfirmModal.querySelector("p");
   if (title) title.textContent = t("clearConfirmTitle");
@@ -3177,7 +4214,9 @@ if (clearBtn) {
 
 if (confirmClearBtn) {
   confirmClearBtn.addEventListener("click", () => {
+    if (clearConfirmModal.hidden || dpPadModeActive || metro.active) return;
     clearAll();
+    autoSaveCustomRhythm();
     closeClearConfirm();
   });
 }
@@ -3226,7 +4265,8 @@ function renderRecordTimer(totalSeconds, animate = true) {
 
 function updateRecordTimer() {
   if (!isRecording) return;
-  const elapsed = Math.floor((performance.now() - recordStartTime) / 1000);
+  // Count captured audio so a suspended device cannot inflate the WAV duration.
+  const elapsed = Math.floor(recordedFrames / audioCtx.sampleRate);
   if (elapsed !== lastRecordSeconds) {
     lastRecordSeconds = elapsed;
     renderRecordTimer(elapsed);
@@ -3329,16 +4369,37 @@ function downloadRecording(blob) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  // Let the browser open the download before invalidating the object URL.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function disconnectRecorder() {
+  if (scriptProcessor) {
+    scriptProcessor.onaudioprocess = null;
+    try { masterOut.disconnect(scriptProcessor); } catch {}
+    scriptProcessor.disconnect();
+    scriptProcessor = null;
+  }
+  recordMonitor?.disconnect();
+  recordMonitor = null;
 }
 
 async function startRecording() {
-  if (isRecording) return;
+  if (isRecording || recordPending) return;
+  const request = recordPending = {};
+  recordBtn?.setAttribute("aria-busy", "true");
   try {
     await ensureAudio();
+    if (recordPending !== request) return;
   } catch (err) {
+    if (recordPending !== request) return;
     console.warn("无法启动录制：音频初始化失败", err);
     return;
+  } finally {
+    if (recordPending === request) {
+      recordPending = null;
+      recordBtn?.removeAttribute("aria-busy");
+    }
   }
   if (!audioCtx || !masterOut) {
     console.warn("无法启动录制");
@@ -3352,20 +4413,22 @@ async function startRecording() {
       if (!isRecording) return;
       const inputL = e.inputBuffer.getChannelData(0);
       recordedBuffersL.push(new Float32Array(inputL));
+      recordedFrames += inputL.length;
       const inputR = e.inputBuffer.numberOfChannels > 1 ? e.inputBuffer.getChannelData(1) : inputL;
       recordedBuffersR.push(new Float32Array(inputR));
     };
-    const silentGain = audioCtx.createGain();
-    silentGain.gain.value = 0;
+    recordMonitor = audioCtx.createGain();
+    recordMonitor.gain.value = 0;
     masterOut.connect(scriptProcessor);
-    scriptProcessor.connect(silentGain);
-    silentGain.connect(audioCtx.destination);
+    scriptProcessor.connect(recordMonitor);
+    recordMonitor.connect(audioCtx.destination);
   } catch (err) {
+    disconnectRecorder();
     console.warn("无法启动录制：处理器创建失败", err);
     return;
   }
   isRecording = true;
-  recordStartTime = performance.now();
+  recordedFrames = 0;
   lastRecordSeconds = -1;
   if (recordBtn) recordBtn.classList.add("recording");
   if (recordTimer) recordTimer.hidden = false;
@@ -3374,6 +4437,8 @@ async function startRecording() {
 }
 
 function stopRecording() {
+  recordPending = null;
+  recordBtn?.removeAttribute("aria-busy");
   if (!isRecording) return;
   isRecording = false;
   if (recordRaf) {
@@ -3383,53 +4448,46 @@ function stopRecording() {
   if (recordBtn) recordBtn.classList.remove("recording");
   if (recordTimer) recordTimer.hidden = true;
   lastRecordSeconds = -1;
-  if (scriptProcessor) {
-    scriptProcessor.onaudioprocess = null;
-    try { scriptProcessor.disconnect(); } catch {}
-    scriptProcessor = null;
-  }
+  disconnectRecorder();
   if (recordedBuffersL.length === 0) return;
   const left = concatFloat32Buffers(recordedBuffersL);
-  const right = recordedBuffersR.length > 0 ? concatFloat32Buffers(recordedBuffersR) : null;
-  const blob = typeof lamejs !== "undefined"
-    ? encodeMp3(left, right, audioCtx.sampleRate)
-    : encodeWav(left, right, audioCtx.sampleRate);
-  downloadRecording(blob);
   recordedBuffersL = [];
+  const right = recordedBuffersR.length > 0 ? concatFloat32Buffers(recordedBuffersR) : null;
   recordedBuffersR = [];
+  let blob;
+  if (typeof lamejs !== "undefined") {
+    try { blob = encodeMp3(left, right, audioCtx.sampleRate); }
+    catch (err) { console.warn("MP3 编码失败，改用 WAV 保存", err); }
+  }
+  downloadRecording(blob?.size ? blob : encodeWav(left, right, audioCtx.sampleRate));
 }
 
 if (recordBtn) {
   recordBtn.addEventListener("click", () => {
-    if (isRecording) stopRecording();
+    if (isRecording || recordPending) stopRecording();
     else startRecording().catch((err) => console.warn("录制启动失败:", err));
   });
 }
 
-window.addEventListener("keydown", (e) => {
+// Editable fields, settings and modal controls own their keyboard input.
+function blocksTransportKey(e) {
+  return e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey ||
+    e.target?.isContentEditable || e.target?.matches?.("input,textarea,select") ||
+    !fullscreenSampleManager.hidden || !dialogModal.hidden || !clearConfirmModal.hidden ||
+    !!activeChannelMorph || !!dpMenu || !!dpLoopMenuEl || !!dpEditing ||
+    (dpKeymapModal && !dpKeymapModal.hidden) || dpListeningKey >= 0;
+}
+
+window.addEventListener("keydown", e => {
+  if (blocksTransportKey(e)) return;
   if (e.code === "Space") {
-    const t = e.target;
-    // 文本输入 / 可编辑区：保留空格原义（打字、切换 checkbox 等不拦截）
-    const inText =
-      (t instanceof HTMLTextAreaElement) ||
-      (t instanceof HTMLInputElement && !/^(range|checkbox|radio|button|submit|reset|file|color)$/i.test(t.type || "text")) ||
-      (t && t.isContentEditable === true);
-    // 打开的弹窗 / 下拉菜单 / 键位捕获：不将空格当播放
-    const inOverlay =
-      !!dpMenu ||
-      (dialogModal && !dialogModal.hidden) ||
-      (dpKeymapModal && !dpKeymapModal.hidden) ||
-      dpListeningKey >= 0;
-    // 否则：空格永远为播放/暂停，并阻止默认行为以免触发聚焦按钮（如刚点击过的打击垫）
-    if (!inText && !inOverlay) {
-      e.preventDefault();
-      if (isPlaying) stop();
-      else start();
-    }
-  }
-  if (e.code === "KeyM" && !(e.target instanceof HTMLInputElement)) {
     e.preventDefault();
-    toggleMute();
+    if (e.repeat) return;
+    if (isPlaying) stop();
+    else start();
+  } else if (e.code === "KeyM") {
+    e.preventDefault();
+    if (!e.repeat) toggleMute();
   }
 });
 
@@ -3446,6 +4504,8 @@ function updatePanelToggleAria() {
   if (!panelToggle) return;
   const isCollapsed = appEl && appEl.classList.contains("collapsed");
   panelToggle.setAttribute("aria-label", isCollapsed ? t("expandSettings") : t("collapseSettings"));
+  panelToggle.title = panelToggle.getAttribute("aria-label");
+  panelToggle.setAttribute("aria-expanded", String(!isCollapsed));
 }
 
 if (panelToggle) {
@@ -3466,12 +4526,12 @@ if (panelToggle) {
     const animDuration = 700;
     let lastAnimFrame = 0;
     function animateRevealHighlights(now) {
+      if (!revealEnabled()) { panelRevealAnimation = null; return; }
       if (now - lastAnimFrame >= 33) {
         lastAnimFrame = now;
         // reduced/minimal 不需要动画期间逐帧重算，伪元素会跟随父元素移动
         if (lightingScheme === 'aura' && lightingTier === "full") {
           refreshRevealEls();
-          updateRevealHighlights();
         }
       }
       if (now - animStart < animDuration) {
@@ -3480,18 +4540,78 @@ if (panelToggle) {
         panelRevealAnimation = null;
       }
     }
-    panelRevealAnimation = requestAnimationFrame(animateRevealHighlights);
+    if (lightingTier === "full" && revealEnabled()) panelRevealAnimation = requestAnimationFrame(animateRevealHighlights);
     // 面板展开/收起动画结束后刷新元素位置缓存
     setTimeout(() => {
       refreshRevealEls();
-      resizeGlowCanvas();
-      cacheGlowPadRects();
     }, 700);
   });
 }
 
+// Keep the hardware controls in sync with presets, mute and tap tempo.
+function updateDial(id, value) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  input.value = value;
+  const fraction = (value - input.min) / (input.max - input.min);
+  input.parentElement.style.setProperty("--angle", (fraction * 280 - 140) + "deg");
+  const unit = id === "tempoDial" ? " BPM" : id === "channelDial" ? "" : "%";
+  const reading = id === "channelDial" ? String(value).padStart(2,"0") : value + unit;
+  input.setAttribute("aria-valuetext", reading);
+  input.parentElement.style.setProperty("--reading", JSON.stringify(reading));
+}
+
+function createDial(id, label, min, max, change) {
+  const dial = document.createElement("label");
+  dial.className = "hardware-dial";
+  const legend = document.createElement("span");
+  legend.textContent = label;
+  dial.append(legend);
+  const input = document.createElement("input");
+  Object.assign(input, {type:"range", id, min, max});
+  dial.append(input);
+  document.querySelector(".scene-row").append(dial);
+  input.setAttribute("aria-label", label);
+  input.addEventListener("input", () => change(input.valueAsNumber));
+  input.addEventListener("wheel", e => {
+    if (!e.deltaY || input.disabled) return;
+    e.preventDefault();
+    change(Math.max(min, Math.min(max, input.valueAsNumber - Math.sign(e.deltaY))));
+  }, {passive:false});
+  let drag;
+  input.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || drag || input.disabled) return;
+    e.preventDefault();
+    input.focus({preventScroll:true});
+    input.setPointerCapture(e.pointerId);
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, start:input.valueAsNumber};
+  });
+  input.addEventListener("pointermove", e => {
+    if (drag?.id !== e.pointerId) return;
+    const delta = (e.clientX - drag.x + drag.y - e.clientY) * (max - min) / 150;
+    const next = Math.max(min, Math.min(max, drag.start + Math.round(delta)));
+    if (next !== input.valueAsNumber) change(next);
+  });
+  input.addEventListener("lostpointercapture", () => { drag = null; });
+}
+createDial("levelDial", "LEVEL", 0, 100, n => setVolume(n / 100));
+let dialTrack = instruments.length - 1;
+function selectDialTrack(index) {
+  dialTrack = index;
+  updateDial("channelDial", index + 1);
+  updateDial("gainDial", Math.round(trackVolumes[index] * 100));
+  document.querySelectorAll(".seq-labels .track-label").forEach((label, i) => {
+    label.classList.toggle("dial-track", i === index);
+  });
+}
+createDial("channelDial", "TRACK", 1, instruments.length, n => selectDialTrack(n-1));
+createDial("gainDial", "GAIN", 0, 100, n => setTrackVolume(dialTrack, n/100));
+createDial("tempoDial", "TEMPO", 40, 220, changeTempo);
+selectDialTrack(dialTrack);
+
 function updateMasterVolUI() {
   const pct = volume * 100;
+  updateDial("levelDial", Math.round(pct));
   volumeSlider.setAttribute("aria-valuenow", Math.round(pct));
   volumeSlider.querySelector(".vol-fill").style.width = `${pct}%`;
   volumeSlider.querySelector(".vol-thumb").style.setProperty("--level", `${pct}%`);
@@ -3507,6 +4627,7 @@ function updateMasterVolUI() {
 
 function setVolume(val) {
   volume = Math.max(0, Math.min(1, val));
+  if (metro.output) metro.output.gain.value = volume;
   updateMasterVolUI();
   if (volume === 0) {
     isMuted = true;
@@ -3530,9 +4651,7 @@ function toggleMute() {
 let draggedMasterVol = false;
 
 function masterVolRatioFromEvent(e) {
-  const rect = volumeSlider.getBoundingClientRect();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  return (clientX / _effectiveZoom(volumeSlider) - rect.left) / rect.width;
+  return volRatioFromEvent(volumeSlider, e);
 }
 
 function startMasterVolDrag(e) {
@@ -3571,11 +4690,13 @@ window.addEventListener("mousemove", (e) => {
   setVolume(masterVolRatioFromEvent(e));
 });
 
-window.addEventListener("mouseup", () => {
+function endMasterHighlight() {
+  if (!draggedMasterVol) return;
   draggedMasterVol = false;
   if (volumeSlider) volumeSlider.classList.remove("dragging");
   if (lightingTier === "reduced") refreshSelectedCenters();
-});
+}
+window.addEventListener("mouseup", endMasterHighlight);
 
 window.addEventListener(
   "touchmove",
@@ -3586,11 +4707,8 @@ window.addEventListener(
   { passive: false }
 );
 
-window.addEventListener("touchend", () => {
-  draggedMasterVol = false;
-  if (volumeSlider) volumeSlider.classList.remove("dragging");
-  if (lightingTier === "reduced") refreshSelectedCenters();
-});
+window.addEventListener("touchend", endMasterHighlight);
+window.addEventListener("touchcancel", endMasterHighlight);
 
 if (volumeIconBtn) {
   volumeIconBtn.addEventListener("click", toggleMute);
@@ -3601,9 +4719,10 @@ if (volumeIconBtn) {
 const revealSelectors = pointerCoarse
   ? ".pad, .chip, .play-btn, .bank-btn, .vol-bar, .track-btn, .dp-pad, .dp-pill, .seq-slot.filled"
   : ".pad, .chip, .step-btn, .play-btn, .panel-toggle, .toggle, .bank-btn, .vol-bar, .track-btn, .morph-menu, .dp-pad, .dp-pill, .seq-slot.filled";
-let revealEls = [];
 let revealItems = []; // 缓存元素中心点，避免 mousemove 时强制重排
 let revealRaf = null;
+let revealLayoutRaf = null;
+let revealPositionTimer = null;
 let lastMouseX = -9999;
 let lastMouseY = -9999;
 // 播放按钮光源的淡入淡出系数（0..1）：播放/暂停时让相邻传输按钮的高光
@@ -3618,7 +4737,7 @@ let transportRevealBlockUntil = 0;
 
 function tickPlaySourceFade(now) {
   playSourceFadeRaf = null;
-  if (lightingScheme !== "aura" || !lightingEnabled || lightingTier !== "full") {
+  if (!revealEnabled() || lightingTier !== "full") {
     playSourceFade = playSourceFadeTarget;
     return;
   }
@@ -3641,7 +4760,7 @@ function tickPlaySourceFade(now) {
 
 function schedulePlaySourceFade() {
   playSourceFadeTarget = isPlaying ? 1 : 0;
-  if (lightingTier !== "full" || lightingScheme !== "aura" || !lightingEnabled) {
+  if (lightingTier !== "full" || !revealEnabled()) {
     playSourceFade = playSourceFadeTarget;
     return;
   }
@@ -3661,25 +4780,20 @@ const REVEAL_MOUSE_STATIONARY_MS = 120;
 let revealMouseThrottle = 0;
 let revealMouseStationaryTimeout = null;
 
-// ---------- 运行时帧率守护：full / reduced 档播放时若 sustained 掉帧则自动降级 ----------
-let perfFrameSamples = [];
-let perfLastFrameTime = 0;
-
-function shouldRecordFramePerf() {
-  if (!isPlaying || !pointerCoarse) return false;
-  return lightingTier === "full" || lightingTier === "reduced";
+// Sample the transport RAF, not pointer events or the intentionally capped canvas.
+// A long background gap or a single slow frame must not demote a healthy tablet.
+let perfLastFrameTime = null, perfFrameCount = 0, perfSlowCount = 0;
+function resetFramePerformance() {
+  perfLastFrameTime = null;
+  perfFrameCount = perfSlowCount = 0;
 }
-
 function recordFramePerformance(now) {
-  if (!shouldRecordFramePerf()) return;
-  if (perfLastFrameTime) {
-    perfFrameSamples.push(now - perfLastFrameTime);
-    if (perfFrameSamples.length >= 60) {
-      const avg = perfFrameSamples.reduce((a, b) => a + b, 0) / perfFrameSamples.length;
-      perfFrameSamples = [];
-      if (avg > 45) {
-        downgradeLightingTier();
-      }
+  if (lightingTier === "minimal" || document.hidden || reducedMotion) return;
+  if (perfLastFrameTime !== null) {
+    if (now - perfLastFrameTime > 45) perfSlowCount++;
+    if (++perfFrameCount === 60) {
+      if (perfSlowCount >= 36) downgradeLightingTier();
+      perfFrameCount = perfSlowCount = 0;
     }
   }
   perfLastFrameTime = now;
@@ -3691,50 +4805,72 @@ function downgradeLightingTier() {
   appEl.classList.remove(`tier-${lightingTier}`);
   appEl.classList.add(`tier-${nextTier}`);
   lightingTier = nextTier;
-  if (revealRaf) {
-    cancelAnimationFrame(revealRaf);
-    revealRaf = null;
-  }
   refreshRevealEls();
-  refreshSelectedCenters();
 }
 
+function revealEnabled() {
+  return lightingScheme === "aura" && lightingTier !== "minimal" && !reducedMotion &&
+    !document.hidden && document.documentElement.dataset.theme !== "real";
+}
+
+// Rebuilding a bank, a sequence and the active view can invalidate the same geometry
+// several times in one turn. Measure once after all three have finished mutating the DOM.
 function refreshRevealEls() {
-	  if (lightingScheme !== 'aura') {
-	    revealEls = [];
-	    revealItems = [];
-	    return;
-	  }
-	  // 低性能设备跳过元素位置缓存
-	  if (lightingTier === "minimal") {
-	    revealEls = [];
-	    revealItems = [];
-	    return;
-	  }
-	  const isCollapsed = appEl && appEl.classList.contains("collapsed");
+  if (!revealEnabled()) {
+    if (revealLayoutRaf) cancelAnimationFrame(revealLayoutRaf);
+    if (revealRaf) cancelAnimationFrame(revealRaf);
+    if (playSourceFadeRaf) cancelAnimationFrame(playSourceFadeRaf);
+    revealLayoutRaf = revealRaf = playSourceFadeRaf = null;
+    playSourceFade = playSourceFadeTarget;
+    for (const {el} of revealItems) {
+      el.style.removeProperty("--h-opacity");
+      el.style.removeProperty("--h-grad");
+      el.style.removeProperty("--h-edge");
+    }
+    revealItems = [];
+    selectedCenters = [];
+    return;
+  }
+  if (!revealLayoutRaf) revealLayoutRaf = requestAnimationFrame(measureRevealEls);
+}
+
+function resetVisualEffects() {
+  resetFramePerformance();
+  if (!revealEnabled()) {
+    stopAccentGlow();
+    stopPanelRevealAnimation();
+    lastMouseX = lastMouseY = -9999;
+  }
+  refreshRevealEls();
+}
+motionPreference.addEventListener("change", () => {
+  resetVisualEffects();
+  if (reducedMotion && isPlaying && lastDrawnStep >= 0) updateBeatMarkers(lastDrawnStep);
+});
+document.addEventListener("visibilitychange", resetVisualEffects);
+
+function measureRevealEls() {
+  revealLayoutRaf = null;
+  if (!revealEnabled()) return;
+  const isCollapsed = appEl && appEl.classList.contains("collapsed");
   const settingsEl = document.querySelector(".settings");
-  revealEls = Array.from(document.querySelectorAll(revealSelectors)).filter((el) => {
-    // 收起设置面板时，面板内部元素已隐藏，不应再参与 Reveal Highlight 计算
-    if (isCollapsed && settingsEl && settingsEl.contains(el)) return false;
-    return true;
-  });
+  const gridHidden = appEl.classList.contains("metro-active") || dpPadModeActive;
+  const previous = new Map(revealItems.map(item => [item.el, item]));
   let firstPad = null;
   let secondPad = null;
-  revealItems = revealEls
-    .filter((el) => {
-      // 隐藏容器（如打击模式下的音序器网格）内元素不可见，排除其参与 Reveal 计算
-      const r = el.getBoundingClientRect();
-      return r.width >= 1 && r.height >= 1;
-    })
-    .map((el) => {
+  revealItems = [];
+  document.querySelectorAll(revealSelectors).forEach((el) => {
+    if (el.hidden || (isCollapsed && settingsEl?.contains(el))) return;
+    if ((gridHidden && el.classList.contains("pad")) || (!dpPadModeActive && el.classList.contains("dp-pad"))) return;
+    // 每个元素只测量一次，避免 filter/map 连续读取造成额外布局工作。
     const rect = el.getBoundingClientRect();
-    const item = {
-      el,
-      cx: rect.left + rect.width / 2,
-      cy: rect.top + rect.height / 2,
-      width: rect.width,
-      height: rect.height,
-    };
+    if (rect.width < 1 || rect.height < 1) return;
+    const item = previous.get(el) || {el, touchPad:pointerCoarse && el.matches(".pad,.dp-pad")};
+    if (item.width !== rect.width) item.staticSources = null;
+    item.cx = rect.left + rect.width / 2;
+    item.cy = rect.top + rect.height / 2;
+    item.width = rect.width;
+    item.height = rect.height;
     if (
       (el.classList.contains("pad") || el.classList.contains("dp-pad")) &&
       (!firstPad || !secondPad)
@@ -3742,7 +4878,7 @@ function refreshRevealEls() {
       if (!firstPad) firstPad = item;
       else if (!secondPad) secondPad = item;
     }
-    return item;
+    revealItems.push(item);
   });
   if (firstPad && secondPad) {
     const spacing = Math.hypot(secondPad.cx - firstPad.cx, secondPad.cy - firstPad.cy);
@@ -3754,8 +4890,54 @@ function refreshRevealEls() {
   refreshSelectedCenters();
 }
 
+// 滚动和触屏布局编辑结束后更新坐标缓存；合并连续事件，避免每次 scroll 都测量整页。
+function scheduleRevealPositionRefresh() {
+  if (!revealEnabled()) return;
+  if (revealPositionTimer) clearTimeout(revealPositionTimer);
+  // 自动横滚期间相邻鼓垫的相对位置不变，等滚动结束再重测坐标。
+  revealPositionTimer = setTimeout(() => {
+    revealPositionTimer = null;
+    if (lightingScheme === 'aura' && lightingTier !== 'minimal') refreshRevealEls();
+  }, pointerCoarse && mergedTimeline && isPlaying ? 380 : 80);
+}
+
+// 相同值不重复写 inline style；渐变字符串很长，重复写入会触发不必要的样式失效。
+function setRevealPaint(item, opacity, gradient) {
+  const nextOpacity = String(opacity);
+  if (item.hOpacity !== nextOpacity) {
+    item.el.style.setProperty("--h-opacity", nextOpacity);
+    item.hOpacity = nextOpacity;
+  }
+  if (gradient != null && item.hGrad !== gradient) {
+    item.el.style.setProperty("--h-grad", gradient);
+    item.hGrad = gradient;
+  }
+}
+
+// Sample the same directional falloff on four edges. Plain border colors avoid
+// creating two intersecting masks per pad on touch GPUs.
+function paintTouchPad(item, sources, cap) {
+  let top=0, right=0, bottom=0, left=0;
+  if (sources) for (const center of sources) {
+    const x=center.cx-item.cx, y=center.cy-item.cy;
+    const distance=Math.hypot(x,y);
+    const weight=center.layerRatio*(center.isSmallBtn ? .5 : 1)-distance/cap;
+    if (weight<=0 || !distance) continue;
+    const horizontal=weight*(x/distance)**3, vertical=weight*(y/distance)**3;
+    left=Math.max(left,-horizontal); right=Math.max(right,horizontal);
+    top=Math.max(top,-vertical); bottom=Math.max(bottom,vertical);
+  }
+  const peak=Math.min(1,Math.max(top,right,bottom,left));
+  const edge=peak<.08 ? "" : [top,right,bottom,left].map(value =>
+    "rgba(255,255,255,"+Math.min(.9,value*peak*.9).toFixed(2)+")").join(" ");
+  if (item.hEdge===edge) return;
+  if (edge) item.el.style.setProperty("--h-edge",edge);
+  else item.el.style.removeProperty("--h-edge");
+  item.hEdge=edge;
+}
+
 function applyStaticRevealHighlights() {
-  if (lightingScheme !== 'aura') return;
+  if (!revealEnabled()) return;
   // 为 reduced 设备预置静态高光：激活元素照亮周围元素，视觉接近桌面 Reveal
   if (!revealItems.length) return;
 
@@ -3764,11 +4946,39 @@ function applyStaticRevealHighlights() {
   const MAX_SOURCES_PER_ITEM = pointerCoarse ? 3 : 5;
   // 移动端进一步缩小影响距离，只照亮紧邻元素（约 2 个 pad 间隔）
   const distanceCap = pointerCoarse ? maxDist * 0.45 : maxDist;
+  // 按光源覆盖区域分桶。每个控件只检查本格内可能照到它的光源。
+  const cells = new Map();
+  const active = new Set();
+  const cell = x => Math.floor(x / distanceCap);
+  for (const center of selectedCenters) {
+    active.add(center.el);
+    const radius = distanceCap * (center.isSmallBtn ? 0.5 : 1) * center.layerRatio;
+    for (let y = cell(center.cy - radius); y <= cell(center.cy + radius); y++) {
+      for (let x = cell(center.cx - radius); x <= cell(center.cx + radius); x++) {
+        const key = y * 65536 + x;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(center);
+      }
+    }
+  }
 
   revealItems.forEach((item) => {
+    const sources = cells.get(cell(item.cy) * 65536 + cell(item.cx));
+    if (item.touchPad) {
+      paintTouchPad(item, active.has(item.el) ? null : sources, distanceCap);
+      return;
+    }
+    if (active.has(item.el)) {
+      if (item.el.classList.contains("pad")) setRevealPaint(item, "0");
+      else setRevealPaint(item, "0.7", conicGrad(0));
+      return;
+    }
+    if (!sources) {
+      setRevealPaint(item, "0");
+      return;
+    }
     const nearby = [];
-
-    selectedCenters.forEach((center) => {
+    sources.forEach((center) => {
       if (center.el === item.el) return;
       const dx = center.cx - item.cx;
       const dy = center.cy - item.cy;
@@ -3785,10 +4995,18 @@ function applyStaticRevealHighlights() {
     const limited = nearby.slice(0, MAX_SOURCES_PER_ITEM);
 
     if (limited.length === 0) {
-      item.el.style.setProperty("--h-opacity", "0");
+      setRevealPaint(item, "0");
       return;
     }
 
+    // 每个控件缓存上次的光源方向与强度，避免单次敲击重建全屏渐变。
+    const previous = item.staticSources;
+    if (previous && previous.length === limited.length &&
+        limited.every((s, i) => s.dx === previous[i].dx && s.dy === previous[i].dy &&
+          s.sourceMaxDist === previous[i].sourceMaxDist)) {
+      setRevealPaint(item, item.staticOpacity, item.staticGradient);
+      return;
+    }
     const strokeSources = limited.map(({ center, dx, dy, dist, sourceMaxDist }) => {
       const ratio = center.layerRatio ?? 1;
       const weightMul = (center.isSmallBtn ? 0.5 : 1) * ratio;
@@ -3801,58 +5019,51 @@ function applyStaticRevealHighlights() {
     const stroke = isVolBar
       ? buildVolBarGradient(strokeSources, 0, item.width)
       : buildRevealGradient(strokeSources, 0);
-    item.el.style.setProperty("--h-opacity", Math.min(1, stroke.maxIntensity).toFixed(3));
-    item.el.style.setProperty("--h-grad", stroke.gradient);
+    item.staticSources = limited;
+    item.staticOpacity = Math.min(1, stroke.maxIntensity).toFixed(3);
+    item.staticGradient = stroke.gradient;
+    setRevealPaint(item, item.staticOpacity, item.staticGradient);
   });
 
-  selectedCenters.forEach((center) => {
-    // Active pads already have their own white glow; don't add a static Reveal
-    // stroke on top, or they look permanently hovered on initial load.
-    const opacity = center.el.classList.contains("pad") ? "0" : "0.7";
-    center.el.style.setProperty("--h-opacity", opacity);
-    center.el.style.setProperty("--h-grad", conicGrad(0));
-  });
+}
+
+const REVEAL_ACTIVE_SELECTOR = ".pad.active, .play-btn.playing, .chip.active, .bank-btn.active, .track-btn.active, .dp-pad.hit, .dp-loop.recording";
+
+function revealCenterFromItem(item) {
+  const el = item.el;
+  const isPad = el.classList.contains("pad") || el.classList.contains("dp-pad");
+  const isHit = el.classList.contains("accent-hit") || el.classList.contains("hit");
+  const baseRatio = parseFloat(el.style.getPropertyValue("--layer-ratio")) || 1;
+  return {
+    el,
+    cx: item.cx,
+    cy: item.cy,
+    isPad,
+    isPlay: el.classList.contains("play-btn"),
+    isSmallBtn: el.classList.contains("track-btn"),
+    layerRatio: isPad
+      ? isHit
+        ? Math.max(0.9, baseRatio) * (parseInt(el.dataset.row, 10) === 0 ? 1.4 : 1.15)
+        : baseRatio
+      : 1,
+  };
 }
 
 function refreshSelectedCenters() {
-  if (lightingScheme !== 'aura') {
+  if (revealLayoutRaf) return;
+  if (!revealEnabled()) {
     selectedCenters = [];
     return;
   }
-  // 低性能设备跳过 Reveal 计算
-  if (lightingTier === "minimal") {
-    selectedCenters = [];
-    return;
-  }
-  selectedCenters = [];
   const isCollapsed = appEl && appEl.classList.contains("collapsed");
   const settingsEl = document.querySelector(".settings");
-  document
-    .querySelectorAll(
-      ".pad.active, .play-btn.playing, .chip.active, .bank-btn.active, .track-btn.active, .dp-pad.hit, .dp-loop.recording"
-    )
-    .forEach((el) => {
-      if (isCollapsed && settingsEl && settingsEl.contains(el)) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.width < 1 || rect.height < 1) return; // 隐藏元素不参与光源计算
-      const isPad = el.classList.contains("pad") || el.classList.contains("dp-pad");
-      const isHit = el.classList.contains("accent-hit") || el.classList.contains("hit");
-      const baseRatio = parseFloat(el.style.getPropertyValue("--layer-ratio")) || 1;
-      selectedCenters.push({
-        el,
-        cx: rect.left + rect.width / 2,
-        cy: rect.top + rect.height / 2,
-        isPad,
-        isPlay: el.classList.contains("play-btn"),
-        isSmallBtn: el.classList.contains("track-btn"),
-        // 命中（打击/重音）的 pad 是强光源：层级比率保底 0.9，让光晕足够扩散到周围
-        layerRatio: isPad
-          ? isHit
-            ? Math.max(0.9, baseRatio) * (parseInt(el.dataset.row, 10) === 0 ? 1.4 : 1.15)
-            : baseRatio
-          : 1,
-      });
-    });
+  const activeEls = new Set(document.querySelectorAll(REVEAL_ACTIVE_SELECTOR));
+  selectedCenters = revealItems
+    .filter((item) => {
+      if (!activeEls.has(item.el)) return false;
+      return !(isCollapsed && settingsEl && settingsEl.contains(item.el));
+    })
+    .map(revealCenterFromItem);
   if (lightingTier === "reduced") {
     applyStaticRevealHighlights();
   } else {
@@ -3863,16 +5074,13 @@ function refreshSelectedCenters() {
 // 暂停时只移除失效的光源（如播放按钮），不重新扫描所有 active 元素，
 // 避免新光源在暂停瞬间让周围按钮出现突兀的高光闪烁。
 function pruneSelectedCenters() {
-  if (lightingScheme !== 'aura') {
-    selectedCenters = [];
-    return;
-  }
-  if (lightingTier === "minimal") {
+  if (!revealEnabled()) {
     selectedCenters = [];
     return;
   }
   const isCollapsed = appEl && appEl.classList.contains("collapsed");
   const settingsEl = document.querySelector(".settings");
+  const itemByEl = new Map(revealItems.map((item) => [item.el, item]));
   selectedCenters = selectedCenters
     .filter((center) => {
       const el = center.el;
@@ -3880,29 +5088,11 @@ function pruneSelectedCenters() {
       if (isCollapsed && settingsEl && settingsEl.contains(el)) return false;
       // 播放按钮光源在淡出期间保留，让相邻按钮高光平滑消失
       if (center.isPlay && playSourceFade > 0) return true;
-      return el.matches(
-        ".pad.active, .play-btn.playing, .chip.active, .bank-btn.active, .track-btn.active, .dp-pad.hit, .dp-loop.recording"
-      );
+      return el.matches(REVEAL_ACTIVE_SELECTOR);
     })
     .map((center) => {
-      const el = center.el;
-      const rect = el.getBoundingClientRect();
-      const isPad = el.classList.contains("pad") || el.classList.contains("dp-pad");
-      const isHit = el.classList.contains("accent-hit") || el.classList.contains("hit");
-      const baseRatio = parseFloat(el.style.getPropertyValue("--layer-ratio")) || 1;
-      return {
-        el,
-        cx: rect.left + rect.width / 2,
-        cy: rect.top + rect.height / 2,
-        isPad,
-        isPlay: el.classList.contains("play-btn"),
-        isSmallBtn: el.classList.contains("track-btn"),
-        layerRatio: isPad
-          ? isHit
-            ? Math.max(0.9, baseRatio) * (parseInt(el.dataset.row, 10) === 0 ? 1.4 : 1.15)
-            : baseRatio
-          : 1,
-      };
+      const item = itemByEl.get(center.el);
+      return item ? revealCenterFromItem(item) : center;
     });
   if (lightingTier === "reduced") {
     applyStaticRevealHighlights();
@@ -4009,78 +5199,80 @@ function buildVolBarGradient(sources, baseAlpha = 0, width = 100) {
 }
 
 function updateRevealHighlights() {
-	  revealRaf = null;
-	  if (lightingScheme !== 'aura' || !lightingEnabled) {
-	    revealItems.forEach((item) => item.el.style.setProperty("--h-opacity", "0"));
-	    return;
-	  }
-	  if (!revealItems.length) return;
+  if (!revealEnabled() || revealLayoutRaf || !revealItems.length) return;
 
-	  // 仅 full tier 持续计算高光；reduced 只在拖拽音量条时进入此函数
-		  const isDragging = !!(draggedVol || draggedMasterVol);
-		  if (lightingTier !== "full" && !isDragging) {
-		    revealItems.forEach((item) => item.el.style.setProperty("--h-opacity", "0"));
-		    return;
-		  }
+  // 仅 full tier 持续计算高光；reduced 只在拖拽音量条时进入此函数
+  const isDragging = !!(draggedVol || draggedMasterVol);
+  if (lightingTier !== "full" && !isDragging) {
+    if (lightingTier === "reduced") applyStaticRevealHighlights();
+    return;
+  }
 
-	  const maxDist = revealMaxDist;
+  const maxDist = revealMaxDist;
+  const now = performance.now();
+  const draggedVolBar = draggedVol
+    ? draggedVol.querySelector(".vol-bar")
+    : volumeSlider && volumeSlider.classList.contains("dragging")
+    ? volumeSlider.querySelector(".vol-bar")
+    : null;
 
-	  const draggedVolBar = draggedVol
-	    ? draggedVol.querySelector(".vol-bar")
-	    : volumeSlider && volumeSlider.classList.contains("dragging")
-	    ? volumeSlider.querySelector(".vol-bar")
-	    : null;
-
-	  revealItems.forEach((item) => {
-	    // 效果层兜底：键盘暂停后短暂屏蔽传输按钮的所有高光
-	    if (
-	      item.el.classList.contains("play-btn") &&
-      performance.now() < transportRevealBlockUntil
-    ) {
-      item.el.style.setProperty("--h-opacity", "0");
+  revealItems.forEach((item) => {
+    // 效果层兜底：键盘暂停后短暂屏蔽传输按钮的所有高光
+    if (item.el.classList.contains("play-btn") && now < transportRevealBlockUntil) {
+      item.lights = null;
+      setRevealPaint(item, "0");
       return;
     }
-	    const strokeSources = [];
+    if (lightingTier === "reduced" && item.el !== draggedVolBar) return;
+    const dx = lastMouseX - item.cx, dy = lastMouseY - item.cy;
+    const mouseDist = Math.hypot(dx,dy);
+    const dynamic = mouseDist < maxDist || item.el === draggedVolBar || item.el.classList.contains("morph-menu");
+    // The light list is replaced on geometry or selection changes. During pointer
+    // motion only rebuild gradients in the old and new footprints of the pointer.
+    if (item.lights === selectedCenters && !dynamic && !item.dynamic &&
+        (!item.nearPlay || item.lastFade === playSourceFade)) return;
+    item.lights = selectedCenters;
+    item.dynamic = dynamic;
+    item.nearPlay = false;
+    item.lastFade = playSourceFade;
+    const strokeSources = [];
 
-	    // 鼠标作为高光源；reduced 设备仅在拖拽音量条时响应光标
-		    if (lightingTier === "full" || draggedVolBar) {
-      const mouseDist = Math.hypot(lastMouseX - item.cx, lastMouseY - item.cy);
-      if (mouseDist < maxDist) {
-        const w = Math.max(0, 1 - mouseDist / maxDist);
-        const angle = Math.atan2(lastMouseY - item.cy, lastMouseX - item.cx);
-        strokeSources.push({ w, angle, dist: mouseDist });
-      }
+    if (mouseDist < maxDist) {
+      strokeSources.push({ w:1-mouseDist/maxDist, angle:Math.atan2(dy,dx), dist:mouseDist });
     }
 
-	    // 已选中按钮：所有非自身按钮都作为高光源；仅 full tier 动态计算
-		    if (lightingTier === "full") {
-	      selectedCenters.forEach((center) => {
-	        if (center.el === item.el) return;
-	        // 播放按钮光源带淡入淡出系数，避免播放/暂停瞬间硬跳变
-	        const fade = center.isPlay ? playSourceFade : 1;
-	        if (fade <= 0) return;
-	        const dx = center.cx - item.cx;
-	        const dy = center.cy - item.cy;
-	        const dist = Math.hypot(dx, dy);
-	        const ratio = (center.layerRatio ?? 1) * fade;
-	        const sourceMaxDist = (center.isSmallBtn ? maxDist * 0.5 : maxDist) * ratio;
-	        const weightMul = (center.isSmallBtn ? 0.5 : 1) * ratio;
-	        if (dist < sourceMaxDist && dist > 0) {
-	          const w = Math.max(0, 1 - dist / sourceMaxDist) * weightMul;
-	          const angle = Math.atan2(dy, dx);
-	          strokeSources.push({ w, angle, dist });
-	        }
-	      });
-	    }
+    // 每个元素只融合最近的五个动态光源，避免密集 pattern 下计算量随激活 pad 数平方增长。
+    if (lightingTier === "full") {
+      const activeSources = [];
+      selectedCenters.forEach((center) => {
+        if (center.el === item.el) return;
+        // 播放按钮光源带淡入淡出系数，避免播放/暂停瞬间硬跳变
+        const dx = center.cx - item.cx;
+        const dy = center.cy - item.cy;
+        const distanceSq = dx*dx + dy*dy;
+        if (center.isPlay && distanceSq < maxDist*maxDist) item.nearPlay = true;
+        const fade = center.isPlay ? playSourceFade : 1;
+        const ratio = (center.layerRatio ?? 1) * fade;
+        const sourceMaxDist = (center.isSmallBtn ? maxDist * 0.5 : maxDist) * ratio;
+        if (distanceSq < sourceMaxDist*sourceMaxDist && distanceSq > 0) {
+          const dist = Math.sqrt(distanceSq);
+          const w = (sourceMaxDist - dist) / maxDist;
+          const angle = Math.atan2(dy, dx);
+          activeSources.push({ w, angle, dist });
+        }
+      });
+      activeSources.sort((a, b) => a.dist - b.dist);
+      strokeSources.push(...activeSources.slice(0, 5));
+    }
 
-	    const isToggle = item.el.classList.contains("toggle");
-	    const isVolBar = item.el.classList.contains("vol-bar");
-	    const baseAlpha = isToggle && strokeSources.length > 0 ? 0.28 : 0;
-	    const stroke = isVolBar
-	      ? buildVolBarGradient(strokeSources, baseAlpha, item.width)
-	      : buildRevealGradient(strokeSources, baseAlpha);
-	    item.el.style.setProperty("--h-opacity", Math.min(1, stroke.maxIntensity).toFixed(3));
-    item.el.style.setProperty("--h-grad", stroke.gradient);
+    const isToggle = item.el.classList.contains("toggle");
+    const isVolBar = item.el.classList.contains("vol-bar");
+    const baseAlpha = isToggle && strokeSources.length > 0 ? 0.28 : 0;
+    const stroke = isVolBar
+      ? buildVolBarGradient(strokeSources, baseAlpha, item.width)
+      : buildRevealGradient(strokeSources, baseAlpha);
+    let opacity = Math.min(1, stroke.maxIntensity).toFixed(3);
+    let gradient = stroke.gradient;
 
     if (item.el.classList.contains("morph-menu")) {
       const morphLeft = item.cx - item.width / 2;
@@ -4089,26 +5281,22 @@ function updateRevealHighlights() {
       let ry = ((lastMouseY - morphTop) / item.height) * 100;
       rx = Math.max(0, Math.min(100, rx));
       ry = Math.max(0, Math.min(100, ry));
-      item.el.style.setProperty(
-        "--h-grad",
-        `radial-gradient(circle at ${rx.toFixed(1)}% ${ry.toFixed(1)}%, rgba(255,255,255,0.85), rgba(255,255,255,0.30) 24%, transparent 48%)`
-      );
+      gradient = `radial-gradient(circle at ${rx.toFixed(1)}% ${ry.toFixed(1)}%, rgba(255,255,255,0.85), rgba(255,255,255,0.30) 24%, transparent 48%)`;
     }
 
     if (draggedVolBar === item.el) {
-	      const dx = lastMouseX - item.cx;
-	      const dy = lastMouseY - item.cy;
-	      const angle = Math.atan2(dy, dx);
-	      const dist = Math.hypot(dx, dy);
-	      const stroke = buildVolBarGradient([{ w: 1, angle, dist }], 0.45, item.width);
-	      item.el.style.setProperty("--h-opacity", "1");
-	      item.el.style.setProperty("--h-grad", stroke.gradient);
-	    }
-	  });
-	}
+      const angle = Math.atan2(dy, dx);
+      const draggedStroke = buildVolBarGradient([{ w: 1, angle, dist:mouseDist }], 0.45, item.width);
+      opacity = "1";
+      gradient = draggedStroke.gradient;
+    }
+
+    setRevealPaint(item, opacity, gradient);
+  });
+}
 
 function scheduleRevealUpdate() {
-  if (lightingScheme !== 'aura') return;
+  if (!revealEnabled() || revealLayoutRaf) return;
   // full tier 持续调度 RAF；reduced/minimal 仅在拖拽音量条时调度
   if (lightingTier !== "full" && !draggedVol && !draggedMasterVol) return;
   if (revealRaf) return;
@@ -4127,13 +5315,12 @@ function scheduleRevealUpdate() {
     if (now - lastHighlightFrame < revealFrameBudget) return;
     lastHighlightFrame = now;
     updateRevealHighlights();
-    if (lightingTier === "full") recordFramePerformance(now);
   });
 }
 
 document.addEventListener("mousemove", (e) => {
   // 移动端没有精细鼠标移动，跳过追踪以避免不必要的 RAF
-  if (pointerCoarse) return;
+  if (pointerCoarse || !revealEnabled()) return;
   // 仅 full tier 或拖拽音量条时追踪光标
   if (lightingTier !== "full" && !draggedVol && !draggedMasterVol) return;
 
@@ -4193,11 +5380,8 @@ function handleViewportChange() {
     lastAppScale = parseFloat(document.documentElement.style.getPropertyValue('--app-scale')) || 1;
     if (lightingScheme === 'aura') {
       refreshRevealEls();
-      updateRevealHighlights();
     }
-    resizeGlowCanvas();
-    resizeSpectrumCanvas();
-    cacheGlowPadRects();
+    visualizer.resize();
     dpSyncDotsScrollWidth();
   });
 }
@@ -4212,12 +5396,10 @@ if (window.visualViewport) {
 window.addEventListener("load", () => {
   if (lightingScheme === 'aura') {
     refreshRevealEls();
-    updateRevealHighlights();
   }
 });
 if (lightingScheme === 'aura') {
   refreshRevealEls();
-  updateRevealHighlights();
 }
 
 // .app-scaler 宽度过渡期间元素位置连续变化，过渡结束后再刷新一次缓存，
@@ -4227,21 +5409,32 @@ if (appScalerEl) {
   appScalerEl.addEventListener('transitionend', (e) => {
     if (e.propertyName === 'width' && lightingScheme === 'aura') {
       refreshRevealEls();
-      updateRevealHighlights();
     }
   });
 }
 
 function setBpm(next) {
+  const oldBpm = bpm;
   bpm = Math.max(40, Math.min(220, Math.round(next)));
+  if (metro.active && isPlaying && bpm !== oldBpm && metro.cursor > 0) {
+    rescheduleMetro(oldBpm / bpm);
+  }
   if (topBpmValue) topBpmValue.value = bpm;
+  updateDial("tempoDial", bpm);
+  metroEl("Tempo").textContent = bpm;
   // 重音动画时长为 2 个 16 分音符的 70%，提前一列触发，峰值正好对齐当前播放列
   document.documentElement.style.setProperty("--beat-accent-duration", `${(0.5 * 60 * 0.7) / bpm}s`);
 }
 
+function changeTempo(next) {
+  const previous = bpm;
+  setBpm(next);
+  if (bpm !== previous && isCustomRhythm(currentRhythm)) autoSaveCustomRhythm();
+}
+
 function commitBpmInput(input) {
   const val = parseInt(input.value, 10);
-  if (!isNaN(val)) setBpm(val);
+  if (!isNaN(val)) changeTempo(val);
   else input.value = bpm;
 }
 
@@ -4262,9 +5455,10 @@ function setupBpmStepper(btn, delta) {
 
   function start(e) {
     if (e) e.preventDefault();
-    setBpm(bpm + delta);
+    end();
+    changeTempo(bpm + delta);
     timeout = setTimeout(() => {
-      interval = setInterval(() => setBpm(bpm + delta), 80);
+      interval = setInterval(() => changeTempo(bpm + delta), 80);
     }, 350);
   }
 
@@ -4278,6 +5472,9 @@ function setupBpmStepper(btn, delta) {
   btn.addEventListener("mouseup", end);
   btn.addEventListener("mouseleave", end);
   btn.addEventListener("touchend", end);
+  btn.addEventListener("touchcancel", end);
+  window.addEventListener("blur", end);
+  btn.addEventListener("click", e => { if (!e.detail) changeTempo(bpm + delta); });
 }
 
 if (topBpmMinus) setupBpmStepper(topBpmMinus, -1);
@@ -4285,6 +5482,9 @@ if (topBpmPlus) setupBpmStepper(topBpmPlus, 1);
 
 function setScheme(scheme) {
   if (!SCHEMES.includes(scheme)) return;
+  if (scheme !== lightingScheme) {
+    try { localStorage.setItem(LIGHTING_KEY, scheme); } catch {}
+  }
   lightingScheme = scheme;
   lightingEnabled = scheme !== 'off';
   appEl.setAttribute('data-lighting-scheme', scheme);
@@ -4306,22 +5506,7 @@ function setScheme(scheme) {
     schemeBeforeOff = scheme;
   }
 
-  if (lightingScheme !== 'aura') {
-    if (revealRaf) {
-      cancelAnimationFrame(revealRaf);
-      revealRaf = null;
-    }
-    refreshSelectedCenters();
-  }
-
-  if (!lightingEnabled) {
-    stopAccentGlow();
-    revealItems.forEach((item) => item.el.style.setProperty("--h-opacity", "0"));
-  } else if (lightingScheme === 'aura') {
-    refreshRevealEls();
-    refreshSelectedCenters();
-    scheduleRevealUpdate();
-  }
+  resetVisualEffects();
 }
 
 if (schemeSelector) {
@@ -4333,6 +5518,9 @@ if (schemeSelector) {
 }
 
 if (lightingToggle) {
+  lightingToggle.addEventListener("keydown", event => {
+    if (event.code === "Space") event.stopPropagation();
+  });
   lightingToggle.addEventListener('change', () => {
     if (lightingToggle.checked) {
       setScheme(schemeBeforeOff);
@@ -4344,41 +5532,22 @@ if (lightingToggle) {
 
 setScheme(lightingScheme);
 
-async function applyPatternChannels(name) {
-  const kitChannels = kits[currentKit]?.channels ?? {};
-
-  // 自定义/空白节奏：将所有通道恢复为当前套件默认
-  if (name === CUSTOM_BLANK_NAME || isCustomRhythm(name)) {
-    for (const rowIdx of Object.keys(kitChannels)) {
-      const idx = parseInt(rowIdx, 10);
-      const defaultKey = kitChannels[rowIdx][0]?.key;
-      if (defaultKey && getActiveChannel(idx).key !== defaultKey) {
-        await selectChannel(idx, defaultKey);
-      }
-    }
-    return;
-  }
-
-  const channels = patternChannels[name] ?? {};
-
-  // 将当前套件中未在预设里指定的通道恢复为默认
-  for (const rowIdx of Object.keys(kitChannels)) {
-    const idx = parseInt(rowIdx, 10);
-    if (!(rowIdx in channels)) {
-      const defaultKey = kitChannels[rowIdx][0]?.key;
-      if (defaultKey && getActiveChannel(idx).key !== defaultKey) {
-        await selectChannel(idx, defaultKey);
-      }
+// Restore assignments before interpreting layer numbers. An old selection must
+// never dictate how a new song's banks are decoded.
+function applyPatternChannels(name) {
+  const byBank = {};
+  const data = customPatterns[name];
+  const saved = data?.channels;
+  const count = data?.banks?.length || arrangements[name]?.length || 1;
+  const available = new Set(getAllChannelsForKit(kits[currentKit]).map(channel => channel.key));
+  for (let bank = 0; bank < count; bank++) {
+    const channels = saved?.[bank] ?? patternChannels[name];
+    if (!channels) continue;
+    for (const [row, key] of Object.entries(channels)) {
+      if (instruments[row] && available.has(key)) (byBank[bank] ??= {})[row] = key;
     }
   }
-
-  // 应用预设指定的通道
-  for (const [rowIdx, channelKey] of Object.entries(channels)) {
-    const idx = parseInt(rowIdx, 10);
-    if (getActiveChannel(idx).key !== channelKey) {
-      await selectChannel(idx, channelKey);
-    }
-  }
+  kitChannelAssignments = {[currentKit]:byBank};
 }
 
 function setupChips(container, isRhythm = false) {
@@ -4397,8 +5566,8 @@ function setupChips(container, isRhythm = false) {
           confirmText: t("goToPadMode"),
           cancelText: t("cancel"),
         });
-        if (go) dpSetMode(true);
-        return;
+        if (!go) return;
+        switchView("pad");
       }
       // 音序节奏在打击模式 → 提示不支持
       if (!chip.dataset.dpRhythm && dpPadModeActive && name !== CUSTOM_BLANK_NAME) {
@@ -4407,22 +5576,23 @@ function setupChips(container, isRhythm = false) {
       }
       // 正常加载
       if (chip.dataset.dpRhythm) {
-        // 打击节奏：恢复 loop layers + banks/seq（接龙）
-        dpLoopLayers = dpRhythms[name].layers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) }));
-        dpRestoreBanksSeq(dpRhythms[name]);
-        dpCurrentRhythm = name;
-        if (dpRhythms[name].bpm) setBpm(dpRhythms[name].bpm);
-        if (dpRhythms[name].kit && dpRhythms[name].kit !== currentKit) setKit(dpRhythms[name].kit);
-        selectDpRhythmChip(name);
-        if (dpPadModeActive) { renderDpBankList(); renderDpSeqSlots(); dpUpdateLoopUI(); }
-      } else if (name === CUSTOM_BLANK_NAME) {
-        await selectRhythm(CUSTOM_BLANK_NAME);
+        dpLoadRhythm(name);
       } else {
+        if (unsavedRhythmEdits && !isCustomRhythm(currentRhythm)) {
+          const draft = getUniqueCustomName();
+          if (!await saveCurrentRhythm(draft)) return;
+          const note = document.getElementById("draftSaved");
+          note.textContent = t("draftSaved", {name:draft});
+          note.hidden = false;
+          clearTimeout(note.timer);
+          note.timer = setTimeout(() => note.hidden = true, 5000);
+        }
         await selectRhythm(name);
       }
     } else {
       const kit = chip.textContent.trim();
       setKit(kit);
+      if (isCustomRhythm(currentRhythm)) autoSaveCustomRhythm();
     }
   });
 }
@@ -4437,7 +5607,7 @@ function setKit(name) {
   if (currentKit === name) return;
   currentKit = name;
   loadPromise = null;
-  sampleBuffers = {};
+  sampleBuffers = Object.create(null);
   // 取消可能挂起的 pad 刷新，避免旧 pad 的 RAF 回调在新 DOM 上操作
   if (padRefreshRaf) {
     cancelAnimationFrame(padRefreshRaf);
@@ -4488,7 +5658,6 @@ function buildLanguageSelector() {
     chip.classList.toggle("active", chip.dataset.lang === currentLang);
     chip.addEventListener("click", () => {
       setLanguage(chip.dataset.lang);
-      chips.forEach((c) => c.classList.toggle("active", c.dataset.lang === currentLang));
     });
   });
 }
@@ -4496,150 +5665,6 @@ function buildLanguageSelector() {
 buildLanguageSelector();
 
 /* ---------- 节奏可视化（已替换为实时音频频谱） ---------- */
-function updateVisualization() {
-  // 静态条形图已移除，音频可视化由 drawSpectrum() 通过 requestAnimationFrame 驱动
-}
-
-/* ---------- Smart Drums ---------- */
-const sdPalette = [
-  { color: "#ff5e3a", abbr: "Ki" },
-  { color: "#ffd54f", abbr: "HH" },
-  { color: "#ff4081", abbr: "Sn" },
-  { color: "#69f0ae", abbr: "To" },
-  { color: "#00e5ff", abbr: "Cr" },
-  { color: "#1de9b6", abbr: "Tb" },
-  { color: "#448aff", abbr: "Sh" },
-  { color: "#e040fb", abbr: "Cg" },
-];
-
-const sdState = instruments.map((name, i) => ({
-  name,
-  ...sdPalette[i],
-  x: 0.15 + Math.random() * 0.7,
-  y: 0.15 + Math.random() * 0.7,
-}));
-
-let smartDrumsOn = true;
-let draggedDot = null;
-
-function buildSmartDrums() {
-  sdState.forEach((inst) => {
-    const dot = document.createElement("div");
-    dot.className = "sd-dot";
-    dot.textContent = inst.abbr;
-    dot.dataset.name = inst.name;
-    dot.style.setProperty("--sd-color", inst.color);
-    dot.addEventListener("mousedown", (e) => startDragDot(e, dot));
-    dot.addEventListener(
-      "touchstart",
-      (e) => {
-        startDragDot(e, dot);
-        e.preventDefault();
-      },
-      { passive: false }
-    );
-    dot.addEventListener("click", () => ensureAudio().then(() => playInstrument(inst.name)));
-    sdPad.appendChild(dot);
-    moveDot(dot, inst.x, inst.y);
-  });
-}
-
-function sdPosFromEvent(e) {
-  const rect = sdPad.getBoundingClientRect();
-  // 同音量条：rect 为布局坐标，client* 为视觉坐标；zoom≠1 时先除以累计 zoom 对齐
-  const z = _effectiveZoom(sdPad) || 1;
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-  return {
-    x: (clientX / z - rect.left) / rect.width,
-    y: (clientY / z - rect.top) / rect.height,
-  };
-}
-
-function clampDotPos(x, y) {
-  if (!draggedDot) return { x, y };
-  const rect = sdPad.getBoundingClientRect();
-  const halfX = draggedDot.offsetWidth / 2 / rect.width;
-  const halfY = draggedDot.offsetHeight / 2 / rect.height;
-  return {
-    x: Math.max(halfX, Math.min(1 - halfX, x)),
-    y: Math.max(halfY, Math.min(1 - halfY, y)),
-  };
-}
-
-function moveDot(dot, x, y) {
-  dot.style.left = `${x * 100}%`;
-  dot.style.top = `${y * 100}%`;
-}
-
-function startDragDot(e, dot) {
-  draggedDot = dot;
-  dot.classList.add("dragging");
-  const { x, y } = clampDotPos(sdPosFromEvent(e).x, sdPosFromEvent(e).y);
-  moveDot(dot, x, y);
-}
-
-window.addEventListener("mousemove", (e) => {
-  if (!draggedDot) return;
-  const { x, y } = clampDotPos(sdPosFromEvent(e).x, sdPosFromEvent(e).y);
-  moveDot(draggedDot, x, y);
-});
-
-window.addEventListener("mouseup", () => {
-  if (draggedDot) draggedDot.classList.remove("dragging");
-  draggedDot = null;
-});
-
-window.addEventListener(
-  "touchmove",
-  (e) => {
-    if (!draggedDot) return;
-    const { x, y } = clampDotPos(sdPosFromEvent(e).x, sdPosFromEvent(e).y);
-    moveDot(draggedDot, x, y);
-  },
-  { passive: false }
-);
-
-window.addEventListener("touchend", () => {
-  if (draggedDot) draggedDot.classList.remove("dragging");
-  draggedDot = null;
-});
-
-sdPower.addEventListener("click", () => {
-  smartDrumsOn = !smartDrumsOn;
-  sdPower.classList.toggle("active", smartDrumsOn);
-  sdPad.classList.toggle("off", !smartDrumsOn);
-});
-
-sdDice.addEventListener("click", () => {
-  const dots = [...sdPad.querySelectorAll(".sd-dot")];
-  dots.forEach((dot, i) => {
-    const x = 0.15 + Math.random() * 0.7;
-    const y = 0.15 + Math.random() * 0.7;
-    sdState[i].x = x;
-    sdState[i].y = y;
-    moveDot(dot, x, y);
-  });
-  if (smartDrumsOn) generatePatternFromSmartDrums();
-});
-
-function generatePatternFromSmartDrums() {
-  bankStates[currentBank] = instruments.map((_, rowIdx) => {
-    const inst = sdState[rowIdx];
-    const maxLayer = getMaxLayer(rowIdx);
-    const density = 0.12 + 0.6 * inst.x; // 简单 -> 复杂
-    return Array.from({ length: STEPS }, (_, col) => {
-      let prob = density;
-      if (inst.name === "Kick" && col % 4 === 0) prob += 0.35;
-      if (inst.name === "Snare" && (col === 4 || col === 12)) prob += 0.35;
-      if (inst.name === "Hi-Hat" && col % 2 === 0) prob += 0.25;
-      return Math.random() < Math.min(0.95, prob) ? maxLayer : 0;
-    });
-  });
-  syncDomToBank();
-  updateVisualization();
-}
-
 /* ---------- Bank 列表 + 播放序列（两列） ---------- */
 const MAX_SLOT_REPEAT = 8;
 
@@ -4647,6 +5672,11 @@ const MAX_SLOT_REPEAT = 8;
    源：bank 圆钮 / 接龙槽位；目标：槽位（.seq-slot）或打击模式“+”（.dp-slot-add）。
    轻点（未达长按阈值）不进入拖拽，由元素自身 click 处理；拖拽完成后吞掉紧随的 click。 */
 let _circleDragState = null;
+// 短划保留列表的原生横向滚动；长按已起拖时才阻止 pan-x 接管并触发 pointercancel。
+bankTabs.addEventListener("touchmove", e => {
+  const drag = _circleDragState;
+  if (drag?.active && e.cancelable && e.touches.length === 1 && drag.srcEl.contains(e.target)) e.preventDefault();
+}, { passive: false });
 function _circleGhostLabel(payload) {
   if (payload.kind === "bank") return bankName(payload.bank);
   if (payload.kind === "slot") {
@@ -4660,9 +5690,10 @@ function _circleDragBegin(e, payload, srcEl) {
   if (e.button != null && e.button !== 0) return; // 仅主指针
   if (_circleDragState) return;                    // 已有拖拽进行中
   const startX = e.clientX, startY = e.clientY;
-  const st = { payload, srcEl, startX, startY, ghost: null, active: false, target: null, timer: 0, onMove: null, onUp: null };
+  const st = { payload, srcEl, startX, startY, pointerId:e.pointerId, ghost: null, active: false, target: null, timer: 0 };
   _circleDragState = st;
   st.timer = setTimeout(() => {
+    if (!srcEl.isConnected) { _circleDragCleanup(st); return; }
     st.active = true;
     const g = document.createElement("div");
     g.className = "dp-drag-ghost";
@@ -4674,30 +5705,55 @@ function _circleDragBegin(e, payload, srcEl) {
     if (typeof navigator !== "undefined" && navigator.vibrate) { try { navigator.vibrate(8); } catch (_e) {} }
   }, 300);
   st.onMove = (ev) => {
+    if (ev.pointerId !== st.pointerId) return;
     if (st.active) {
       ev.preventDefault();
       _circlePositionGhost(ev.clientX, ev.clientY, st.ghost);
-      const el = document.elementFromPoint(ev.clientX, ev.clientY);
-      const tgt = el && el.closest ? el.closest(".seq-slot, .dp-slot-add") : null;
-      if (st.target && st.target !== tgt) st.target.classList.remove("drop-hover");
-      if (tgt) tgt.classList.add("drop-hover");
-      st.target = tgt;
+      _circleDragTarget(st,ev.clientX,ev.clientY);
     } else if (Math.abs(ev.clientX - startX) > 8 || Math.abs(ev.clientY - startY) > 8) {
       if (st.timer) { clearTimeout(st.timer); st.timer = 0; } // 起拖前移动=判为点击/滚动，取消长按
     }
   };
-  st.onUp = () => { _circleDragFinish(st); _circleDragCleanup(st); };
+  st.onUp = ev => {
+    if (ev.pointerId !== st.pointerId) return;
+    if (ev.type === "pointerup" && srcEl.isConnected) _circleDragFinish(st);
+    _circleDragCleanup(st);
+  };
+  st.cancel = () => _circleDragCleanup(st);
+  window.addEventListener("blur", st.cancel);
   window.addEventListener("pointermove", st.onMove, { passive: false });
   window.addEventListener("pointerup", st.onUp);
   window.addEventListener("pointercancel", st.onUp);
 }
+function _circleDragTarget(st,x,y) {
+  if (st.raf) cancelAnimationFrame(st.raf);
+  const target = document.elementFromPoint(x,y)?.closest(".seq-slot, .dp-slot-add");
+  if (st.target !== target) {
+    st.target?.classList.remove("drop-hover");
+    target?.classList.add("drop-hover");
+    st.target = target;
+  }
+  // 长按拖到接龙两侧时继续滚动，允许跨可见范围移动槽位。
+  const rail = dpPadModeActive ? seqSlotsEl : seqSlotsEl.querySelector(".song-rail");
+  if (!rail?.clientWidth || rail.scrollWidth <= rail.clientWidth) return;
+  const rect = rail.getBoundingClientRect();
+  if (y < rect.top || y > rect.bottom || x < rect.left - 8 || x > rect.right + 8) return;
+  const delta = x < rect.left + 20 ? -6 : x > rect.right - 20 ? 6 : 0;
+  if (!delta) return;
+  const before = rail.scrollLeft;
+  rail.scrollLeft += delta;
+  if (rail.scrollLeft !== before) st.raf = requestAnimationFrame(() => _circleDragTarget(st,x,y));
+}
+
 function _circleDragFinish(st) {
   if (!st.active) return; // 未达长按阈值：按普通点击处理
   const tgt = st.target, p = st.payload, modeDp = dpPadModeActive;
-  const blocker = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+  const blocker = (ev) => {
+    if (ev.detail && bankTabs.contains(ev.target)) { ev.stopPropagation(); ev.preventDefault(); }
+  };
   window.addEventListener("click", blocker, { capture: true, once: true });
   setTimeout(() => window.removeEventListener("click", blocker, { capture: true }), 350);
-  if (!tgt) return;
+  if (!tgt?.isConnected || !seqSlotsEl.contains(tgt)) return;
   if (tgt.classList.contains("dp-slot-add")) {
     if (modeDp && p.kind === "bank") dpSetSeqBank(-2, p.bank);
     return;
@@ -4713,6 +5769,8 @@ function _circleDragFinish(st) {
   }
 }
 function _circleDragCleanup(st) {
+  if (st.raf) cancelAnimationFrame(st.raf);
+  window.removeEventListener("blur", st.cancel);
   if (st.timer) clearTimeout(st.timer);
   window.removeEventListener("pointermove", st.onMove);
   window.removeEventListener("pointerup", st.onUp);
@@ -4723,11 +5781,122 @@ function _circleDragCleanup(st) {
   if (_circleDragState === st) _circleDragState = null;
 }
 
-// 渲染第 1 列：动态 bank 圆按钮 + 末尾“+”
+// Keep the page still while following a long sequence, even at CSS zoom.
+function revealSongKey(key) {
+  const rail = key?.parentElement;
+  if (!rail?.classList.contains("song-rail")) return;
+  const left = key.offsetLeft, right = left + key.offsetWidth;
+  if (left < rail.scrollLeft) rail.scrollLeft = left;
+  else if (right > rail.scrollLeft + rail.clientWidth) rail.scrollLeft = right - rail.clientWidth;
+}
+
+function makeSongRail(container, title, count) {
+  const old = container.querySelector(".song-rail");
+  const offset = old?.scrollLeft || 0;
+  old?._resize?.disconnect();
+  const label = document.createElement("span");
+  label.className = "song-label";
+  label.textContent = t(title);
+  const value = document.createElement("b");
+  value.textContent = count;
+  label.appendChild(value);
+  const rail = document.createElement("div");
+  rail.className = "song-rail";
+  function arrow(direction) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "song-arrow";
+    button.textContent = direction < 0 ? "‹" : "›";
+    button.setAttribute("aria-label", t(direction < 0 ? "previousPage" : "nextPage"));
+    button.onclick = e => {
+      e.stopPropagation();
+      rail.scrollBy({left:direction * Math.max(34, rail.clientWidth - 34), behavior:"smooth"});
+    };
+    return button;
+  }
+  const prev = arrow(-1), next = arrow(1);
+  container.replaceChildren(label, prev, rail, next);
+  function update() {
+    prev.disabled = rail.scrollLeft < 1;
+    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+  }
+  rail.onscroll = update;
+  rail.addEventListener("wheel", e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    const before = rail.scrollLeft;
+    rail.scrollLeft += e.deltaY;
+    if (before !== rail.scrollLeft) e.preventDefault();
+  }, {passive:false});
+  rail._resize = new ResizeObserver(update);
+  rail._resize.observe(rail);
+  requestAnimationFrame(() => {
+    if (!rail.isConnected) return;
+    rail.scrollLeft = offset;
+    revealSongKey(rail.querySelector(".pick-target") || rail.querySelector(".playing-current,.viewing,.active"));
+    update();
+  });
+  return rail;
+}
+
+function updateSongPosition() {
+  const counter = seqSlotsEl?.querySelector(".song-label b");
+  if (!counter) return;
+  const entry = seqPlayArrangement ? soundingBar?.entry ?? playOrder[playSlotIdx]
+    : editingSlot && playOrder.find(item => sequence[item.slotIdx] === editingSlot);
+  const played = seqPlayArrangement && entry ? entry.repeat - (soundingBar?.left ?? slotRepeatLeft) : 0;
+  const bar = (entry?.firstBar ?? 1) + played;
+  counter.textContent = entry ? bar + "/" + songBars : songBars;
+  const seek = document.getElementById("songSeek");
+  if (seek) seek.value = bar;
+}
+
+function seekToBar(bar) {
+  const index = playOrder.findIndex(entry => bar < entry.firstBar + entry.repeat);
+  const entry = playOrder[index];
+  if (!entry || bar < 1) return;
+  if (seqPlayArrangement) {
+    playSlotIdx = index;
+    slotRepeatLeft = entry.firstBar + entry.repeat - bar;
+    slotPrimed = false;
+    currentStep = STEPS - 1;
+    presentSongBar(entry, slotRepeatLeft);
+    if (isPlaying) rescheduleSequence();
+  } else {
+    setBank(entry.bank, sequence[entry.slotIdx] ?? null);
+  }
+  const seek = document.getElementById("songSeek");
+  if (seek) seek.value = bar;
+  seqSlotsEl.querySelector(".song-label b").textContent = bar + "/" + songBars;
+}
+
+function renderSongSeek() {
+  document.getElementById("songSeek")?.remove();
+  if (songBars <= 8) return;
+  const seek = document.createElement("input");
+  seek.id = "songSeek";
+  seek.type = "range";
+  seek.min = 1;
+  seek.max = songBars;
+  seek.setAttribute("aria-label", t("songSeek"));
+  // One gradient segment per slot, even for a rhythm repeated 999 times.
+  const stops = playOrder.map(entry => {
+    const start = entry.firstBar - 1;
+    const hue = (entry.bank*137.5+36)%360;
+    return "hsl("+hue+" 50% 62%) "+start/songBars*100+"% "+(start+entry.repeat)/songBars*100+"%";
+  });
+  seek.style.setProperty("--song-track","linear-gradient(to right,"+stops.join(",")+")");
+  seek.oninput = () => seekToBar(+seek.value);
+  bankTabs.appendChild(seek);
+}
+
 function renderBankList() {
   if (!bankListEl) return;
+  bankTabs.classList.toggle("song", !dpPadModeActive);
+  const play = document.getElementById("dpArrangePlayBtn");
+  play.title = t(dpPadModeActive ? "dpArrangePlay" : "songPlay");
+  play.setAttribute("aria-label", play.title);
   if (dpPadModeActive) { renderDpBankList(); return; }
-  bankListEl.innerHTML = "";
+  const rail = makeSongRail(bankListEl, "rowBank", bankCount);
   for (let b = 0; b < bankCount; b++) {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -4745,7 +5914,7 @@ function renderBankList() {
       }
     });
     btn.addEventListener("pointerdown", (e) => _circleDragBegin(e, { kind: "bank", bank: b }, btn));
-    bankListEl.appendChild(btn);
+    rail.appendChild(btn);
   }
   const add = document.createElement("button");
   add.type = "button";
@@ -4753,10 +5922,9 @@ function renderBankList() {
   add.textContent = "+";
   add.title = t("addBank");
   add.setAttribute("aria-label", t("addBank"));
-  add.disabled = bankCount >= MAX_BANKS;
   add.addEventListener("click", addBank);
   bankListEl.appendChild(add);
-  appendBankRowCaption("rowBank");
+  alignHardwareBanks();
   refreshRevealEls(); // bank 按钮 DOM 重建后刷新 Reveal 缓存，使新 bank 立即参与光效
 }
 
@@ -4764,30 +5932,25 @@ function renderBankList() {
 function renderSeqSlots() {
   if (!seqSlotsEl) return;
   if (dpPadModeActive) { renderDpSeqSlots(); return; }
-  seqSlotsEl.innerHTML = "";
+  const rail = makeSongRail(seqSlotsEl, "songOrder", 0);
+  let bars = 0;
   sequence.forEach((slot, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.dataset.slot = i;
     if (slot) {
       btn.className = "seq-slot filled";
+      btn.classList.toggle("varied", !!slot.changes);
+      btn.classList.toggle("viewing", slot === editingSlot);
       btn.textContent = bankName(slot.bank);
       btn.setAttribute("aria-label", `${bankName(slot.bank)} \u00d7${slot.repeat}`);
-      const dots = document.createElement("span");
-      dots.className = "slot-repdots";
-      const shown = Math.min(slot.repeat, 4);
-      for (let d = 0; d < shown; d++) {
-        const dot = document.createElement("i");
-        dot.className = "rep-dot";
-        dots.appendChild(dot);
+      btn.title = t("songSlot", {a:bars+1, b:bars+slot.repeat, name:bankName(slot.bank)});
+      bars += slot.repeat;
+      if (slot.repeat > 1) {
+        const repeats = document.createElement("small");
+        repeats.textContent = "×" + slot.repeat;
+        btn.appendChild(repeats);
       }
-      if (slot.repeat > 4) {
-        const more = document.createElement("i");
-        more.className = "rep-num";
-        more.textContent = String(slot.repeat);
-        dots.appendChild(more);
-      }
-      btn.appendChild(dots);
     } else {
       btn.className = "seq-slot";
       btn.setAttribute("aria-label", t("seqSlotEmpty"));
@@ -4797,7 +5960,7 @@ function renderSeqSlots() {
     btn.addEventListener("pointerdown", (e) => _circleDragBegin(e, { kind: "slot", index: i }, btn));
     btn.addEventListener("click", () => {
       if (sequence[i]) {
-        setBank(sequence[i].bank); // 已填：预览该 bank
+        setBank(sequence[i].bank, sequence[i]);
       } else {
         enterPicking(i); // 空槽：进入拾取态
       }
@@ -4809,7 +5972,7 @@ function renderSeqSlots() {
       e.preventDefault();
       if (sequence[i]) promptSetRepeat(i);
     });
-    seqSlotsEl.appendChild(btn);
+    rail.appendChild(btn);
   });
   const add = document.createElement("button");
   add.type = "button";
@@ -4817,10 +5980,13 @@ function renderSeqSlots() {
   add.textContent = "+";
   add.title = t("addSlot");
   add.setAttribute("aria-label", t("addSlot"));
-  add.disabled = sequence.length >= MAX_BANKS * 2;
-  add.addEventListener("click", addSlot);
+  add.addEventListener("click", e => { e.stopPropagation(); addSlot(); });
   seqSlotsEl.appendChild(add);
+  renderSongSeek();
+  updateSongPosition();
+  alignHardwareBanks();
   lastHighlightSlot = -1; // DOM 重建，强制下次重新评估呼吸高亮
+  if (seqPlayArrangement) updateSeqSlotHighlight();
   refreshRevealEls(); // 槽位 DOM 重建后刷新 Reveal 缓存，使已填槽位可被点亮
 }
 
@@ -4835,22 +6001,73 @@ function appendBankRowCaption(key) {
   cap.setAttribute("data-i18n", key);
   cap.textContent = t(key);
   bankListEl.appendChild(cap);
+  alignHardwareBanks();
+}
+
+// The hardware toolbar has eight columns left after the transport controls.
+// Longer chains use full 20-column rows. Only the real theme reads these spans.
+function alignHardwareBanks() {
+  if (bankTabs.classList.contains("song")) {
+    bankTabs.removeAttribute("data-full-row");
+    return;
+  }
+  const banks = Array.from(bankListEl.children);
+  const slots = [...seqSlotsEl.children, document.getElementById("dpArrangePlayBtn")];
+  const count = banks.length + slots.length;
+  const columns = count <= 8 ? 8 : 20;
+  bankTabs.toggleAttribute("data-full-row", columns === 20);
+
+  function distribute(keys) {
+    for (let start = 0; start < keys.length; start += columns) {
+      const row = keys.slice(start, start + columns);
+      // Keep every letter key the same width, and every sequence slot the
+      // same width. Captions, add and play controls absorb any remainder.
+      const base = Math.floor(columns / row.length);
+      let spare = columns % row.length;
+      const groups = [
+        row.filter(key => key.matches(".bank-btn,.bank-cell")),
+        row.filter(key => key.matches(".seq-slot")),
+      ];
+      const controls = row.filter(key => !key.matches(".bank-btn,.bank-cell,.seq-slot"));
+      for (const group of groups.sort((a, b) => b.length - a.length)) {
+        const widen = spare > controls.length && spare >= group.length;
+        group.forEach(key => key.style.setProperty("--key-span", widen ? base + 1 : base));
+        if (widen) spare -= group.length;
+      }
+      controls.forEach((key, i) => {
+        const extra = Math.ceil(spare / (controls.length - i));
+        key.style.setProperty("--key-span", base + extra);
+        spare -= extra;
+      });
+    }
+  }
+  if (count > columns) {
+    distribute(banks);
+    distribute(slots);
+  } else {
+    distribute([...banks, ...slots]);
+  }
 }
 
 // 深拷贝一组层（断开与 bank 快照的引用，避免编辑互污染）
 function dpCloneLayers(layers) {
-  return (layers || []).map((l) => ({
+  if (!Array.isArray(layers)) return [];
+  return layers.filter(l => Number.isInteger(l?.length) && l.length > 0 &&
+    instruments.every((_, row) => Array.isArray(l.grid?.[row]) && l.grid[row].length >= l.length)
+  ).map((l) => ({
     length: l.length,
-    offset: l.offset || 0,
-    grid: l.grid.map((row) => row.slice()),
-    accents: (l.accents ? l.accents.map((row) => row.slice()) : dpNewAccents(l.length)),
+    offset: Number.isInteger(l.offset) && l.offset > 0 ? l.offset : 0,
+    grid: l.grid.map(row => row.slice()),
+    accents: instruments.map((_, i) => Array.isArray(l.accents?.[i]) ? l.accents[i].slice() : Array(l.length).fill(0)),
+    channels: instruments.map((_, i) => ({ ...l.channels?.[i] })),
   }));
 }
 
 // 点击已存 LoopX：把它的层快照还原回工作区再编辑（D6）
 function dpLoadBank(i) {
   if (i < 0 || i >= dpBanks.length) return;
-  if (dpLoopRecording) dpStopLoopRecord();
+  const restart = isPlaying && !dpPlayArrangement;
+  stop();
   dpLoopLayers = dpCloneLayers(dpBanks[i].layers);
   dpEditingBank = i;
   dpSelectedBank = i;
@@ -4858,6 +6075,7 @@ function dpLoadBank(i) {
   dpShowHint(t("dpBankLoaded", { n: bankName(i) }));
   dpUpdateLoopUI();
   renderDpBankList();
+  if (restart) start();
 }
 
 // 一段 bank 的总长度（步）= max(offset + length)
@@ -4872,6 +6090,7 @@ function dpLayersLength(layers) {
 
 // 「存为 LoopX」：把工作区所有层快照存入下一个空 bank（或覆盖正在编辑的 bank），随后清空工作区（D4/D6）
 function dpSaveAsLoopBank() {
+  if (dpLoopRecording) stop();
   if (!dpLoopLayers.length) {
     dpShowHint(t("dpSaveLoopNeed"));
     return;
@@ -4883,6 +6102,7 @@ function dpSaveAsLoopBank() {
     dpBanks[dpEditingBank].layers = layers;
     dpBanks[dpEditingBank].length = length;
     dpBanks[dpEditingBank].name = bankName(dpEditingBank);
+    dpSyncArrangement();
   } else {
     if (dpBanks.length >= MAX_BANKS) {
       dpShowHint(t("dpBankFull"));
@@ -4890,12 +6110,13 @@ function dpSaveAsLoopBank() {
     }
     dpBanks.push({ name: bankName(dpBanks.length), layers, length });
   }
-  dpClearLoops(); // 重置工作区与 bank 编辑态，并重新渲染 Loop 行 + 静默持久化
+  dpClearLoops(true); // 把已存 Loop 与接龙一起写回当前打击节奏
 }
 
 // 删除一个已存 Loop bank：从 dpBanks 移除，并同步接龙槽位对该 bank 的引用（丢弃/前移索引）
 async function dpDeleteBank(i) {
   if (i < 0 || i >= dpBanks.length) return;
+  const target = dpBanks[i];
   const go = await openDialogModal({
     title: t("tip"),
     message: t("dpDeleteLoopConfirm", { n: bankName(i) }),
@@ -4903,8 +6124,9 @@ async function dpDeleteBank(i) {
     confirmText: t("ok"),
     cancelText: t("cancel"),
   });
-  if (!go) return;
+  if (!go || !dpPadModeActive || dpBanks[i] !== target) return;
   dpBanks.splice(i, 1);
+  dpBanks.forEach((bank, index) => { bank.name = bankName(index); });
   dpSeq = dpSeq.reduce((acc, slot) => {
     if (slot && slot.type === "bank") {
       if (slot.bank === i) return acc; // 引用被删 bank 的槽直接丢弃
@@ -4915,16 +6137,15 @@ async function dpDeleteBank(i) {
   }, []);
   if (dpEditingBank === i) dpEditingBank = -1; else if (dpEditingBank > i) dpEditingBank -= 1;
   if (dpSelectedBank === i) dpSelectedBank = -1; else if (dpSelectedBank > i) dpSelectedBank -= 1;
-  if (dpPickingSlot >= dpSeq.length) dpPickingSlot = -1;
-  buildDpArrangement();
+  dpCommitSeqEdit();
   renderDpBankList();
-  renderDpSeqSlots();
   dpUpdateLoopUI();
-  dpSaveToRhythmSilent();
 }
 
 function renderDpBankList() {
   if (!bankListEl) return;
+  document.getElementById("songSeek")?.remove();
+  bankListEl.querySelector(".song-rail")?._resize?.disconnect();
   bankListEl.innerHTML = "";
   dpBanks.forEach((bk, i) => {
     const cell = document.createElement("span");
@@ -4937,7 +6158,7 @@ function renderDpBankList() {
     btn.title = t("dpLoadLoop");
     btn.setAttribute("aria-label", t("rowLoop") + " " + bankName(i));
     btn.addEventListener("click", () => {
-      if (dpPickingSlot !== -1 && typeof dpSetSeqBank === "function") { dpSetSeqBank(dpPickingSlot, i); dpExitPicking(); }
+      if (dpPickingSlot !== -1) dpSetSeqBank(dpPickingSlot, i);
       else { dpLoadBank(i); }
     });
     btn.addEventListener("pointerdown", (e) => _circleDragBegin(e, { kind: "bank", bank: i }, btn));
@@ -4959,6 +6180,8 @@ function renderDpBankList() {
 // 序列接龙渲染：完整编辑（拖放/点击换 bank/右键设次数/双击删除 + 两个“+”）
 function renderDpSeqSlots() {
   if (!seqSlotsEl) return;
+  const scroll = seqSlotsEl.scrollLeft;
+  seqSlotsEl.querySelector(".song-rail")?._resize?.disconnect();
   seqSlotsEl.innerHTML = "";
   dpSeq.forEach((slot, i) => {
     const btn = document.createElement("button");
@@ -4999,7 +6222,10 @@ function renderDpSeqSlots() {
   addBtn.setAttribute("aria-label", t("dpSeqAddRest"));
   addBtn.addEventListener("click", dpAddSeqRestSlot);
   seqSlotsEl.appendChild(addBtn);
+  alignHardwareBanks();
+  seqSlotsEl.scrollLeft = scroll;
   lastDpHighlightSlot = -1; // DOM 重建，下次重新评估呼吸高亮
+  if (dpPlayArrangement) dpUpdateSeqSlotHighlight(dpLastNote?.slot);
   refreshRevealEls(); // 槽位 DOM 重建后刷新 Reveal 缓存，使已填槽位可被点亮
 }
 
@@ -5022,6 +6248,22 @@ function dpMakeRepDots(repeat) {
   return dots;
 }
 
+// 接龙编辑后丢弃旧预排音符，继续原位置；工作区录制的时钟不受影响。
+function dpSyncArrangement() {
+  if (dpPlayArrangement && !dpSeq.length) stop();
+  if (dpPlayArrangement && isPlaying) {
+    dpRestartPlayback(notesInQueue.find(note => note.time >= audioCtx.currentTime));
+  } else buildDpArrangement();
+}
+
+function dpCommitSeqEdit(reveal = -1) {
+  dpExitPicking();
+  dpSyncArrangement();
+  renderDpSeqSlots();
+  if (reveal >= 0) dpRevealSlot(seqSlotsEl.children[reveal]);
+  dpSaveToRhythmSilent();
+}
+
 // 向接龙槽位写入 bank（i=-2 追加新槽；i>=0 替换；同 bank 递增 repeat）
 function dpSetSeqBank(i, bankIdx) {
   if (bankIdx < 0 || bankIdx >= dpBanks.length) return;
@@ -5037,9 +6279,7 @@ function dpSetSeqBank(i, bankIdx) {
   } else {
     return;
   }
-  buildDpArrangement();
-  renderDpSeqSlots();
-  dpSaveToRhythmSilent();
+  dpCommitSeqEdit(i === -2 ? dpSeq.length : i);
 }
 
 function dpAddSeqLoopSlot() {
@@ -5049,18 +6289,13 @@ function dpAddSeqLoopSlot() {
 
 function dpAddSeqRestSlot() {
   dpSeq.push({ type: "rest", bars: 1, repeat: 1 });
-  buildDpArrangement();
-  renderDpSeqSlots();
-  dpSaveToRhythmSilent();
+  dpCommitSeqEdit(dpSeq.length);
 }
 
 function dpClearSeqSlot(i) {
   if (i < 0 || i >= dpSeq.length) return;
   dpSeq.splice(i, 1);
-  if (dpPickingSlot === i) dpPickingSlot = -1;
-  buildDpArrangement();
-  renderDpSeqSlots();
-  dpSaveToRhythmSilent();
+  dpCommitSeqEdit(i);
 }
 
 // 拖动重排接龙槽位顺序（把 from 槽移到 to 槽位置）
@@ -5068,10 +6303,7 @@ function dpMoveSeqSlot(from, to) {
   if (from === to || from < 0 || from >= dpSeq.length || to < 0 || to >= dpSeq.length) return;
   const [item] = dpSeq.splice(from, 1);
   dpSeq.splice(to, 0, item);
-  if (dpPickingSlot >= 0) dpPickingSlot = -1;
-  buildDpArrangement();
-  renderDpSeqSlots();
-  dpSaveToRhythmSilent();
+  dpCommitSeqEdit(to);
 }
 
 async function dpPromptSeqRepeat(i) {
@@ -5085,39 +6317,46 @@ async function dpPromptSeqRepeat(i) {
     confirmText: t("ok"),
     cancelText: t("cancel"),
   });
-  if (val === null) return;
+  if (val === null || !dpPadModeActive || dpSeq[i] !== slot) return;
   const n = parseInt(val, 10);
   if (Number.isNaN(n)) return;
   slot.repeat = Math.max(1, Math.min(MAX_SLOT_REPEAT, n));
-  buildDpArrangement();
-  renderDpSeqSlots();
-  dpSaveToRhythmSilent();
+  dpCommitSeqEdit(i);
 }
 
 // pad 版拾取态：高亮顶部 Loop 行为可拾
 function dpEnterPicking(i) {
+  // 保留同一个按钮，第二次点击才会产生原生 dblclick，长列表也不会跳回开头。
+  seqSlotsEl.children[dpPickingSlot]?.classList.remove("pick-target");
   dpPickingSlot = i;
-  renderDpSeqSlots();
-  if (bankListEl) bankListEl.querySelectorAll(".bank-btn").forEach((b) => b.classList.add("pickable"));
+  seqSlotsEl.children[i]?.classList.add("pick-target");
+  bankListEl.querySelectorAll(".bank-btn").forEach(b => b.classList.toggle("pickable", i !== -1));
 }
 
 function dpExitPicking() {
-  dpPickingSlot = -1;
-  renderDpSeqSlots();
-  if (bankListEl) bankListEl.querySelectorAll(".bank-btn").forEach((b) => b.classList.remove("pickable"));
+  dpEnterPicking(-1);
 }
 
 // 接龙播放时更新当前段对应槽位呼吸高亮
 var lastDpHighlightSlot = -1;
-function dpUpdateSeqSlotHighlight() {
-  const entry = dpArrOrder.length ? dpArrOrder[dpArrSeg] : null;
-  const slotIdx = entry ? entry.slotIdx : -1;
+function dpUpdateSeqSlotHighlight(slotIdx = -1) {
   if (slotIdx === lastDpHighlightSlot) return;
   lastDpHighlightSlot = slotIdx;
   if (!seqSlotsEl) return;
-  seqSlotsEl.querySelectorAll(".seq-slot").forEach((el) => {
-    el.classList.toggle("playing-current", Number(el.dataset.slot) === slotIdx && slotIdx >= 0);
-  });
+  seqSlotsEl.querySelector(".playing-current")?.classList.remove("playing-current");
+  const slot = seqSlotsEl.children[slotIdx];
+  if (!slot?.classList.contains("seq-slot")) return;
+  slot.classList.add("playing-current");
+  if (!_circleDragState && dpPickingSlot < 0) dpRevealSlot(slot);
+}
+
+function dpRevealSlot(slot) {
+  if (slot && seqSlotsEl.clientWidth && seqSlotsEl.scrollWidth > seqSlotsEl.clientWidth) {
+    const left = slot.offsetLeft;
+    const right = left + slot.offsetWidth;
+    if (left < seqSlotsEl.scrollLeft) seqSlotsEl.scrollLeft = left;
+    else if (right > seqSlotsEl.scrollLeft + seqSlotsEl.clientWidth) seqSlotsEl.scrollLeft = right - seqSlotsEl.clientWidth;
+  }
 }
 
 // 由 dpSeq 展开接龙播放队列与总步数（bank 段 steps=bank.length；rest 段 steps=bars*STEPS）
@@ -5152,9 +6391,10 @@ function setSlotBank(i, bank) {
   if (bank < 0 || bank >= bankCount) return;
   const cur = sequence[i];
   if (cur && cur.bank === bank) {
-    cur.repeat = Math.min(MAX_SLOT_REPEAT, cur.repeat + 1);
+    cur.repeat = Math.min(999, cur.repeat + 1);
   } else {
     sequence[i] = { bank, repeat: 1 };
+    if (cur && editingSlot === cur) setBank(bank, sequence[i]);
   }
   buildPlayOrder();
   renderSeqSlots();
@@ -5164,7 +6404,8 @@ function setSlotBank(i, bank) {
 // 播放中更新序列槽位的呼吸高亮：当前 playSlotIdx 对应槽位加 .playing-current
 let lastHighlightSlot = -1;
 function updateSeqSlotHighlight() {
-  const entry = (seqPlayArrangement && playOrder.length) ? playOrder[playSlotIdx] : null;
+  updateSongPosition();
+  const entry = seqPlayArrangement ? soundingBar?.entry ?? playOrder[playSlotIdx] : null;
   const slotIdx = entry ? entry.slotIdx : -1;
   if (slotIdx === lastHighlightSlot) return;
   lastHighlightSlot = slotIdx;
@@ -5172,11 +6413,13 @@ function updateSeqSlotHighlight() {
   if (!container) return;
   container.querySelectorAll(".seq-slot").forEach((el) => {
     el.classList.toggle("playing-current", Number(el.dataset.slot) === slotIdx && slotIdx >= 0);
+    if (el.classList.contains("playing-current")) revealSongKey(el);
   });
 }
 
 function clearSlot(i) {
   if (i < 0 || i >= sequence.length) return;
+  if (editingSlot && editingSlot === sequence[i]) setBank(currentBank);
   sequence[i] = null;
   buildPlayOrder();
   renderSeqSlots();
@@ -5188,7 +6431,7 @@ async function promptSetRepeat(i) {
   if (!slot) return;
   const val = await openDialogModal({
     title: t("setRepeat"),
-    message: t("repeatHint"),
+    message: t("songRepeat"),
     type: "prompt",
     defaultValue: String(slot.repeat),
     confirmText: t("ok"),
@@ -5197,22 +6440,24 @@ async function promptSetRepeat(i) {
   if (val === null) return;
   const n = parseInt(val, 10);
   if (Number.isNaN(n)) return;
-  slot.repeat = Math.max(1, Math.min(MAX_SLOT_REPEAT, n));
+  slot.repeat = Math.max(1, Math.min(999, n));
   buildPlayOrder();
   renderSeqSlots();
   autoSaveCustomRhythm();
 }
 
 function addBank() {
-  if (bankCount >= MAX_BANKS) return;
   ensureBankCount(bankCount + 1);
   buildPlayOrder();
   renderBankList();
+  setBank(bankCount - 1);
+  autoSaveCustomRhythm();
 }
 
 function addSlot() {
   sequence.push(null);
-  renderSeqSlots();
+  enterPicking(sequence.length - 1);
+  autoSaveCustomRhythm();
 }
 
 // 拖动重排播放序列槽位顺序（把 from 槽移到 to 槽位置）
@@ -5258,6 +6503,207 @@ document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
 applyTranslations();
 updatePanelToggleAria();
 
+// The metronome has its own cursor. The shared transport owns its timer and RAF.
+const metro = {
+  viewVersion:0, active:false, meter:"4/4", division:1, levels:[2,1,1,1],
+  cursor:0, next:0, queue:[], last:null, taps:[], output:null
+};
+const metroEl = id => document.getElementById("metro"+id);
+function metroOptions(id, choices, selected, apply) {
+  const group=metroEl(id);
+  for(const choice of choices){
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="chip";
+    button.textContent=typeof choice==="number" ? "×"+choice : choice;
+    const select=on=>{
+      button.classList.toggle("active",on);
+      button.setAttribute("aria-pressed",String(on));
+    };
+    select(choice===selected);
+    button.onclick=()=>{
+      if(button.classList.contains("active"))return;
+      for(const item of group.children){
+        item.classList.remove("active");
+        item.setAttribute("aria-pressed","false");
+      }
+      select(true);
+      apply(choice);
+      renderMetroBeats();
+      resetMetro();
+      refreshSelectedCenters();
+    };
+    group.appendChild(button);
+  }
+}
+function renderMetroBeats(){
+  const row=metroEl("Beats");
+  row.replaceChildren();
+  metroEl("Meter").textContent=metro.meter;
+  metroEl("Tempo").textContent=bpm;
+  metro.levels.forEach((level,i)=>{
+    const beat=document.createElement("button");
+    beat.type="button";
+    beat.textContent=i+1;
+    const label=()=>{
+      beat.dataset.level=metro.levels[i];
+      beat.title=(i+1)+" · "+t(["metroRest","metroNormal","metroStrong"][metro.levels[i]]);
+      beat.setAttribute("aria-label",beat.title);
+    };
+    label();
+    beat.onclick=()=>{
+      metro.levels[i]=(metro.levels[i]+2)%3;
+      if (metro.active && isPlaying && metro.queue.some(event => event.beat === i)) rescheduleMetro();
+      visualizer.refreshMeter();
+      label();
+    };
+    row.appendChild(beat);
+  });
+}
+// Only replace future ticks. The already sounding click keeps its natural tail.
+// Scale the remaining fraction of this subdivision, not the end of the queue.
+function rescheduleMetro(ratio = 1) {
+  const now = audioCtx.currentTime;
+  drawMetro(now);
+  const first = metro.queue[0]?.time ?? metro.next;
+  metro.cursor -= metro.queue.length;
+  for (const tick of metro.queue) if (tick.source) stopSource(tick.source);
+  metro.queue.length = 0;
+  metro.next = now + Math.max(0, first - now) * ratio;
+  if (ratio !== 1) {
+    for (const tick of new Set([metro.last,metro.pulse])) {
+      if (!tick) continue;
+      tick.time = now - (now - tick.time) * ratio;
+      tick.duration = 60 / bpm;
+    }
+  }
+  scheduleMetro();
+}
+
+function resetMetro(){
+  for (const tick of metro.queue) if (tick.source) stopSource(tick.source);
+  if(metro.output){
+    metro.output.disconnect();
+    metro.output=null;
+  }
+  if (metro.active && isPlaying) visualizer.clear();
+  metro.next=(audioCtx?.currentTime || 0)+.045;
+  metro.cursor=0;
+  metro.queue.length=0;
+  metro.last=null;
+  metro.pulse=null;
+  visualizer.refreshMeter();
+  metroEl("Beat").textContent="1";
+  metroEl("Arm").removeAttribute("transform");
+  for(const b of metroEl("Beats").children)b.classList.remove("now");
+}
+function scheduleMetro(){
+  const now=audioCtx.currentTime;
+  if(!metro.output){
+    metro.output=audioCtx.createGain();
+    metro.output.gain.value=volume;
+    metro.output.connect(masterOut || audioCtx.destination);
+  }
+  if(metro.next<now)metro.next=now+.015;
+  // BPM counts the displayed beats, including eighth notes in 6/8.
+  const duration=60/bpm;
+  while(metro.next<now+.1){
+    const part=metro.cursor%metro.division;
+    const ordinal=Math.floor(metro.cursor/metro.division);
+    const beat=ordinal%metro.levels.length;
+    const level=metro.levels[beat];
+    const source=level ? dpClick(metro.next,!part && level===2,metro.output,part ? .36 : 1) : null;
+    metro.queue.push({time:metro.next,beat,ordinal,duration,part,level,source});
+    metro.cursor++;
+    metro.next+=duration/metro.division;
+  }
+}
+function drawMetro(now=audioCtx.currentTime){
+  let changed=false;
+  while(metro.queue.length && metro.queue[0].time<=now){
+    changed=true;
+    metro.pulse=metro.queue.shift();
+    if(metro.pulse.part)continue;
+    metro.last=metro.pulse;
+    metroEl("Beat").textContent=metro.last.beat+1;
+    [...metroEl("Beats").children].forEach((b,i)=>b.classList.toggle("now",i===metro.last.beat));
+  }
+  if(changed || (metro.last && !reducedMotion))visualizer.refreshMeter(!changed);
+  if(metro.last && !reducedMotion){
+    const {ordinal,time,duration}=metro.last;
+    const fraction=Math.min(1,(now-time)/duration);
+    const angle=-dial.limit*Math.cos(Math.PI*((ordinal%2)+fraction));
+    metroEl("Arm").setAttribute("transform",dial.rotate(angle));
+  }
+}
+// All dial coordinates are in the SVG viewBox. The needle tip follows this arc.
+const dial={
+  x:180,y:203,r:177,limit:45,
+  rotate(angle){return "rotate("+angle+" "+this.x+" "+this.y+")"}
+};
+function initMetro(){
+  const {x,y,r,limit}=dial;
+  const theta=limit*Math.PI/180;
+  const dx=r*Math.sin(theta), edge=y-r*Math.cos(theta);
+  metroEl("Arc").setAttribute("d",["M",x-dx,edge,"A",r,r,0,0,1,x+dx,edge].join(" "));
+  metroEl("Tip").setAttribute("cy",y-r);
+  for(let i=-30;i<=30;i++){
+    const tick=document.createElementNS("http://www.w3.org/2000/svg","path");
+    tick.setAttribute("d","M"+x+" "+(y-r-13)+"v"+(i%5 ? 5 : 13));
+    tick.setAttribute("stroke","currentColor");
+    tick.setAttribute("opacity",i%5 ? ".35" : "1");
+    tick.setAttribute("transform",dial.rotate(i*limit/30));
+    metroEl("Ticks").appendChild(tick);
+  }
+  metroOptions("Sigs",["2/4","3/4","4/4","5/4","6/8","7/8","9/8","12/8"],metro.meter,value=>{
+    metro.meter=value;
+    const count=parseInt(value,10);
+    metro.levels=Array.from({length:count},(_,i)=>i===0 || (count%3===0 && value.endsWith("/8") && i%3===0) ? 2 : 1);
+  });
+  metroOptions("Divs",[1,2,3,4],metro.division,value=>metro.division=value);
+  metroEl("Tap").onclick=()=>{
+    const now=performance.now();
+    const times=metro.taps;
+    if(now-times[times.length-1]>1800)times.length=0;
+    times.push(now);
+    if(times.length>6)times.shift();
+    if(times.length>1)setBpm(60000*(times.length-1)/(now-times[0]));
+  };
+  renderMetroBeats();
+}
+function switchView(mode){
+  const entering=mode==="metro";
+  if (entering === metro.active && (mode==="pad") === !!dpPadModeActive) return;
+  if (_circleDragState) _circleDragCleanup(_circleDragState);
+  metro.viewVersion++;
+  if (isPlaying || dpLoopRecording || activeSources.size) stop();
+  seqPlayArrangement = dpPlayArrangement = false;
+  dpPickingSlot = pickingSlot = -1;
+  closeChannelMorph();
+  closeClearConfirm();
+  clearBtn.disabled = mode !== "seq";
+  for (const id of ["channelDial","gainDial"]) document.getElementById(id).disabled = entering;
+  if(entering!==metro.active){
+    metro.active=entering;
+    visualizer.setMeter(entering ? metro : null);
+    appEl.classList.toggle("metro-active",entering);
+    metro.taps.length=0;
+    resetMetro();
+  }
+  setPadWorkspace(mode==="pad");
+  modeSwitchEl.querySelectorAll(".mode-btn").forEach(btn=>{
+    const on=btn.dataset.mode===mode;
+    btn.classList.toggle("active",on);
+    btn.setAttribute("aria-selected",String(on));
+  });
+  if(entering)renderMetroBeats();
+  refreshRevealEls();
+  refreshSelectedCenters();
+  scheduleRevealUpdate();
+  updateAppHeight();
+}
+initMetro();
+
 initUserSampleManager();
 loadCustomPatterns();
 loadDpRhythms();
@@ -5266,14 +6712,12 @@ updateRhythmActions();
 renderSampleChips();
 
 buildSequencer();
-buildSmartDrums();
 buildTrackVolumes();
 buildBeatMarkers();
 setupTimeSignature();
 updatePlayhead(currentStep);
 applyPatternAllBanks(currentRhythm);
 syncDomToBank();
-updateVisualization();
 setVolume(volume);
 setBpm(bpm);
 updateAppHeight();
@@ -5284,6 +6728,7 @@ const deleteRhythmBtn = document.getElementById("deleteRhythmBtn");
 
 if (saveRhythmBtn) {
   saveRhythmBtn.addEventListener("click", async () => {
+    if (dpPadModeActive || metro.active) return;
     const defaultName = isCustomRhythm(currentRhythm) ? currentRhythm : getUniqueCustomName();
     const name = await openDialogModal({
       title: t("saveRhythm"),
@@ -5320,7 +6765,7 @@ if (saveRhythmBtn) {
 
 if (renameRhythmBtn) {
   renameRhythmBtn.addEventListener("click", async () => {
-    if (!isCustomRhythm(currentRhythm)) return;
+    if (dpPadModeActive || metro.active || !isCustomRhythm(currentRhythm)) return;
     const newName = await openDialogModal({
       title: t("renameRhythm"),
       type: "prompt",
@@ -5335,7 +6780,7 @@ if (renameRhythmBtn) {
 
 if (deleteRhythmBtn) {
   deleteRhythmBtn.addEventListener("click", async () => {
-    if (!isCustomRhythm(currentRhythm)) return;
+    if (dpPadModeActive || metro.active || !isCustomRhythm(currentRhythm)) return;
     const confirmed = await openDialogModal({
       title: t("deleteRhythm"),
       message: t("deleteRhythmConfirm"),
@@ -5380,13 +6825,13 @@ var dpDotsScroll = null; // 合并时间线底部圆点滚动容器（与 seq-sc
 var dpLoopLayers = []; // 已完成录制的 loop 层：{ grid: 8×N, length, offset }
 var dpLoopRecording = false;
 var dpLoopCurrent = null; // 正在录制的 loop 层（点击 loop 预备，首次敲击才初始化）
-var dpPerfStart = null; // 停止状态下虚拟节拍时钟起点（performance.now）
 // 打击模式 loop 双模型：free=自由录制（敲多长算多长）；locked=固定长度（录制时循环常驻）
 var dpLoopMode = "free";
 var dpLoopBars = 2; // 本次录制层的小节数（1-8，可为任意正整数）
-var dpLoopAnchorTime = 0; // 最近一次 step0 的调度音频时刻（对齐用）
-var dpLoopRecordStartStep = 0; // 叠录开始时播放头所在 master 步，作为本层 offset
-var dpLoopRecordStartTime = 0; // 按下录制的音频时刻（本层内部量化的时间基准）
+var dpLastNote = null; // 已出声的最后一步；与尚未播放的 notesInQueue 一起用于吸附
+var dpNextTick = 0; // 下一次调度的绝对步号，主循环回绕时仍递增
+var dpLoopRecordStartStep = 0; // 本层在主循环中的起始步
+var dpLoopRecordStartTick = 0; // 该起始步在这一遍的绝对步号
 // —— 打击模式 Loop bank + 接龙序列（与音序 bankStates/sequence 完全隔离，pad 独立一套）——
 var dpBanks = [];              // 每个 = 一整段可变长 loop 快照 { name, layers:[{grid,length,offset}], length }
 var dpSeq = [];                // 接龙序列：{ type:'bank', bank, repeat } | { type:'rest', bars }
@@ -5402,17 +6847,14 @@ var DP_ACCENT_SNAP_WIN = 2;
 var dpAccentMode = false;
 let dpPadEls = [];
 let dpPadLayers = Array(DP_COUNT).fill(1);
-var dpStepEpoch = null; // 被 scheduleAudioStep 引用，须 var 提升避免 TDZ
 let dpHitTimeouts = Array(DP_COUNT).fill(null);
 let dpMenu = null;
 let dpEditing = null; // { index, mode: "move" | "resize", corner }
-let dpTouch = null; // { index, x, y, moved, long }
-let dpLongPressTimer = null;
+const dpTouches = new Map();
 let dpEditBar = null;
 let dpKeymapModal = null;
 let dpKeymapRows = [];
 let dpListeningKey = -1;
-let dpSuppressClick = false;
 
 const dpStageEl = document.getElementById("padStage");
 const dpSaveBtn = document.getElementById("dpSaveBtn");
@@ -5450,7 +6892,8 @@ function dpLoadKeyMap() {
       if (
         Array.isArray(arr) &&
         arr.length === DP_COUNT &&
-        arr.every((k) => typeof k === "string" && k.length > 0)
+        new Set(arr).size === DP_COUNT &&
+        arr.every(k => typeof k === "string" && k.length === 1 && !["l","m"," "].includes(k))
       ) {
         return arr;
       }
@@ -5473,9 +6916,9 @@ function dpDefaultLayout() {
     const col = i % 4;
     const row = Math.floor(i / 4);
     pads.push({
-      x: 1 + col * 25.2,
+      x: 1 + col * 25,
       y: 1.5 + row * 50.5,
-      w: 23.4,
+      w: 23,
       h: 47,
     });
   }
@@ -5489,12 +6932,12 @@ function dpLoadLayout() {
       const data = JSON.parse(raw);
       if (data && Array.isArray(data.pads) && data.pads.length === DP_COUNT) {
         return {
-          pads: data.pads.map((p) => ({
-            x: clampNum(Number(p.x) || 0, 0, 98),
-            y: clampNum(Number(p.y) || 0, 0, 98),
-            w: clampNum(Number(p.w) || 20, 8, 100),
-            h: clampNum(Number(p.h) || 20, 8, 100),
-          })),
+          pads: data.pads.map(p => {
+            const w = clampNum(Number(p.w) || 20, 8, 100);
+            const h = clampNum(Number(p.h) || 20, 15, 100);
+            return {x:clampNum(Number(p.x) || 0, 0, 100-w),
+              y:clampNum(Number(p.y) || 0, 0, 100-h), w, h};
+          }),
         };
       }
     }
@@ -5507,6 +6950,7 @@ function dpSaveLayout() {
   try {
     localStorage.setItem(DP_LAYOUT_KEY, JSON.stringify(dpLayout));
   } catch (e) {}
+  scheduleRevealPositionRefresh();
 }
 
 /* ---------- 构建 ---------- */
@@ -5565,6 +7009,22 @@ function dpApplyLayout() {
   });
 }
 
+function dpSnapshotPads() {
+  return {channels: {...dpChannelsByKit[currentKit]}, layers: [...dpPadLayers]};
+}
+
+function dpRestorePads(saved) {
+  const channels = dpChannelsByKit[currentKit] = {};
+  const available = new Set(getAllChannelsForKit(kits[currentKit]).map(ch => ch.key));
+  dpPadLayers = DP_PAD_ROWS.map((row, i) => {
+    const key = saved?.channels?.[row];
+    if (available.has(key)) channels[row] = key;
+    return clampNum(Math.trunc(saved?.layers?.[i]) || 1, 1, getMaxLayer(row));
+  });
+  dpRefreshPads();
+  if (audioCtx) loadSamples();
+}
+
 function dpRefreshPads() {
   if (!dpPadEls.length) return;
   dpPadEls.forEach((el, i) => {
@@ -5587,109 +7047,95 @@ function dpRefreshPads() {
     dots.forEach((dot, d) => dot.classList.toggle("on", d < layer));
     el.setAttribute(
       "aria-label",
-      `${channelDisplayName(channel)} — ${t("keyMapPad", { n: i + 1 })} (${(dpKeyMap[i] || "·").toUpperCase()})`
+      `${channelDisplayName(channel)} — ${t("keyMapPad", { n: i + 1 })} (${(dpKeyMap[i] || "·").toUpperCase()}) · ${t("dpLayer")} ${layer}/${maxLayer}`
     );
   });
+  if (dpEditing) dpRenderEditLayers();
 }
 
 /* ---------- pad 事件：桌面点击/右键，iPad 触摸（点按/长按/拖动/缩放） ---------- */
 function dpBindPadEvents(el, i) {
   el.addEventListener("click", () => {
-    if (dpSuppressClick) {
-      dpSuppressClick = false;
-      return;
+    if (!dpPadModeActive) return;
+    if (dpEditing) dpStartEdit(i);
+    else dpHitPad(i);
+  });
+  el.addEventListener("contextmenu", e => {
+    e.preventDefault();
+    if (!pointerCoarse) dpOpenMenu(i, { x:e.clientX, y:e.clientY });
+  });
+  if (!pointerCoarse) return;
+
+  // Prevent the compatibility click. A separate entry per finger lets chords,
+  // rolls and cancelled touches finish independently, even on the same pad.
+  function listen(name, fn) {
+    el.addEventListener(name, event => {
+      if (event.cancelable) event.preventDefault();
+      for (const finger of event.changedTouches) {
+        if (el.contains(finger.target)) fn(finger);
+      }
+    }, {passive:false});
+  }
+  listen("touchstart", finger => {
+    if (!dpPadModeActive || dpListeningKey >= 0) return;
+    if (dpEditing && dpTouches.size) return;
+    const touch = {index:i, x:finger.clientX, y:finger.clientY};
+    dpTouches.set(finger.identifier, touch);
+    if (dpEditing) {
+      if (dpEditing.index !== i) dpStartEdit(i);
+      const handle = finger.target.closest(".dp-handle");
+      dpEditing.mode = handle ? "resize" : "move";
+      dpEditing.corner = handle?.dataset.corner;
+      touch.edit = true;
+    } else if (dpLoopRecording || dpAccentMode || isPlaying) {
+      // During performance, quantize on contact, independent of hold duration.
+      touch.played = true;
+      dpHitPad(i);
+    } else if (dpTouches.size > 1) {
+      dpTouches.forEach(other => clearTimeout(other.timer));
+    } else {
+      touch.timer = setTimeout(() => {
+        if (dpTouches.get(finger.identifier) !== touch || !dpPadModeActive) return;
+        touch.edit = true;
+        dpStartEdit(i);
+      }, DP_LONG_PRESS_MS);
     }
-    if (dpEditing) return;
-    dpHitPad(i);
   });
-
-  el.addEventListener("contextmenu", (e) => {
-    if (pointerCoarse) return;
-    e.preventDefault();
-    dpOpenMenu(i, { x: e.clientX, y: e.clientY });
+  listen("touchmove", finger => {
+    const touch = dpTouches.get(finger.identifier);
+    if (!touch || touch.played) return;
+    const dx = finger.clientX - touch.x;
+    const dy = finger.clientY - touch.y;
+    if (touch.edit && dpEditing?.index === i) {
+      dpDragPad(i, dx, dy);
+      touch.x = finger.clientX;
+      touch.y = finger.clientY;
+    } else if (Math.hypot(dx, dy) > 12) {
+      touch.moved = true;
+      clearTimeout(touch.timer);
+    }
   });
-
-  if (pointerCoarse) {
-    el.addEventListener("touchstart", (e) => dpTouchStart(e, i), { passive: false });
-    el.addEventListener("touchmove", (e) => dpTouchMove(e, i), { passive: false });
-    el.addEventListener("touchend", (e) => dpTouchEnd(e, i), { passive: false });
-    el.addEventListener("touchcancel", () => dpTouchCancel(i), { passive: false });
+  function finish(finger, cancelled) {
+    const touch = dpTouches.get(finger.identifier);
+    if (!touch) return;
+    clearTimeout(touch.timer);
+    dpTouches.delete(finger.identifier);
+    if (touch.edit) {
+      el.classList.remove("dragging");
+      dpSaveLayout();
+    } else if (!cancelled && !touch.moved && !touch.played && !dpEditing) {
+      dpHitPad(i);
+    }
   }
+  listen("touchend", finger => finish(finger, false));
+  listen("touchcancel", finger => finish(finger, true));
 }
 
-function dpClearLongPress() {
-  if (dpLongPressTimer) {
-    clearTimeout(dpLongPressTimer);
-    dpLongPressTimer = null;
-  }
+function dpCancelTouches() {
+  dpTouches.forEach(touch => clearTimeout(touch.timer));
+  dpTouches.clear();
 }
-
-function dpTouchStart(e, i) {
-  dpSuppressClick = false; // 每次触摸开始先复位，避免上次拖动的残留标志吞掉本次点击
-  if (dpListeningKey >= 0) return;
-  if (dpEditing && dpEditing.index !== i) {
-    cancelDpEdit();
-  }
-  const t = e.touches[0];
-  if (!t) return;
-  dpTouch = { index: i, x: t.clientX, y: t.clientY, moved: false, long: false };
-  dpClearLongPress();
-
-  // 已在编辑模式：直接进入移动/缩放，无需等待长按
-  if (dpEditing && dpEditing.index === i) {
-    const handle = e.target.closest ? e.target.closest(".dp-handle") : null;
-    dpTouch.long = true;
-    dpEditing.mode = handle ? "resize" : "move";
-    dpEditing.corner = handle ? handle.dataset.corner : null;
-    return;
-  }
-
-  dpLongPressTimer = setTimeout(() => {
-    dpLongPressTimer = null;
-    if (!dpTouch || dpTouch.index !== i) return;
-    dpTouch.long = true;
-    dpStartEdit(i);
-  }, DP_LONG_PRESS_MS);
-}
-
-function dpTouchMove(e, i) {
-  if (!dpTouch || dpTouch.index !== i) return;
-  const t = e.touches[0];
-  if (!t) return;
-  const dx = t.clientX - dpTouch.x;
-  const dy = t.clientY - dpTouch.y;
-  if (dpEditing && dpEditing.index === i) {
-    e.preventDefault();
-    dpDragPad(i, dx, dy, t.clientX, t.clientY);
-    dpTouch.x = t.clientX;
-    dpTouch.y = t.clientY;
-    return;
-  }
-  if (!dpTouch.long && Math.hypot(dx, dy) > 12) {
-    dpTouch.moved = true;
-    dpClearLongPress();
-  }
-}
-
-function dpTouchEnd(e, i) {
-  dpClearLongPress();
-  if (!dpTouch || dpTouch.index !== i) return;
-  const { moved, long } = dpTouch;
-  const wasEditing = dpEditing && dpEditing.index === i;
-  dpTouch = null;
-  dpSuppressClick = true;
-  if (wasEditing) {
-    dpSaveLayout();
-    return;
-  }
-  if (long || moved) return;
-  dpHitPad(i);
-}
-
-function dpTouchCancel(i) {
-  dpClearLongPress();
-  if (dpTouch && dpTouch.index === i) dpTouch = null;
-}
+window.addEventListener("blur", dpCancelTouches);
 
 /* ---------- iPad 编辑模式：拖动移动 / 四角缩放 ---------- */
 function dpStartEdit(i) {
@@ -5705,6 +7151,8 @@ function dpStartEdit(i) {
 
 function cancelDpEdit() {
   if (!dpEditing) return;
+  dpCancelTouches();
+  closeDpMenu();
   dpEditing = null;
   dpPadEls.forEach((el) => el.classList.remove("editing", "dragging"));
   dpShowEditBar(false);
@@ -5712,87 +7160,105 @@ function cancelDpEdit() {
   dpSaveLayout();
 }
 
-function dpDragPad(i, dx, dy, clientX, clientY) {
-  const el = dpPadEls[i];
-  const stageRect = dpStageEl ? dpStageEl.getBoundingClientRect() : null;
-  if (!el || !stageRect || !stageRect.width || !stageRect.height) return;
-  // 指针位移/坐标为视觉像素，stageRect 为布局像素；zoom≠1 时先除以累计 zoom 对齐
-  const z = _effectiveZoom(dpStageEl) || 1;
-  dx /= z; dy /= z; clientX /= z; clientY /= z;
-  el.classList.add("dragging");
-  const l = dpLayout.pads[i];
+function dpDragPad(i, dx, dy) {
+  const rect = dpStageEl.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const scale = pointerRectScale(dpStageEl);
+  const width = rect.width * scale;
+  const height = rect.height * scale;
+  dx = dx * 100 / width;
+  dy = dy * 100 / height;
+  dpPadEls[i].classList.add("dragging");
+  const pad = dpLayout.pads[i];
   if (dpEditing.mode === "move") {
-    l.x = clampNum(l.x + (dx / stageRect.width) * 100, 0, 100 - l.w);
-    l.y = clampNum(l.y + (dy / stageRect.height) * 100, 0, 100 - l.h);
+    pad.x = clampNum(pad.x + dx, 0, 100 - pad.w);
+    pad.y = clampNum(pad.y + dy, 0, 100 - pad.h);
   } else {
-    dpResizePad(i, clientX, clientY, stageRect);
-  }
-  dpApplyLayout();
-}
-
-function dpResizePad(i, clientX, clientY, stageRect) {
-  const l = dpLayout.pads[i];
-  const px = ((clientX - stageRect.left) / stageRect.width) * 100;
-  const py = ((clientY - stageRect.top) / stageRect.height) * 100;
-  const minW = Math.max(10, (DP_MIN_SIZE_PX / stageRect.width) * 100);
-  const minH = Math.max(10, (DP_MIN_SIZE_PX / stageRect.height) * 100);
-  const corner = dpEditing.corner || "se";
-  const ax = corner === "nw" || corner === "sw" ? l.x + l.w : l.x; // 固定边（锚点）x
-  const ay = corner === "nw" || corner === "ne" ? l.y + l.h : l.y; // 固定边（锚点）y
-
-  if (corner === "nw" || corner === "sw") {
-    const newX = clampNum(Math.min(px, ax - minW), 0, Math.max(0, ax));
-    l.x = newX;
-    l.w = ax - newX;
-  } else {
-    l.w = clampNum(px - l.x, minW, 100 - l.x);
-  }
-  if (corner === "nw" || corner === "ne") {
-    const newY = clampNum(Math.min(py, ay - minH), 0, Math.max(0, ay));
-    l.y = newY;
-    l.h = ay - newY;
-  } else {
-    l.h = clampNum(py - l.y, minH, 100 - l.y);
+    // Relative deltas keep the opposite corner still even when the fingertip
+    // lands near the edge of the handle rather than at its center.
+    const corner = dpEditing.corner;
+    const minW = Math.max(8, DP_MIN_SIZE_PX * 100 / width);
+    const minH = Math.max(15, DP_MIN_SIZE_PX * 100 / height);
+    if (corner.includes("w")) {
+      const right = pad.x + pad.w;
+      pad.x = clampNum(pad.x + dx, 0, right - minW);
+      pad.w = right - pad.x;
+    } else pad.w = Math.min(100 - pad.x, Math.max(minW, pad.w + dx));
+    if (corner.includes("n")) {
+      const bottom = pad.y + pad.h;
+      pad.y = clampNum(pad.y + dy, 0, bottom - minH);
+      pad.h = bottom - pad.y;
+    } else pad.h = Math.min(100 - pad.y, Math.max(minH, pad.h + dy));
   }
   dpApplyLayout();
 }
 
 function dpShowEditBar(show) {
   if (!dpEditBar) return;
+  dpEditBar.hidden = !show;
   dpEditBar.classList.toggle("on", show);
+  if (show) dpRenderEditLayers();
+}
+
+function dpRenderEditLayers() {
+  const i = dpEditing.index;
+  const row = DP_PAD_ROWS[i];
+  const count = getMaxLayer(row);
+  const buttons = dpEditBar.querySelector(".dp-edit-layers");
+  buttons.replaceChildren();
+  const label = document.createElement("span");
+  label.textContent = t("dpLayer");
+  buttons.append(label);
+  for (let layer = 1; layer <= count; layer++) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = layer;
+    button.setAttribute("aria-label", t("dpLayer") + " " + layer);
+    button.setAttribute("aria-pressed", String(layer === Math.min(count, dpPadLayers[i])));
+    button.addEventListener("click", () => {
+      dpPadLayers[i] = layer;
+      dpRefreshPads();
+      buttons.children[layer].focus({preventScroll:true});
+    });
+    buttons.append(button);
+  }
 }
 
 function dpBuildEditBar() {
-  if (!dpStageEl || dpEditBar) return;
+  if (!dpStageEl || dpEditBar || !pointerCoarse) return;
   const bar = document.createElement("div");
   bar.className = "dp-edit-bar";
-
+  bar.hidden = true;
+  function action(key, onClick) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.i18n = key;
+    btn.textContent = t(key);
+    btn.addEventListener("click", onClick);
+    bar.append(btn);
+    return btn;
+  }
   const hint = document.createElement("span");
   hint.className = "dp-edit-hint";
+  hint.dataset.i18n = "dpEditHint";
   hint.textContent = t("dpEditHint");
-
-  const channelBtn = document.createElement("button");
-  channelBtn.type = "button";
-  channelBtn.textContent = t("dpChannel");
-  channelBtn.addEventListener("click", () => {
-    if (dpEditing) dpOpenMenu(dpEditing.index, null, true);
+  bar.append(hint);
+  action("dpChannel", () => dpOpenMenu(dpEditing.index, null, true));
+  const layers = document.createElement("div");
+  layers.className = "dp-edit-layers";
+  bar.append(layers);
+  action("dpResetLayout", async () => {
+    const reset = await openDialogModal({
+      title:t("dpResetLayout"), message:t("dpResetConfirm"), type:"confirm",
+      confirmText:t("dpResetLayout"), cancelText:t("cancel"),
+    });
+    if (!reset || !dpEditing) return;
+    dpLayout = dpDefaultLayout();
+    dpApplyLayout();
+    dpSaveLayout();
   });
-
-  const layerBtn = document.createElement("button");
-  layerBtn.type = "button";
-  layerBtn.textContent = t("dpLayer");
-  layerBtn.addEventListener("click", () => {
-    if (dpEditing) dpOpenMenu(dpEditing.index, null, true);
-  });
-
-  const doneBtn = document.createElement("button");
-  doneBtn.type = "button";
-  doneBtn.className = "primary";
-  doneBtn.textContent = t("dpDone");
-  doneBtn.addEventListener("click", () => cancelDpEdit());
-
-  bar.append(hint, channelBtn, layerBtn, doneBtn);
-  dpStageEl.appendChild(bar);
+  action("dpDone", cancelDpEdit).className = "primary";
+  dpStageEl.before(bar);
   dpEditBar = bar;
 }
 
@@ -5837,7 +7303,7 @@ function dpOpenMenu(i, pos, fromBar = false) {
     menu.appendChild(opt);
   });
 
-  if (maxLayer > 1) {
+  if (!fromBar && maxLayer > 1) {
     const layerTitle = document.createElement("div");
     layerTitle.className = "dp-menu-section-title";
     layerTitle.textContent = t("dpMenuLayerSection");
@@ -5892,7 +7358,8 @@ function dpOpenMenu(i, pos, fromBar = false) {
   });
 
   setTimeout(() => {
-    document.addEventListener("click", dpOutsideMenuClick, { once: true });
+    if (dpMenu !== menu) return;
+    document.addEventListener("click", dpOutsideMenuClick);
     document.addEventListener("keydown", dpMenuKeydown);
   }, 0);
 }
@@ -5909,6 +7376,7 @@ function dpMenuKeydown(e) {
 }
 
 function closeDpMenu() {
+  document.removeEventListener("click", dpOutsideMenuClick);
   if (dpMenu) {
     dpMenu.remove();
     dpMenu = null;
@@ -6015,7 +7483,7 @@ function dpStopKeyCapture() {
 }
 
 function dpKeyCaptureKeydown(e) {
-  if (dpListeningKey < 0) return;
+  if (dpListeningKey < 0 || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
   const i = dpListeningKey;
   if (e.key === "Escape") {
     e.preventDefault();
@@ -6026,7 +7494,7 @@ function dpKeyCaptureKeydown(e) {
   if (key.length !== 1 || key === " ") return; // 仅接受单个可打印字符
   key = key.toLowerCase();
   const conflictIdx = dpKeyMap.findIndex((k, idx) => k === key && idx !== i);
-  if (conflictIdx >= 0) {
+  if (conflictIdx >= 0 || key === "l" || key === "m") {
     const r = dpKeymapRows.find((r) => r.index === i);
     if (r) {
       r.row.classList.add("conflict");
@@ -6048,136 +7516,112 @@ function dpKeyCaptureKeydown(e) {
 /* ---------- 命中发声 + aura 光效 + 性能/loop 记录 ---------- */
 function dpHitPad(i) {
   const el = dpPadEls[i];
-  if (!el) return;
+  if (!el || !dpPadModeActive) return;
   if (dpEditing && dpEditing.index === i) return;
-  ensureAudio().then(() => {
-    const rowIdx = DP_PAD_ROWS[i];
-    const channel = getActiveChannel(rowIdx);
-    const maxLayer = Math.max(1, getMaxLayer(rowIdx));
-    const layer = Math.max(1, Math.min(dpPadLayers[i], maxLayer));
-    if (dpAccentMode) {
-      // 重音叠录：吸附到最近已有音符加/取消重音，内部处理发声，不新增音符层
-      dpApplyAccentAt(rowIdx, i, channel.key, maxLayer);
-    } else {
-      playInstrument(instruments[rowIdx], null, layer, channel.key);
-      // 实时量化：loop 录制走原始时间戳；普通打击写入性能缓冲
-      dpRecordHitToGrid(rowIdx, i, maxLayer);
-    }
+  // 在输入事件中取样，不等解码结束才读层级、通道或录制状态。
+  const rowIdx = DP_PAD_ROWS[i];
+  const channel = getActiveChannel(rowIdx);
+  const layer = Math.max(1, Math.min(dpPadLayers[i], getMaxLayer(rowIdx)));
+  if (dpAccentMode) dpApplyAccentAt(rowIdx, channel.key, layer);
+  else {
+    dpRecordHitToGrid(rowIdx, layer, channel.key);
+    dpMonitorHit(rowIdx, layer, channel);
+  }
+  if (document.documentElement.dataset.theme === "real" && dialTrack !== rowIdx) selectDialTrack(rowIdx);
+  dpFlashPad(el, i);
+}
 
-    // 按压 + 变白 + 描边光晕 + aura 扩散（重新触发时重置动画）
-    el.classList.remove("hit");
-    void el.offsetWidth;
-    el.classList.add("hit");
-    if (dpHitTimeouts[i]) clearTimeout(dpHitTimeouts[i]);
-    dpHitTimeouts[i] = setTimeout(() => {
-      el.classList.remove("hit");
-      if (lightingScheme === "aura") {
-        refreshSelectedCenters();
-        scheduleRevealUpdate();
+async function dpMonitorHit(rowIdx, layer, channel) {
+  const view = metro.viewVersion, kit = currentKit, request = transportVersion;
+  const current = () => dpPadModeActive && view === metro.viewVersion && kit === currentKit && request === transportVersion;
+  try {
+    if (audioCtx?.state !== "running" || !sampleBuffers[channel.key]?.[layer - 1]) {
+      await ensureAudio();
+      if (!current()) return;
+      if (!sampleBuffers[channel.key]?.[layer - 1]) await loadChannelBuffers(channel);
+    }
+  } catch (error) {
+    if (current()) dpShowHint(t("offlineAudioMissing"));
+    return;
+  }
+  if (current()) playInstrument(instruments[rowIdx], null, layer, channel.key);
+}
+
+function dpFlashPad(el, i) {
+  // 按压 + 变白 + 描边光晕 + aura 扩散（重新触发时重置动画）
+  if (!reducedMotion && el.classList.contains("hit") && el.getAnimations) {
+    for (const animation of el.getAnimations({ subtree: true })) {
+      if (["dp-pad-bounce", "dp-aura-burst", "dp-flash-burst"].includes(animation.animationName)) {
+        animation.currentTime = 0;
+        animation.play();
       }
-    }, 450);
-
+    }
+  }
+  el.classList.add("hit");
+  if (dpHitTimeouts[i]) clearTimeout(dpHitTimeouts[i]);
+  dpHitTimeouts[i] = setTimeout(() => {
+    el.classList.remove("hit");
     if (lightingScheme === "aura") {
-      refreshSelectedCenters();
-      scheduleRevealUpdate();
+      schedulePadRefresh();
     }
-    if (navigator.vibrate) {
-      try { navigator.vibrate(10); } catch (e) {}
-    }
-  });
+  }, 450);
+
+  if (lightingScheme === "aura") {
+    schedulePadRefresh();
+  }
+  if (navigator.vibrate) {
+    try { navigator.vibrate(10); } catch (e) {}
+  }
 }
 
-// 量化当前命中到时间轴步进。
-// 播放中：以音序网格时间轴为准（合并时间线下 0..63）；
-// 停止时：以第一次命中为第 0 步起算虚拟节拍时钟，自由打击也能被记录。
-function dpQuantizeStep() {
-  if (audioCtx && isPlaying && dpStepEpoch != null) {
-    const stepDur = 60 / bpm / 4;
-    const frac = (audioCtx.currentTime - dpStepEpoch) / stepDur;
-    const k = Math.round(frac);
-    if (mergedTimeline) {
-      // 在 [起点, 终点] 范围内量化（循环长度 = 终点 - 起点 + 1）
-      const len = Math.max(1, dpLoopMarker - dpStartMarker + 1);
-      const local = (((currentStep - dpStartMarker) + k) % len + len) % len;
-      return dpStartMarker + local;
-    }
-    return ((currentStep + k) % STEPS + STEPS) % STEPS;
+// 在已经响过的最后一步与已调度的下一步之间吸附。调速或前瞻跨越循环
+// 终点时仍使用真实的 Web Audio 时刻，不能拿调度器正在排的 step 当作可闻步。
+function dpNearestStep() {
+  if (!isPlaying || !audioCtx) return null;
+  const now = audioCtx.currentTime;
+  let nearest = dpLastNote;
+  for (const note of notesInQueue) {
+    if (!nearest || Math.abs(note.time - now) <= Math.abs(nearest.time - now)) nearest = note;
+    if (note.time >= now) break;
   }
-  // 停止状态：虚拟时钟
-  const stepDurMs = 60000 / bpm / 4;
-  if (dpPerfStart == null) {
-    dpPerfStart = performance.now();
-    return 0;
-  }
-  const elapsed = performance.now() - dpPerfStart;
-  return Math.min(DP_TOTAL_STEPS - 1, Math.round(elapsed / stepDurMs));
+  return nearest;
 }
 
-// locked 固定长度（步数）：小节数 × 每小节步数
 function dpFixedLen() {
   return Math.max(STEPS, (Math.floor(dpLoopBars) || 1) * STEPS);
 }
 
-// 已建立 loop 的最大长度（叠录时新层对齐到它）
-function dpLoopEstablishedLen() {
-  let len = 0;
-  dpLoopLayers.forEach((l) => {
-    const nl = Math.floor(l.length) || 0;
-    if (nl > len) len = nl;
-  });
-  return len;
-}
-
-// 把一个音频时刻 at 映射到运行中循环的步位（0..len-1）：以 step0 锚点 + 当前 bpm 量化。
-// 用音频时钟统一，容忍 at 落在锚点之前（调度前瞻）经取模回映到本循环末尾。
-function dpStepFromAudio(at, len) {
-  if (!(len > 0)) return 0;
-  const stepDur = 60 / bpm / 4;
-  if (!(stepDur > 0)) return 0;
-  const loopDur = stepDur * len;
-  let phase = at - dpLoopAnchorTime;
-  phase = ((phase % loopDur) + loopDur) % loopDur; // [0, loopDur)
-  let step = Math.round(phase / stepDur);
-  step = ((step % len) + len) % len;
-  return step;
-}
-
-// 把一个命中写入网格（同格后击覆盖，绝不回叠）
-function dpPlaceLoopHit(cur, hit, step, len) {
-  const row = hit.row;
-  if (row < 0 || row >= cur.grid.length) return;
-  if (step < 0 || step >= len) return;
-  const maxLayer = Math.max(1, getMaxLayer(row));
-  const hitLayer = Math.max(1, Math.min(hit.layer ?? 1, maxLayer));
-  cur.grid[row][step] = hitLayer;
-}
-
 // locked 数拍用的轻量 click：短促方波，强拍音高/音量略高；走 masterOut。
-function dpClick(when, strong) {
-  if (!audioCtx) return;
+function dpClick(when, strong, output = null, scale = 1) {
+  if (!audioCtx || (!output && volume <= 0)) return;
   try {
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     osc.type = "square";
     osc.frequency.value = strong ? 1500 : 900;
     const t0 = Math.max(when, audioCtx.currentTime);
-    const peak = strong ? 0.16 : 0.09;
+    const peak = (strong ? 0.16 : 0.09) * scale * (output ? 1 : volume);
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(peak, t0 + 0.001);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
     osc.connect(g);
-    g.connect(masterOut || audioCtx.destination);
+    g.connect(output || masterOut || audioCtx.destination);
+    if (!output) {
+      activeSources.add(osc);
+      osc.onended = () => { activeSources.delete(osc); osc.disconnect(); };
+    }
     osc.start(t0);
     osc.stop(t0 + 0.06);
+    return osc;
   } catch (e) {}
 }
 
 // locked 录第一遍时的视觉拍子脉冲（与 click 同步）：闪一下 #dpBeatDot
 function dpPulseBeatDot(strong) {
   const el = document.getElementById("dpBeatDot");
-  if (!el) return;
+  if (!el || reducedMotion) return;
   el.classList.remove("beat", "beat-strong");
-  void el.offsetWidth; // 重置动画
+  el.classList.toggle("pulse-alt"); // Retrigger consecutive beats without a synchronous layout.
   el.classList.add(strong ? "beat-strong" : "beat");
 }
 
@@ -6219,21 +7663,23 @@ function dpUpdateBeatNumbers(step) {
       bar = Math.min(total, Math.floor(step / STEPS) + 1);
     }
     if (total > 1) {
-      barEl.textContent = bar + "/" + total;
+      const label = bar + "/" + total;
+      if (barEl.textContent !== label) barEl.textContent = label;
       barEl.classList.add("show");
     } else {
       barEl.classList.remove("show");
-      barEl.textContent = "";
+      if (barEl.textContent) barEl.textContent = "";
     }
   }
 }
 
 // 在 rowIdx 行、距 masterStep ±win 的圆形窗口内，找最近的“已有音符”格；命中返回 {li,pos}，否则 null
-function dpAccentNearestNote(rowIdx, masterStep, win) {
+function dpAccentNearestNote(rowIdx, masterStep, win, channelKey, sampleLayer) {
   const L = dpPlayheadLoopLength();
   if (L <= 0 || !dpLoopLayers.length) return null;
   const ts = ((masterStep % L) + L) % L;
   for (let d = 0; d <= win; d++) {
+    let best = null, bestScore = -1;
     const deltas = d === 0 ? [0] : [-d, d];
     for (const delta of deltas) {
       const m = (((ts + delta) % L) + L) % L;
@@ -6243,23 +7689,28 @@ function dpAccentNearestNote(rowIdx, masterStep, win) {
         const off = layer.offset || 0, len = Math.max(1, layer.length || 0);
         if (m < off) continue;
         const pos = (m - off) % len;
-        if (layer.grid[rowIdx][pos] > 0) return { li, pos };
+        const value = layer.grid[rowIdx][pos];
+        if (!value) continue;
+        // 同一个垫、同一时刻可能录了两种乐器，优先匹配当前通道和层级。
+        const score = (dpNoteChannel(layer, rowIdx, pos) === channelKey ? 2 : 0) + (value === sampleLayer ? 1 : 0);
+        if (score > bestScore) { best = { li, pos }; bestScore = score; }
       }
     }
+    if (best) return best;
   }
   return null;
 }
 
 // 重音叠录：按当前播放头时刻吸附到该 pad 行最近的已有音符，只叠加（置 1）不取消。
 // 不新增音符层；命中才发声反馈，未命中仅提示。要求传输在跑且处于工作区（非接龙/非录制）。
-function dpApplyAccentAt(rowIdx, padIndex, channelKey, maxLayer) {
+function dpApplyAccentAt(rowIdx, channelKey, sampleLayer) {
   const L = dpPlayheadLoopLength();
   if (!audioCtx || !isPlaying || dpPlayArrangement || dpLoopRecording || L <= 0 || !dpLoopLayers.length) {
     dpShowHint(t("dpAccentNeedWorkspace"));
     return;
   }
-  const tapStep = dpStepFromAudio(audioCtx.currentTime, L);
-  const tgt = dpAccentNearestNote(rowIdx, tapStep, DP_ACCENT_SNAP_WIN);
+  const tapStep = dpNearestStep()?.step ?? 0;
+  const tgt = dpAccentNearestNote(rowIdx, tapStep, DP_ACCENT_SNAP_WIN, channelKey, sampleLayer);
   if (!tgt) { dpShowHint(t("dpAccentNoNote")); return; }
   const layer = dpLoopLayers[tgt.li];
   // 确保 accents 存在且与当前行/长度对齐（旧数据或长度变化时补齐）
@@ -6272,123 +7723,80 @@ function dpApplyAccentAt(rowIdx, padIndex, channelKey, maxLayer) {
   }
   // 只叠加不取消：录制中敲到已带重音的音符仍保持重音
   layer.accents[rowIdx][tgt.pos] = 1;
-  // 反馈发声：峰值预览（重音）
-  playInstrument(instruments[rowIdx], null, maxLayer, channelKey, undefined, true);
+  // 重音只改变增益，反馈声也使用目标音符的原通道和层级。
+  playInstrument(instruments[rowIdx], null, layer.grid[rowIdx][tgt.pos], dpNoteChannel(layer, rowIdx, tgt.pos), undefined, true);
   dpSaveToRhythmSilent();
 }
 
-// 记录进行中的 loop 层。打击模式与音序完全独立：
-// 按下 loop 只是预备，首次敲击定时间基准，再次按下 loop 结束。
-// free 首遍用相对时间；locked/叠录用音频时钟对齐到正在播放的循环起点。BPM 以传输设置为准，不做自动测速。
-function dpRecordHitToGrid(rowIdx, padIndex, maxLayer) {
+// 每次只量化当前输入。停播、调速、切换垫通道都不会重算之前的音符。
+// 同一录制层同一格后击覆盖，独立录制层则可以在同一时刻发不同音色。
+function dpRecordHitToGrid(row, layer, key) {
   if (!dpLoopRecording) return;
   const now = performance.now();
-  const at = audioCtx ? audioCtx.currentTime : null;
+  const freeFirst = dpLoopMode === "free" && !dpLoopLayers.length;
   if (!dpLoopCurrent) {
-    dpPerfStart = now;
-    // 初始网格宽度按当前上下文：locked=固定长度；free 叠录=既有长度；否则 STEPS
-    let initLen = STEPS;
-    if (dpLoopMode === "locked") initLen = dpFixedLen();
-    else if (dpLoopLayers.length > 0) initLen = dpLoopEstablishedLen() || STEPS;
+    const source = dpLoopLayers[dpReRecordIdx];
+    const length = source?.length || (dpLoopMode === "locked" ? dpFixedLen() : dpPlayheadLoopLength());
     dpLoopCurrent = {
-      grid: dpEmptyGrid(initLen),
-      accents: dpNewAccents(initLen),
-      rawHits: [],
+      length,
+      offset: dpLoopRecordStartStep,
+      grid: dpEmptyGrid(length),
+      accents: dpNewAccents(length),
+      channels: instruments.map(() => ({})),
       startT: now,
-      lastLocal: -1,
-      length: initLen,
     };
   }
-  // 记录 pad 当前选定的实际层级，回放时据此发声（而非命中计数），避免层泄漏/串音
-  const hitLayer = Math.max(1, Math.min(dpPadLayers[padIndex], maxLayer));
-  dpLoopCurrent.rawHits.push({ row: rowIdx, t: now, at, layer: hitLayer });
-  dpQuantizeLoopCurrent(); // 量化并重建 loop 层网格
+  const cur = dpLoopCurrent;
+  let step;
+  if (freeFirst) {
+    // 自由首遍从第一次命中计时，按整小节扩展，保留已写入的格子。
+    step = Math.max(0, Math.round((now - cur.startT) * bpm / 15000));
+    if (step >= cur.length) {
+      const length = (Math.floor(step / STEPS) + 1) * STEPS;
+      for (const grid of [cur.grid, cur.accents]) {
+        for (const cells of grid) {
+          cells.length = length;
+          cells.fill(0, cur.length);
+        }
+      }
+      cur.length = length;
+    }
+  } else {
+    const note = dpNearestStep();
+    // 新层比旧循环长时，穿过旧循环的第 0 步仍须接着写到下一小节。
+    const extendsLoop = cur.offset + cur.length > dpPlayheadLoopLength();
+    const local = !note ? 0 : extendsLoop ? note.tick - dpLoopRecordStartTick : note.step - cur.offset;
+    step = ((local % cur.length) + cur.length) % cur.length;
+  }
+  cur.grid[row][step] = layer;
+  cur.channels[row][step] = key;
 }
 
-// 按当前上下文三选一量化，重建当前录制层网格（仅 loop 层，绝不写入音序网格）。
-function dpQuantizeLoopCurrent() {
-  const cur = dpLoopCurrent;
-  if (!cur) return;
-  const alignedClock = isPlaying && dpLoopAnchorTime > 0;
-
-  // A) locked：本层独立长度 + offset。内部量化用“相对按下时刻的经过步数”
-  //    （与主循环长度无关，允许本层比现有循环更长、跨多个旧循环）；offset 则按音频时钟定主循环位
-  if (dpLoopMode === "locked") {
-    const len = dpFixedLen();                  // 本层小节数 × STEPS
-    const offset = dpLoopRecordStartStep || 0;  // 叠录起始步（首层为 0）
-    const stepDur = 60 / bpm / 4;               // 每步时长（秒）
-    cur.length = len;
-    cur.offset = offset;
-    cur.grid = dpEmptyGrid(len);
-    cur.accents = dpNewAccents(len);
-    let last = -1;
-    cur.rawHits.forEach((hit) => {
-      const at = hit.at != null ? hit.at : dpLoopRecordStartTime;
-      let local = stepDur > 0 ? Math.round((at - dpLoopRecordStartTime) / stepDur) : 0;
-      if (!(local >= 0)) local = 0;
-      const step = ((local % len) + len) % len;
-      dpPlaceLoopHit(cur, hit, step, len);
-      if (step > last) last = step;
+// 重录、撤销或删除某层时，撤回该层已提前排入音频图的音符。其余层不受影响。
+function dpCancelLayer(layer) {
+  for (const note of notesInQueue) {
+    if (!note.hits) continue;
+    note.hits = note.hits.filter(hit => {
+      if (hit.layer !== layer) return true;
+      stopSource(hit.source);
+      return false;
     });
-    cur.lastLocal = last;
-    return;
   }
-
-  // B) free 叠录（已有层且正在播放）：对齐到既有循环长度与起点
-  if (dpLoopLayers.length > 0 && alignedClock) {
-    const len = dpLoopEstablishedLen() || STEPS;
-    cur.length = len;
-    cur.grid = dpEmptyGrid(len);
-    cur.accents = dpNewAccents(len);
-    let last = -1;
-    cur.rawHits.forEach((hit) => {
-      const at = hit.at != null ? hit.at : dpLoopAnchorTime;
-      const step = dpStepFromAudio(at, len);
-      dpPlaceLoopHit(cur, hit, step, len);
-      if (step > last) last = step;
-    });
-    cur.lastLocal = last;
-    return;
-  }
-
-  // C) free 首遍：以首个命中为第 0 步，绝对步不回绕，长度向上取整到整小节
-  const stepDurMs = 60000 / bpm / 4;
-  let maxStep = -1;
-  cur.rawHits.forEach((hit) => {
-    let step = Math.round((hit.t - cur.startT) / stepDurMs);
-    if (!(step >= 0)) step = 0;
-    hit.qStep = step;
-    if (step > maxStep) maxStep = step;
-  });
-  const length = maxStep < 0 ? STEPS : Math.max(STEPS, (Math.floor(maxStep / STEPS) + 1) * STEPS);
-  cur.length = length;
-  cur.grid = dpEmptyGrid(length);
-  cur.accents = dpNewAccents(length);
-  cur.lastLocal = maxStep;
-  cur.rawHits.forEach((hit) => dpPlaceLoopHit(cur, hit, hit.qStep, length));
 }
 
 /* ---------- 播放闪烁（loop 自动播放：只闪 pad 上的小圆点） ---------- */
 function dpUpdateSoundingPads(step) {
   if (!dpPadModeActive) return;
-  const soundingRows = new Set();
-  // loop 层当前步有声音的行（各层按自身长度取模，支持超出 16 步的长 loop）
-  dpLoopLayers.forEach((layer) => {
-    const len = Math.max(1, layer.length);
-    const ls = ((step % len) + len) % len;
-    layer.grid.forEach((row, r) => {
-      if (row[ls] > 0) soundingRows.add(r);
-    });
-  });
+  // 读取真正发声的那一步，避免接龙休止、带 offset 的层或重录静音层误闪。
+  const hits = dpLastNote?.step === step ? dpLastNote.hits : [];
+  const soundingRows = new Set(hits.map(hit => hit.row));
 
   // 播放时只让 pad 上的层级小圆点闪动，不给整个 pad 加效果
   dpPadEls.forEach((el, i) => {
     const on = soundingRows.has(DP_PAD_ROWS[i]);
-    el.classList.remove("sounding");
-    if (on) {
-      void el.offsetWidth; // 重置小圆点闪动动画，保证连续步进每步都闪
-      el.classList.add("sounding");
-    }
+    // 连续两步同一行发声时切换动画名，避免 offsetWidth 同步布局。
+    if (on) el.classList.toggle("dot-alt");
+    el.classList.toggle("sounding", on);
   });
 }
 
@@ -6405,7 +7813,7 @@ function dpScrollStepIntoView(step) {
 
 // 合并时间线：强制 dotsScroll 宽度 = seq-scroll 宽度，dotsGrid 宽度 = seq-scroll 内容宽度，
 // 使二者可滚动范围一致、圆点与 pad 列对齐滚动。
-// seq-scroll 内容宽度包含 seq-grid + glowCanvas 等，所以用 scrollWidth 而非固定计算值。
+// seq-scroll 内容宽度包含 seq-grid，所以用 scrollWidth 而非固定计算值。
 // 用 rAF 等待 buildSequencer 后的布局完成；窗口缩放时也需重新同步。
 function dpSyncDotsScrollWidth() {
   if (!mergedTimeline) return;
@@ -6440,7 +7848,8 @@ function dpRefreshTimelineLength(reset = false) {
   if (reset) dpMarkerManual = false;
   if (!dpMarkerManual) {
     dpStartMarker = 0;
-    dpLoopMarker = Math.max(15, Math.max(0, maxStep)); // 至少一整小节，保证循环拍感完整
+    const bars = arrangements[currentRhythm]?.length || 1;
+    dpLoopMarker = Math.max(bars * STEPS - 1, maxStep); // 至少一整小节，保证循环拍感完整
   }
   const minNeeded = Math.max(dpContentEnd, dpLoopMarker, dpStartMarker, -1) + 1;
   if (reset) {
@@ -6599,7 +8008,6 @@ function dpSetMerged(on) {
   buildBeatMarkers();
   if (!on) setBank(0);
   syncDomToBank();
-  updateVisualization();
   updatePlayhead(currentStep);
   updateAppHeight();
   if (lightingScheme === "aura") {
@@ -6614,6 +8022,7 @@ function dpSetMerged(on) {
 // 节奏的核心是「接龙内容」：已存的各 Loop bank + 接龙序列 dpSeq；工作区 layers 仅作草稿一并保存。
 // 存为 Loop 会清空工作区，故此处不能以 layers 是否有内容作为可保存的判据。
 async function dpSaveToRhythm() {
+  if (dpLoopRecording) stop();
   const hasArrangement = dpBanks.length > 0 || dpSeq.length > 0;
   if (!dpLoopLayers.length && !hasArrangement) {
     dpShowHint(t("dpSaveEmpty"));
@@ -6630,20 +8039,52 @@ async function dpSaveToRhythm() {
   if (name === null) return;
   const trimmed = name.trim();
   if (!trimmed) return;
-  dpRhythms[trimmed] = {
-    layers: dpLoopLayers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) })),
+  if (Object.hasOwn(dpRhythms, trimmed) && trimmed !== dpCurrentRhythm) {
+    const overwrite = await openDialogModal({
+      title:t("dpSaveRhythm"), message:t("overwriteConfirm"), type:"confirm",
+      confirmText:t("save"), cancelText:t("cancel"),
+    });
+    if (!overwrite) return;
+  }
+  const next = { ...dpRhythms, [trimmed]: { ...dpSnapshotRhythm(), createdAt: Date.now() } };
+  const source = trimmed !== dpCurrentRhythm ? dpCurrentRhythm : undefined;
+  if (!saveDpRhythmsToStorage(next, source)) return;
+  dpRhythms = next;
+  dpCurrentRhythm = trimmed;
+  renderRhythmChips();
+  selectDpRhythmChip(trimmed);
+}
+
+function dpSnapshotRhythm() {
+  return {
+    layers: dpCloneLayers(dpLoopLayers),
     banks: dpSerializeBanks(),
     seq: dpSerializeSeq(),
+    pads: dpSnapshotPads(),
     bpm,
     kit: currentKit,
     mode: dpLoopMode,
     bars: dpLoopBars,
-    createdAt: Date.now(),
   };
-  dpCurrentRhythm = trimmed;
-  saveDpRhythmsToStorage();
-  renderRhythmChips();
-  selectDpRhythmChip(trimmed);
+}
+
+function dpLoadRhythm(name) {
+  const rhythm = dpRhythms[name];
+  if (!rhythm || !dpPadModeActive) return;
+  cancelDpEdit();
+  stop();
+  dpCurrentRhythm = name;
+  dpLoopLayers = dpCloneLayers(rhythm.layers);
+  dpRestoreBanksSeq(rhythm);
+  dpLoopMode = rhythm.mode === "locked" ? "locked" : "free";
+  if (Number.isInteger(rhythm.bars) && rhythm.bars >= 1 && rhythm.bars <= 8) dpLoopBars = rhythm.bars;
+  if (Number.isFinite(rhythm.bpm)) setBpm(rhythm.bpm);
+  if (rhythm.kit && rhythm.kit !== currentKit) setKit(rhythm.kit);
+  dpRestorePads(rhythm.pads);
+  selectDpRhythmChip(name);
+  renderDpBankList();
+  renderDpSeqSlots();
+  dpUpdateLoopUI();
 }
 
 // banks 序列化：去 grid 之外的冗余（保留 grid/length/offset），每层不带 rawHits
@@ -6651,7 +8092,7 @@ function dpSerializeBanks() {
   return dpBanks.map((bk) => ({
     name: bk.name,
     length: bk.length || dpLayersLength(bk.layers),
-    layers: (bk.layers || []).map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) })),
+    layers: dpCloneLayers(bk.layers),
   }));
 }
 // seq 序列化：原样（{type,bank,repeat}|{type,bars}），bank 下标越界则剔除
@@ -6669,18 +8110,15 @@ function dpSerializeSeq() {
 // 静默持久化：仅当已有当前节奏时，把 banks/seq/layers 写回，不弹命名框
 function dpSaveToRhythmSilent() {
   if (!dpCurrentRhythm || !dpRhythms[dpCurrentRhythm]) return;
-  dpRhythms[dpCurrentRhythm].banks = dpSerializeBanks();
-  dpRhythms[dpCurrentRhythm].seq = dpSerializeSeq();
-  dpRhythms[dpCurrentRhythm].layers = dpLoopLayers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) }));
+  dpRhythms[dpCurrentRhythm] = { ...dpRhythms[dpCurrentRhythm], ...dpSnapshotRhythm() };
   saveDpRhythmsToStorage();
 }
 // 从节奏对象还原 dpBanks/dpSeq（旧数据无 banks/seq → 空数组，向后兼容）
 function dpRestoreBanksSeq(r) {
-  dpBanks = (r && Array.isArray(r.banks)) ? r.banks.map((bk) => ({
-    name: bk.name,
-    length: bk.length || dpLayersLength(bk.layers),
-    layers: dpCloneLayers(bk.layers),
-  })) : [];
+  dpBanks = (r && Array.isArray(r.banks)) ? r.banks.map((bk, i) => {
+    const layers = dpCloneLayers(bk?.layers);
+    return { name: bk?.name || bankName(i), length: dpLayersLength(layers), layers };
+  }) : [];
   dpSeq = (r && Array.isArray(r.seq)) ? r.seq.filter((s) => s && (s.type === "bank" ? (s.bank >= 0 && s.bank < dpBanks.length) : s.type === "rest")).map((s) => {
     if (s.type === "bank") return { type: "bank", bank: s.bank, repeat: Math.max(1, s.repeat | 0) };
     return { type: "rest", bars: Math.max(1, s.bars | 0), repeat: Math.max(1, s.repeat | 0) };
@@ -6688,13 +8126,12 @@ function dpRestoreBanksSeq(r) {
   dpEditingBank = -1;
   dpSelectedBank = -1;
   dpReRecordIdx = -1;
+  dpPickingSlot = -1;
+  buildDpArrangement();
 }
 
 /* ---------- Loop：分层叠加录制 ---------- */
-// 点击 loop：预备录制（不开始计时、不自动播放）——首次敲击才正式开录，
-// 第一声 = 第 0 步，避免预备期间的停顿把鼓点堆到时间线末尾。
-// 再次点击：停止录制（也不自动播放）；第三次点击：开始播放已有 loop 并叠加录制新层。
-// 录制中的每一次打击实时量化写入当前 loop 层网格（仅存在于打击模式）。
+// Loop 与 L 共用。先进入录制态再起播，允许空白的自由首遍；首次打击才建层。
 function dpStartLoopRecord() {
   if (dpLoopRecording) return;
   if (dpReRecordIdx < 0 && dpLoopLayers.length >= 8) {
@@ -6706,27 +8143,17 @@ function dpStartLoopRecord() {
     });
     return;
   }
+  if (dpPlayArrangement) stop();
+  dpAccentMode = false;
   dpLoopRecording = true;
-  dpLoopCurrent = null; // 首次敲击时初始化
-  // locked 叠录：以按下时刻在 master 循环中的步位作为本层 offset（与命中同一音频时钟）
-  dpLoopRecordStartTime = audioCtx ? audioCtx.currentTime : 0;
-  if (dpLoopMode === "locked" && dpLoopLayers.length > 0 && isPlaying && audioCtx) {
-    // 吸附到小节头（floor）：避免按在非整小节位置造成“1.5 小节”这种错位、且保证主循环恒为整小节
-    const rawStep = dpStepFromAudio(dpLoopRecordStartTime, dpPlayheadLoopLength());
-    dpLoopRecordStartStep = Math.floor(rawStep / STEPS) * STEPS;
-  } else {
-    dpLoopRecordStartStep = 0; // 首层（或 free）固定从头开始
-  }
-  // 重录指定层：沿用该层原 offset，并把本层小节数对齐到该层长度（录制结束时替换而非新增）
-  if (dpReRecordIdx >= 0 && dpReRecordIdx < dpLoopLayers.length) {
-    const src = dpLoopLayers[dpReRecordIdx];
-    dpLoopRecordStartStep = src.offset || 0;
-    if (dpLoopMode === "locked") {
-      dpLoopBars = Math.max(1, Math.round((src.length || STEPS) / STEPS));
-      saveDpLoopPref();
-    }
-  }
-  dpPerfStart = null;
+  dpLoopCurrent = null;
+  const note = dpNearestStep();
+  const source = dpLoopLayers[dpReRecordIdx];
+  const barStart = note && dpLoopLayers.length && dpLoopMode === "locked"
+    ? Math.floor(note.step / STEPS) * STEPS : 0;
+  dpLoopRecordStartStep = source ? source.offset || 0 : barStart;
+  dpLoopRecordStartTick = (note ? note.tick - note.step : 0) + dpLoopRecordStartStep;
+  if (source) dpCancelLayer(source);
   dpShowLoopHint();
   dpUpdateLoopUI();
   if (lightingScheme === "aura") {
@@ -6738,12 +8165,9 @@ function dpStartLoopRecord() {
 function dpStopLoopRecord() {
   if (!dpLoopRecording) return;
   if (dpLoopCurrent) {
-    // 长度/对齐已由 dpQuantizeLoopCurrent 按当前模式确定，此处仅收束入已录层
-    const srcOffset = (dpReRecordIdx >= 0 && dpReRecordIdx < dpLoopLayers.length) ? (dpLoopLayers[dpReRecordIdx].offset || 0) : 0;
-    dpQuantizeLoopCurrent();
+    delete dpLoopCurrent.startT;
     if (dpReRecordIdx >= 0 && dpReRecordIdx < dpLoopLayers.length) {
-      if (dpLoopMode !== "locked") dpLoopCurrent.offset = srcOffset; // free 重录保留原位
-      dpLoopLayers[dpReRecordIdx] = dpLoopCurrent; // 替换而非新增
+      dpLoopLayers[dpReRecordIdx] = dpLoopCurrent;
     } else {
       dpLoopLayers.push(dpLoopCurrent);
     }
@@ -6758,18 +8182,13 @@ function dpStopLoopRecord() {
   }
 }
 
-// 录制状态机（Loop 键与 L 键共用）：
-// 录制中→停止（locked 不停传输，循环继续）；未录制→根据模式预备/开始。
 function dpToggleLoopRecord() {
   if (dpLoopRecording) {
-    dpStopLoopRecord();
-    // 需求：再次点击 Loop 时暂停播放（录制停止同时收束传输）
-    if (isPlaying) stop();
+    stop();
     return;
   }
-  // 需求：点击 Loop 自动开始播放（locked 空网格 punch / free 首遍也走带）
-  if (!isPlaying) start();
   dpStartLoopRecord();
+  if (dpLoopRecording && !isPlaying) return start();
 }
 
 // 当前模式按钮文案：free=自由；locked=N 小节
@@ -6784,7 +8203,7 @@ function dpLoopModeText() {
 
 // 切换录制模式（先停当前录制，避免跨模式脏数据）
 function dpSetLoopMode(mode, bars) {
-  if (dpLoopRecording) dpStopLoopRecord();
+  if (dpLoopRecording) stop();
   dpLoopMode = mode;
   if (mode === "locked" && bars) dpLoopBars = bars;
   saveDpLoopPref();
@@ -6798,9 +8217,7 @@ function dpUndoLoopLayer() {
     return;
   }
   if (!dpLoopLayers.length) return;
-  dpLoopLayers.pop();
-  if (dpReRecordIdx >= dpLoopLayers.length) dpReRecordIdx = -1;
-  dpUpdateLoopUI();
+  dpDeleteLayer(dpLoopLayers.length - 1);
 }
 
 // 工作区层芯片：列出 1..N；点击切换“重录该层”；右键/长按删除该层
@@ -6836,7 +8253,9 @@ function dpSelectReRecord(k) {
 function dpDeleteLayer(k) {
   if (dpLoopRecording) return;
   if (k < 0 || k >= dpLoopLayers.length) return;
+  dpCancelLayer(dpLoopLayers[k]);
   dpLoopLayers.splice(k, 1);
+  if (!dpLoopLayers.length && !dpPlayArrangement) stop();
   if (dpReRecordIdx === k) dpReRecordIdx = -1;
   else if (dpReRecordIdx > k) dpReRecordIdx--;
   dpUpdateLoopUI();
@@ -6908,8 +8327,9 @@ function dpShowHint(text) {
   const hint = document.getElementById("dpLoopHint");
   if (!hint) return;
   hint.textContent = text;
-  hint.classList.add("show");
+  hint.classList.toggle("show", !!text);
   clearTimeout(dpHintTimer);
+  if (!text) return;
   dpHintTimer = setTimeout(() => hint.classList.remove("show"), 4500);
 }
 function dpShowLoopHint() {
@@ -6922,26 +8342,35 @@ function dpShowLoopHint() {
   }
 }
 
-function dpClearLoops() {
+function dpClearLoops(savedBank = false) {
   dpLoopLayers = [];
   dpLoopCurrent = null;
   dpLoopRecording = false;
+  if (!dpPlayArrangement) stop();
+  dpAccentMode = false;
   dpEditingBank = -1;
   dpSelectedBank = -1;
   dpReRecordIdx = -1;
   dpUpdateLoopUI();
-  if (dpPadModeActive) { renderDpBankList(); dpSaveToRhythmSilent(); }
+  if (dpPadModeActive) {
+    renderDpBankList();
+    if (savedBank) dpSaveToRhythmSilent();
+    else {
+      // 清空的是工作区。保留已命名的节奏，避免后续接龙编辑把空稿写回。
+      dpCurrentRhythm = null;
+      selectDpRhythmChip(null);
+    }
+  }
 }
 
 /* ---------- 打击节奏持久化与加载 ---------- */
 function loadDpRhythms() {
-  try {
-    const raw = localStorage.getItem(DP_RHYTHM_STORAGE_KEY);
-    if (raw) dpRhythms = JSON.parse(raw);
-  } catch (e) { dpRhythms = {}; }
+  dpRhythms = loadRhythmLibrary(DP_RHYTHM_STORAGE_KEY);
 }
-function saveDpRhythmsToStorage() {
-  try { localStorage.setItem(DP_RHYTHM_STORAGE_KEY, JSON.stringify(dpRhythms)); } catch (e) {}
+function saveDpRhythmsToStorage(next = dpRhythms, copyFrom) {
+  const error = writeRhythmLibrary(DP_RHYTHM_STORAGE_KEY, next, copyFrom);
+  if (error) dpShowHint(t(error === "rhythmConflict" ? error : "dpSaveTemporary"));
+  return error !== "rhythmConflict";
 }
 // loop 偏好（上次选的模式/小节数）单独存；需在 dpLoopMode/dpLoopBars 声明之后调用
 const DP_LOOP_PREF_STORAGE_KEY = "fourfour_dp_loop_pref_v1";
@@ -6954,10 +8383,11 @@ function loadDpLoopPref() {
     if (!raw) return;
     const p = JSON.parse(raw);
     if (p && (p.mode === "free" || p.mode === "locked")) dpLoopMode = p.mode;
-    if (p && (p.bars === 1 || p.bars === 2 || p.bars === 4)) dpLoopBars = p.bars;
+    if (Number.isInteger(p?.bars) && p.bars >= 1 && p.bars <= 8) dpLoopBars = p.bars;
   } catch (e) {}
 }
 function selectDpRhythmChip(name) {
+  if (name) showRhythmGroup("pads");
   document.querySelectorAll(".dp-rhythm-chip").forEach((c) => {
     c.classList.toggle("active", c.dataset.rhythm === name);
   });
@@ -7003,62 +8433,67 @@ function dpUpdateLoopUI() {
 }
 
 /* ---------- 模式切换 ---------- */
+// Keep both drafts in memory. Only choosing a saved rhythm replaces a draft.
+const modeMix = {};
 function dpSetMode(active) {
+  switchView(active ? "pad" : "seq");
+}
+
+function setPadWorkspace(active) {
   if (dpPadModeActive === active) return;
+  const outgoing = dpPadModeActive ? "pad" : "seq";
+  modeMix[outgoing] = {
+    kit:currentKit, bpm, dialTrack,
+    gain:[...trackVolumes], muted:[...mutedTracks], solo:[...soloTracks],
+  };
+  const mix = modeMix[active ? "pad" : "seq"];
   dpPadModeActive = active;
   appEl.classList.toggle("pad-mode-active", active);
-  // 「保存到节奏」按钮在打击模式下始终可见（保存为打击节奏）
-  if (dpSaveBtn) dpSaveBtn.style.display = "";
-  if (modeSwitchEl) {
-    modeSwitchEl.querySelectorAll(".mode-btn").forEach((b) => {
-      const isPad = b.dataset.mode === "pad";
-      const on = isPad === active;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", String(on));
-    });
+  trackVolumes.forEach((_, row) => {
+    trackVolumes[row] = mix?.gain[row] ?? 0.8;
+    mutedTracks[row] = mix?.muted[row] ?? false;
+    soloTracks[row] = mix?.solo[row] ?? false;
+  });
+  if (mix) setBpm(mix.bpm);
+  if (mix && mix.kit !== currentKit) {
+    setKit(mix.kit);
+  } else if (audioCtx) {
+    // The same kit can have different assigned voices in the two workspaces.
+    loadPromise = null;
+    ensureAudio();
   }
+  selectDialTrack(mix?.dialTrack ?? instruments.length - 1);
+  const hint = document.getElementById("dpPadHint");
+  hint.hidden = !active;
+  hint.dataset.i18n = pointerCoarse ? "dpTouchHint" : "dpMouseHint";
+  hint.textContent = t(hint.dataset.i18n);
+  renderRhythmChips();
+  updateRhythmActions();
   if (active) {
-    // 进入打击模式：加载打击模式节奏（默认空白），不触碰音序 bankStates
-    if (dpCurrentRhythm && dpRhythms[dpCurrentRhythm]) {
-      const r = dpRhythms[dpCurrentRhythm];
-      dpLoopLayers = r.layers.map((l) => ({ grid: l.grid, length: l.length, offset: l.offset || 0, accents: l.accents || dpNewAccents(l.length) }));
-      dpRestoreBanksSeq(r);
-      dpLoopMode = r.mode === "locked" ? "locked" : "free";
-      if (r.bars) dpLoopBars = r.bars;
-    } else {
-      dpLoopLayers = [];
-      dpRestoreBanksSeq(null);
-      dpCurrentRhythm = null;
-    }
+    dpRefreshPads();
     selectDpRhythmChip(dpCurrentRhythm);
-    dpUpdateLoopUI();
-    renderBankList();
-    renderSeqSlots();
   } else {
+    dpCancelTouches();
     closeDpMenu();
     dpCloseLoopMenu();
     cancelDpEdit();
     dpCloseKeymap();
-    dpAccentMode = false; // 退出打击模式复位重音叠录开关
-    if (dpLoopRecording) dpStopLoopRecord(); // 离开打击模式时结束进行中的 loop 录制
-    dpPadEls.forEach((el) => el.classList.remove("sounding", "hit"));
-    renderBankList(); // 退回音序：顶部栏重渲染为音序 bank/序列
-    renderSeqSlots();
-    dpUpdateLoopUI(); // 接龙播放按钮已移到顶栏，需显式隐藏（非 .pad-mode 容器）
+    dpShowHint("");
+    dpAccentMode = false;
+    dpPadEls.forEach(el => el.classList.remove("sounding", "hit"));
+    syncDomToBank();
+    buildTrackVolumes();
   }
-  if (lightingScheme === "aura") {
-    refreshRevealEls();
-    refreshSelectedCenters();
-    scheduleRevealUpdate();
-  }
-  updateAppHeight();
+  renderBankList();
+  renderSeqSlots();
+  dpUpdateLoopUI();
 }
 
 if (modeSwitchEl) {
   modeSwitchEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".mode-btn");
     if (!btn) return;
-    dpSetMode(btn.dataset.mode === "pad");
+    switchView(btn.dataset.mode);
   });
 }
 
@@ -7092,11 +8527,10 @@ if (dpSaveLoopBtn) {
 
 // 接龙播放：与“播放工作区”互斥（起一个先停另一个）
 async function dpToggleArrangePlay() {
-  if (isLoadingAudio) return;
-  if (isPlaying && dpPlayArrangement) { stop(); return; }
+  if (dpPlayArrangement) { stop(); return; }
   buildDpArrangement();
   if (!dpArrOrder.length) { dpShowHint(t("dpArrangeEmpty")); return; }
-  if (isPlaying) stop(); // 从工作区切到接龙
+  if (isPlaying || dpLoopRecording || dpAccentMode) stop(); // 从工作区切到接龙
   dpPlayArrangement = true;
   await start();
 }
@@ -7123,7 +8557,7 @@ function dpToggleAccentMode() {
   }
   if (dpPlayArrangement) { dpShowHint(t("dpAccentNeedWorkspace")); return; }
   if (!dpLoopLayers.length) { dpShowHint(t("dpAccentEmpty")); return; }
-  if (dpLoopRecording) dpStopLoopRecord(); // 先提交进行中的录音层，再叠重音
+  if (dpLoopRecording) stop(); // 提交本层并清理旧的前瞻调度，重音从新网格开始
   dpPlayArrangement = false;
   if (!isPlaying) start(); // 需听循环、拿 playhead 时刻
   dpAccentMode = true;
@@ -7141,22 +8575,12 @@ if (dpKeymapBtn) {
 
 /* ---------- 键盘映射触发 ---------- */
 function dpKeydown(e) {
-  if (!dpPadModeActive) return;
-  if (e.repeat) return;
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const target = e.target;
-  if (
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    (target instanceof HTMLElement && target.isContentEditable)
-  ) {
+  if (!dpPadModeActive || e.repeat) return;
+  if (e.key === "Escape" && dpEditing && !dpMenu && dialogModal.hidden) {
+    cancelDpEdit();
     return;
   }
-  if (dpKeymapModal && !dpKeymapModal.hidden) return;
-  if (dpListeningKey >= 0) return;
-  if (dpMenu) return;
-  if (dialogModal && !dialogModal.hidden) return;
-  if (clearConfirmModal && !clearConfirmModal.hidden) return;
+  if (blocksTransportKey(e)) return;
   let key = e.key;
   if (key.length !== 1) return;
   key = key.toLowerCase();
@@ -7218,7 +8642,10 @@ function idbOpen() {
   });
 }
 function idb() {
-  if (!idbPromise) idbPromise = idbOpen();
+  if (!idbPromise) idbPromise = idbOpen().catch(error => {
+    idbPromise = null; // 浏览器权限或可用空间恢复后允许下一次重试
+    throw error;
+  });
   return idbPromise;
 }
 function idbPutBlob(id, blob) {
@@ -7228,7 +8655,7 @@ function idbPutBlob(id, blob) {
         const tx = db.transaction(USER_SAMPLE_STORE, "readwrite");
         tx.objectStore(USER_SAMPLE_STORE).put(blob, id);
         tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+        tx.onabort = tx.onerror = () => reject(tx.error);
       })
   );
 }
@@ -7250,7 +8677,7 @@ function idbDeleteBlob(id) {
         const tx = db.transaction(USER_SAMPLE_STORE, "readwrite");
         tx.objectStore(USER_SAMPLE_STORE).delete(id);
         tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+        tx.onabort = tx.onerror = () => reject(tx.error);
       })
   );
 }
@@ -7280,7 +8707,8 @@ function writeUserSamplesNow() {
         channelCounter: userChannelCounter,
       })
     );
-  } catch {}
+    return true;
+  } catch { return false; }
 }
 
 // 会话内只标脏，"保存"时统一落盘
@@ -7385,7 +8813,6 @@ function refreshUserSampleUI() {
   syncDomToBank();
   buildTrackVolumes();
   dpRefreshPads();
-  updateVisualization();
   refreshSelectedCenters();
   scheduleRevealUpdate();
 }
@@ -7479,13 +8906,28 @@ function sanitizeFilename(name) {
 }
 
 async function smAddFiles(files) {
+  if (!smSession || smSession.busy) return;
+  smSetBusy(true);
+  try {
+    await smImportFiles(Array.from(files || []));
+  } finally {
+    smSetBusy(false);
+  }
+}
+
+async function smImportFiles(list) {
   const accepted = /\.(wav|mp3|ogg|m4a|aac|flac|mp4|aif|aiff)$/i;
-  let added = 0;
-  const list = Array.from(files || []);
+  let added = 0, failed = 0;
   for (const file of list) {
     const ok = accepted.test(file.name) || (file.type && file.type.indexOf("audio/") === 0);
     if (!ok) continue;
     const id = "us" + (++userSampleCounter);
+    try {
+      await idbPutBlob(id, file);
+    } catch {
+      failed++;
+      continue;
+    }
     const entry = {
       id,
       name: file.name,
@@ -7495,31 +8937,48 @@ async function smAddFiles(files) {
       missing: false,
       folder: "",
     };
-    try {
-      await idbPutBlob(id, file);
-      added++;
-    } catch {}
+    added++;
     userSampleLib.push(entry);
     // 会话内新增：记录以便"恢复默认"时回滚
     if (smSession) smSession.addedSampleIds.push(id);
   }
-  persistUserSamples();
-  syncUserSamplesToKits();
-  renderUserSampleList();
-  refreshUserSampleUI();
-  if (added) setSmStatus(t("smSaved"), false);
+  if (added) {
+    persistUserSamples();
+    syncUserSamplesToKits();
+    renderKitEditor(smEditingKit());
+    refreshUserSampleUI();
+  }
+  if (failed) setSmStatus(t("smStorageFailed"), true);
+  else if (added) setSmStatus(t("smAdded"), false);
   else if (list.length) setSmStatus(t("smFileRejected"), true);
 }
 
 /* ---------- 试听 ---------- */
-// 通用单次音频试听：解码并播放一次，自动释放
-async function previewAudioUrl(url) {
+// 所有试听共用一个音源。取消后，迟到的解码与旧音源结束事件不能干扰下一次试听。
+let smPreviewVersion = 0;
+
+function stopSmPreview() {
+  smPreviewVersion++;
+  if (userPreviewSrc) {
+    userPreviewSrc.onended = null;
+    try { userPreviewSrc.stop(); } catch {}
+    userPreviewSrc = null;
+  }
+  currentPreviewId = null;
+  updateUserPreviewButtons();
+}
+
+async function previewAudioUrl(url, id = null) {
+  stopSmPreview();
   if (!url) return;
-  await ensureAudio();
+  const version = smPreviewVersion;
+  currentPreviewId = id;
+  updateUserPreviewButtons();
   try {
-    const res = await fetch(url);
-    const arr = await res.arrayBuffer();
-    const buf = await audioCtx.decodeAudioData(arr);
+    await ensureAudio();
+    if (version !== smPreviewVersion) return;
+    const buf = await decodeSample(url);
+    if (version !== smPreviewVersion) return;
     const src = audioCtx.createBufferSource();
     src.buffer = buf;
     const g = audioCtx.createGain();
@@ -7527,8 +8986,17 @@ async function previewAudioUrl(url) {
     g.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.008);
     src.connect(g);
     g.connect(masterOut || audioCtx.destination);
+    src.onended = () => {
+      if (userPreviewSrc !== src) return;
+      userPreviewSrc = null;
+      currentPreviewId = null;
+      updateUserPreviewButtons();
+    };
     src.start();
+    userPreviewSrc = src;
   } catch (e) {
+    if (version !== smPreviewVersion) return;
+    stopSmPreview();
     setSmStatus(t("smDecodeFail"), true);
   }
 }
@@ -7541,44 +9009,14 @@ function updateUserPreviewButtons() {
   });
 }
 
-async function toggleUserPreview(entry, btn) {
-  if (userPreviewSrc) {
-    try { userPreviewSrc.stop(); } catch {}
-    userPreviewSrc = null;
-    currentPreviewId = null;
-  }
-  if (btn.dataset.active === "1") {
-    updateUserPreviewButtons();
-    return;
-  }
+function toggleUserPreview(entry, btn) {
+  if (btn.dataset.active === "1") return stopSmPreview();
   if (entry.missing) {
+    stopSmPreview();
     setSmStatus(t("smMissing"), true);
     return;
   }
-  await ensureAudio();
-  try {
-    const res = await fetch(entry.url);
-    const arr = await res.arrayBuffer();
-    const buf = await audioCtx.decodeAudioData(arr);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    const g = audioCtx.createGain();
-    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.008);
-    src.connect(g);
-    g.connect(masterOut || audioCtx.destination);
-    src.onended = () => {
-      userPreviewSrc = null;
-      currentPreviewId = null;
-      updateUserPreviewButtons();
-    };
-    src.start();
-    userPreviewSrc = src;
-    currentPreviewId = entry.id;
-    updateUserPreviewButtons();
-  } catch (e) {
-    setSmStatus(t("smDecodeFail"), true);
-  }
+  return previewAudioUrl(entry.url, entry.id);
 }
 
 /* ---------- 列表渲染 ---------- */
@@ -7606,40 +9044,9 @@ function getBuiltinSamples() {
 }
 
 // 内置采样试听（与用户采样共用停止/高亮逻辑）
-async function toggleBuiltinPreview(bItem, btn) {
-  if (userPreviewSrc) {
-    try { userPreviewSrc.stop(); } catch {}
-    userPreviewSrc = null;
-    currentPreviewId = null;
-  }
-  if (btn.dataset.active === "1") {
-    updateUserPreviewButtons();
-    return;
-  }
-  await ensureAudio();
-  try {
-    const res = await fetch(bItem.url);
-    const arr = await res.arrayBuffer();
-    const buf = await audioCtx.decodeAudioData(arr);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    const g = audioCtx.createGain();
-    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.008);
-    src.connect(g);
-    g.connect(masterOut || audioCtx.destination);
-    src.onended = () => {
-      userPreviewSrc = null;
-      currentPreviewId = null;
-      updateUserPreviewButtons();
-    };
-    src.start();
-    userPreviewSrc = src;
-    currentPreviewId = bItem.url;
-    updateUserPreviewButtons();
-  } catch (e) {
-    setSmStatus(t("smDecodeFail"), true);
-  }
+function toggleBuiltinPreview(bItem, btn) {
+  if (btn.dataset.active === "1") return stopSmPreview();
+  return previewAudioUrl(bItem.url, bItem.url);
 }
 
 function renderUserSampleList() {
@@ -7957,9 +9364,14 @@ function kitDisplayName(kitName) {
   return kitName;
 }
 
+// 管理器右侧的编辑目标与主界面当前演奏的鼓组可以不同。
+function smEditingKit() {
+  return kits[smKitSelect?.value] || kits[currentKit];
+}
+
 // 内置采样条目：试听 + 分配（通道/层级），无重命名与删除
 function buildBuiltinSampleItem(bItem) {
-  const kit = kits[currentKit];
+  const kit = smEditingKit();
   const item = document.createElement("div");
   item.className = "sm-item builtin";
   item.draggable = true;
@@ -8044,7 +9456,6 @@ function buildBuiltinSampleItem(bItem) {
     if (!kit || !chSel.value) return;
     if (assignSampleToLayer(kit, chSel.value, bItem.url, layerIndex)) {
       saveKits();
-      renderUserSampleList();
       renderKitEditor(kit);
     }
   };
@@ -8055,7 +9466,6 @@ function buildBuiltinSampleItem(bItem) {
       layerSel.hidden = true;
       if (unassignSampleFromKit(kit, bItem.url)) {
         saveKits();
-        renderUserSampleList();
         renderKitEditor(kit);
       }
       return;
@@ -8077,7 +9487,7 @@ function buildBuiltinSampleItem(bItem) {
 
 // 用户上传采样条目：试听 + 分配 + 重命名 + 删除
 function buildUserSampleItem(entry) {
-  const kit = kits[currentKit];
+  const kit = smEditingKit();
   const item = document.createElement("div");
   item.className = "sm-item" + (entry.missing ? " missing" : "");
   item.draggable = true;
@@ -8171,7 +9581,6 @@ function buildUserSampleItem(entry) {
     if (!kit || !chSel.value || chSel.value === "__new__") return;
     if (assignSampleToLayer(kit, chSel.value, entry.id, layerIndex)) {
       saveKits();
-      renderUserSampleList();
       renderKitEditor(kit);
     }
   };
@@ -8199,7 +9608,6 @@ function buildUserSampleItem(entry) {
             saveKits();
           }
         }
-        renderUserSampleList();
         if (kit) renderKitEditor(kit);
       };
       input.addEventListener("blur", saveNewChannel);
@@ -8214,7 +9622,6 @@ function buildUserSampleItem(entry) {
       layerSel.hidden = true;
       if (unassignSampleFromKit(kit, entry.id)) {
         saveKits();
-        renderUserSampleList();
         renderKitEditor(kit);
       }
       return;
@@ -8349,12 +9756,11 @@ async function removeUserSample(id) {
   persistUserSamples();
   saveKits();
   syncUserSamplesToKits();
-  renderUserSampleList();
   renderUserChannels();
   refreshUserSampleUI();
   // 同步刷新鼓组编辑器（采样下拉与通道采样块）
   try {
-    const k = kits[currentKit];
+    const k = smEditingKit();
     if (k && fullscreenSampleManager && !fullscreenSampleManager.hidden) renderKitEditor(k);
   } catch (e) {}
   setSmStatus(t("smRemoved"), false);
@@ -9210,7 +10616,9 @@ function renderSampleLibrary() {
 }
 
 function renderKitEditor(kit) {
-  if (!smKitEditor) return;
+  if (!smKitEditor || !kit) return;
+  // 左侧下拉框读取当前通道和层级，切换、重命名、拖放等操作后同步刷新。
+  renderUserSampleList();
   
   // 创建鼓组编辑器工具栏
   const toolbar = document.createElement("div");
@@ -9250,8 +10658,9 @@ function renderKitEditor(kit) {
       kits[oldName] = JSON.parse(JSON.stringify(BUILTIN_KIT_SNAPSHOT[oldName]));
       if (currentKit === oldName) currentKit = newName;
       if (kitChannelAssignments[oldName]) {
-        kitChannelAssignments[newName] = kitChannelAssignments[oldName];
+        kitChannelAssignments[newName] = smDeepClone(kitChannelAssignments[oldName]);
       }
+      if (dpChannelsByKit[oldName]) dpChannelsByKit[newName] = { ...dpChannelsByKit[oldName] };
       saveKits();
       populateKitSelect();
       renderSampleChips();
@@ -9268,6 +10677,10 @@ function renderKitEditor(kit) {
     if (kitChannelAssignments[oldName]) {
       kitChannelAssignments[newName] = kitChannelAssignments[oldName];
       delete kitChannelAssignments[oldName];
+    }
+    if (dpChannelsByKit[oldName]) {
+      dpChannelsByKit[newName] = dpChannelsByKit[oldName];
+      delete dpChannelsByKit[oldName];
     }
     saveKits();
     populateKitSelect();
@@ -9553,7 +10966,7 @@ function buildKitRow(kit, channel) {
     play.type = "button";
     play.className = "sm-kit-sample-play";
     play.textContent = "▶";
-    play.addEventListener("click", () => previewAudioUrl(url));
+    play.addEventListener("click", () => previewAudioUrl(url, ref));
 
     chip.appendChild(play);
     chip.appendChild(nameEl);
@@ -10225,6 +11638,7 @@ function populateKitSelect() {
 function selectKit(kitName) {
   const kit = kits[kitName] || window.FOURFOUR_PRESETS.kits[kitName];
   if (!kit) return;
+  if (smKitSelect) smKitSelect.value = kitName;
   // 内置鼓组 preset 常缺少 name 字段，用其键名兜底
   if (!kit.name) kit.name = kitName;
   renderKitEditor(kit);
@@ -10292,6 +11706,7 @@ async function deleteKitFromEditor(kit) {
   }
   delete kits[key];
   delete kitChannelAssignments[key];
+  delete dpChannelsByKit[key];
   const next = Object.keys(kits)[0];
   if (currentKit === key) {
     // 先置为被删名字，使 setKit 能正常执行切换与重新加载
@@ -10401,9 +11816,8 @@ async function cleanupUnassignedSamples() {
   persistUserSamples();
   saveKits();
   syncUserSamplesToKits();
-  renderUserSampleList();
   try {
-    const k = kits[currentKit];
+    const k = smEditingKit();
     if (k && fullscreenSampleManager && !fullscreenSampleManager.hidden) renderKitEditor(k);
   } catch (e) {}
   setSmStatus(removed.length ? "已删除 " + removed.length + " 个未分配采样" : "没有未分配的采样", false);
@@ -10416,8 +11830,16 @@ function smDeepClone(v) {
 
 function smUpdateSessionButtons() {
   const dirty = !!(smSession && smSession.dirty);
-  if (smSaveBtn) smSaveBtn.disabled = !dirty;
-  if (smRevertBtn) smRevertBtn.disabled = !dirty;
+  const busy = !!smSession?.busy;
+  if (smSaveBtn) smSaveBtn.disabled = busy || !dirty;
+  if (smRevertBtn) smRevertBtn.disabled = busy || !dirty;
+  if (smBackBtn) smBackBtn.disabled = busy;
+  if (fullscreenSampleManager) fullscreenSampleManager.inert = busy;
+}
+
+function smSetBusy(busy) {
+  if (smSession) smSession.busy = busy;
+  smUpdateSessionButtons();
 }
 
 function smMarkDirty() {
@@ -10438,6 +11860,11 @@ function startSmSession() {
     lib: userSampleLib.map((l) => ({ ...l })),
     folders: userSampleFolders.map((f) => ({ ...f })),
     folderCounter: userFolderCounter,
+    sampleCounter: userSampleCounter,
+    channelCounter: userChannelCounter,
+    assignments: smDeepClone(kitChannelAssignments),
+    padChannels: smDeepClone(dpChannelsByKit),
+    padLayers: [...dpPadLayers],
     currentKitName: typeof currentKit === "string" ? currentKit : null,
     deletedBuiltins: smDeletedBuiltins.slice(),
     addedSampleIds: [], // 会话内新上传的采样
@@ -10454,6 +11881,7 @@ function endSmSession() {
 
 // 会话内删除采样：先记账，保存时才删除 IndexedDB 并释放 URL（保证可回滚）
 function smDeleteSampleBlob(id, url) {
+  if (currentPreviewId === id) stopSmPreview();
   if (smSession) {
     smSession.pendingDeletes.push({ id, url: url || "" });
     return Promise.resolve();
@@ -10461,41 +11889,52 @@ function smDeleteSampleBlob(id, url) {
   return idbDeleteBlob(id).catch(() => {});
 }
 
-// 保存：把内存改动落盘，并执行本次会话内累积的删除
-async function saveSmSession() {
-  if (!smSession) return;
-  const sess = smSession;
-  for (const item of sess.pendingDeletes) {
-    try { await idbDeleteBlob(item.id); } catch (e) {}
-    if (item.url) { try { URL.revokeObjectURL(item.url); } catch (e) {} }
-  }
-  sess.pendingDeletes = [];
-
-  const keep = smSession;
-  smSession = null;
+// 每个 setItem 各自原子。第二份元数据写入失败时回退第一份，不删除任何旧音频。
+function smWriteMetadata() {
   try {
-    writeKitsNow();
-    writeUserSamplesNow();
-  } finally {
-    smSession = keep;
-  }
+    const previous = localStorage.getItem(KIT_STORAGE_KEY);
+    if (!writeKitsNow()) return false;
+    if (writeUserSamplesNow()) return true;
+    if (previous === null) localStorage.removeItem(KIT_STORAGE_KEY);
+    else localStorage.setItem(KIT_STORAGE_KEY, previous);
+  } catch (e) {}
+  return false;
+}
 
-  // 以当前状态作为新的"修改前"基线
-  sess.kits = smDeepClone(kits) || {};
-  sess.channels = smDeepClone(userSampleChannels) || [];
-  sess.lib = userSampleLib.map((l) => ({ ...l }));
-  sess.folders = userSampleFolders.map((f) => ({ ...f }));
-  sess.folderCounter = userFolderCounter;
-  sess.deletedBuiltins = smDeletedBuiltins.slice();
-  sess.addedSampleIds = [];
-  sess.dirty = false;
-  smUpdateSessionButtons();
-  setSmStatus("已保存", false);
+// 确认两份元数据都写入后，才清理已不再引用的 Blob 并更新回滚基线。
+async function saveSmSession() {
+  if (!smSession || smSession.busy) return false;
+  if (!smWriteMetadata()) {
+    setSmStatus(t("smStorageFailed"), true);
+    return false;
+  }
+  smSetBusy(true);
+  try {
+    for (const item of smSession.pendingDeletes) {
+      try { await idbDeleteBlob(item.id); } catch (e) {}
+      if (item.url) URL.revokeObjectURL(item.url);
+    }
+    startSmSession();
+    setSmStatus(t("smSaved"), false);
+    return true;
+  } finally {
+    smSetBusy(false);
+  }
 }
 
 // 恢复默认：回到打开管理界面时的状态（新上传的采样也会被清除）
 async function restoreSmSnapshot(opts = {}) {
-  if (!smSession) return;
+  if (!smSession || smSession.busy) return;
+  stopSmPreview();
+  smSetBusy(true);
+  try {
+    await smApplySnapshot(opts);
+  } finally {
+    smSetBusy(false);
+  }
+}
+
+async function smApplySnapshot(opts) {
   const sess = smSession;
 
   const addedIds = sess.addedSampleIds.slice();
@@ -10503,7 +11942,7 @@ async function restoreSmSnapshot(opts = {}) {
   for (const id of addedIds) {
     try { await idbDeleteBlob(id); } catch (e) {}
   }
-  userSampleLib.forEach((l) => {
+  [...userSampleLib, ...sess.pendingDeletes].forEach((l) => {
     if (addedSet.has(l.id) && l.url) {
       try { URL.revokeObjectURL(l.url); } catch (e) {}
     }
@@ -10527,10 +11966,12 @@ async function restoreSmSnapshot(opts = {}) {
     (m, f) => Math.max(m, parseInt(String(f.id).replace(/^uf/, ""), 10) || 0), 0);
 
   // 回退自增计数器
-  userSampleCounter = userSampleLib.reduce(
-    (m, l) => Math.max(m, parseInt(String(l.id).replace(/^us/, ""), 10) || 0), 0);
-  userChannelCounter = userSampleChannels.reduce(
-    (m, c) => Math.max(m, parseInt(String(c.key).replace(/^uc/, ""), 10) || 0), 0);
+  userSampleCounter = sess.sampleCounter;
+  userChannelCounter = sess.channelCounter;
+  kitChannelAssignments = smDeepClone(sess.assignments) || {};
+  Object.keys(dpChannelsByKit).forEach(name => delete dpChannelsByKit[name]);
+  Object.assign(dpChannelsByKit, smDeepClone(sess.padChannels));
+  dpPadLayers = [...sess.padLayers];
 
   // 当前鼓组名若被改名，一并回滚
   if (sess.currentKitName && kits[sess.currentKitName]) {
@@ -10545,7 +11986,6 @@ async function restoreSmSnapshot(opts = {}) {
   sess.dirty = false;
 
   syncUserSamplesToKits();
-  renderUserSampleList();
   populateKitSelect();
   renderSampleChips();
   const cur =
@@ -10566,14 +12006,11 @@ async function restoreSmSnapshot(opts = {}) {
 
 /* ---------- 打开/关闭 ---------- */
 function openSampleManager() {
-  if (!fullscreenSampleManager) return;
+  if (!fullscreenSampleManager || smSession) return;
 
   // 建立编辑会话快照：本次改动在点"保存"前不写入本地存储
   startSmSession();
 
-  // 渲染采样库
-  renderSampleLibrary();
-  
   // 初始化鼓组选择器（保留当前选中值）
   populateKitSelect();
   
@@ -10610,14 +12047,10 @@ function openSampleManager() {
 
 function closeSampleManager() {
   if (!fullscreenSampleManager) return;
-  if (userPreviewSrc) {
-    try { userPreviewSrc.stop(); } catch {}
-    userPreviewSrc = null;
-  }
+  stopSmPreview();
   fullscreenSampleManager.hidden = true;
   if (appEl) appEl.hidden = false;
   document.removeEventListener("keydown", smKeydown);
-  updateUserPreviewButtons();
   endSmSession();
   // 同步主界面的套件按钮（改名/新增/克隆/恢复默认后都生效）
   renderSampleChips();
@@ -10625,16 +12058,19 @@ function closeSampleManager() {
   try {
     const k = kits[currentKit];
     if (k && audioCtx) {
-      getAllChannelsForKit(k).forEach((ch) => {
-        if (sampleBuffers[ch.key]) delete sampleBuffers[ch.key];
-      });
-      loadSamples();
+      sampleBuffers = Object.create(null);
+      loadPromise = null;
+      ensureAudio().catch(error => console.warn("Kit reload", error));
     }
   } catch (e) {}
+  dpRefreshPads();
+  syncDomToBank();
+  buildTrackVolumes();
 }
 
 // 返回入口：有未保存改动时先询问"保存并返回"还是"直接退出"
 async function requestCloseSampleManager() {
+  if (!smSession || smSession.busy) return;
   if (!smIsDirty()) {
     closeSampleManager();
     return;
@@ -10648,8 +12084,7 @@ async function requestCloseSampleManager() {
     cancelClass: "danger",
   });
   if (choice === true) {
-    await saveSmSession();
-    closeSampleManager();
+    if (await saveSmSession()) closeSampleManager();
   } else if (choice === false) {
     await restoreSmSnapshot({ silent: true });
     closeSampleManager();
@@ -10658,7 +12093,7 @@ async function requestCloseSampleManager() {
 }
 
 function smKeydown(e) {
-  if (e.key === "Escape") {
+  if (e.key === "Escape" && !e.defaultPrevented && (!dialogModal || dialogModal.hidden)) {
     e.preventDefault();
     requestCloseSampleManager();
   }
@@ -10698,6 +12133,9 @@ function initUserSampleManager() {
   initializeKitEditor();
   
   setupSmUpload();
-  userSamplesReadyPromise = loadUserSamples();
+  if (sampleManagerBtn) sampleManagerBtn.disabled = true;
+  userSamplesReadyPromise = loadUserSamples().finally(() => {
+    if (sampleManagerBtn) sampleManagerBtn.disabled = false;
+  });
 }
 

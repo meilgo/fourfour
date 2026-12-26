@@ -1,0 +1,3 @@
+# Generated assets are single long lines and must survive Windows checkout byte for byte.
+offline-samples.js text eol=lf -diff
+surfaces.css text eol=lf -diff

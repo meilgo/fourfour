@@ -4,11 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>FourFour 放肆 — Drum Machine</title>
-  <link rel="stylesheet" href="style.css?rev=165" />
+  <link rel="stylesheet" href="style.css?rev=174" />
 <link rel="stylesheet" href="kit-management.css" />
 <link rel="stylesheet" href="hierarchical-kit-management.css" />
 <link rel="stylesheet" href="client-kit-editor.css" />
 <link rel="stylesheet" href="fullscreen-sample-manager.css?rev=17" />
+  <link rel="stylesheet" href="surfaces.css?rev=3" />
+  <link rel="stylesheet" href="hardware.css?rev=4" />
+  <link rel="stylesheet" href="arrangement.css?rev=1" />
+  <link rel="stylesheet" href="drum-import.css?rev=4" />
+  <link rel="stylesheet" href="pads.css?rev=1" />
+  <link rel="stylesheet" href="visual-performance.css?rev=1" />
 </head>
 <body>
   <div id="pageLoader" class="page-loader">
@@ -80,6 +86,11 @@
                 <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" />
               </svg>
             </button>
+            <button class="mode-btn" data-mode="metro" type="button" role="tab" aria-selected="false" data-i18n-attr="aria-label:metroMode;title:metroMode">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M15 7l-1-4h-4L5 21h14l-2-8M12 17l8-13M15 8l4 2"/>
+              </svg>
+            </button>
           </div>
           <div class="record-timer" id="recordTimer" data-i18n-attr="aria-label:recordingDuration" hidden>
             <span class="t-digit-group" id="recordTimerDigits"></span>
@@ -129,16 +140,38 @@
         </div>
       </header>
 
-      <div class="display-stage is-idle" id="displayStage">
-        <div class="playhead-bar" id="playheadBar"></div>
-        <canvas class="spectrum-canvas" id="spectrumCanvas" data-i18n-attr="aria-label:audioSpectrum"></canvas>
-        <div class="screen-idle" aria-hidden="true"></div>
-        <div class="motion-layer" id="motionLayer"></div>
+      <div class="scene-row">
+        <div class="scene-controls">
+          <button type="button" id="themeButton" class="track-label" data-i18n-attr="title:themeSwitch;aria-label:themeSwitch"></button>
+          <button type="button" id="scenePicker" class="track-label" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="title:scenePick"></button>
+        </div>
+        <div class="display-stage" id="displayStage">
+          <canvas class="scene-canvas" id="sceneCanvas" role="img" data-i18n-attr="aria-label:scene_train"></canvas>
+        </div>
       </div>
 
+      <section id="metro" data-i18n-attr="aria-label:metroMode">
+        <div class="metro-face">
+          <div class="metro-read"><strong id="metroTempo">110</strong><span>BPM</span></div>
+          <svg viewBox="0 0 360 235" aria-hidden="true">
+            <path id="metroArc" fill="none" stroke="currentColor" stroke-width=".8" opacity=".38"/>
+            <g id="metroTicks"></g>
+            <g id="metroArm">
+              <path d="M180 203V27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <rect x="173" y="67" width="14" height="25" rx="3" fill="currentColor"/>
+              <path d="M176 76h8m-8 4h8m-8 4h8" stroke="var(--panel)"/>
+              <circle id="metroTip" cx="180" cy="26" r="4" fill="currentColor"/>
+            </g>
+            <circle cx="180" cy="203" r="13" fill="var(--panel)" stroke="currentColor"/>
+            <circle cx="180" cy="203" r="5" fill="currentColor"/>
+          </svg>
+          <div class="metro-read"><strong id="metroBeat">1</strong><span id="metroMeter">4/4</span></div>
+        </div>
+        <div id="metroBeats"></div>
+        <div class="metro-help" data-i18n="metroHelp"></div>
+      </section>
       <div class="sequencer-area" id="sequencerArea">
         <div class="sequencer" id="sequencer">
-          <canvas class="glow-canvas" id="glowCanvas" aria-hidden="true"></canvas>
           <!-- 行由 JS 生成 -->
         </div>
         <div class="track-volumes" id="trackVolumes">
@@ -205,7 +238,7 @@
             <span data-i18n="loopUndo">撤销</span>
           </button>
           <div class="dp-layer-chips" id="dpLayerChips" hidden></div>
-           <span class="dp-hint" id="dpLoopHint" aria-hidden="true"></span>
+          <span class="dp-hint" id="dpLoopHint" role="status"></span>
           <button class="dp-pill dp-save" id="dpSaveBtn" type="button">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
@@ -228,17 +261,43 @@
     <aside class="settings" id="settingsPanel">
       <div class="settings-header">
         <h2 data-i18n="settings">Settings</h2>
+        <button id="drumImportBtn" class="sample-manager-btn" type="button" aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 8v4m4-8v12m4-14v16m4-12v8m4-6v4"/>
+          </svg>
+          <span data-i18n="diTitle">自动扒鼓</span>
+        </button>
       </div>
 
       <div class="settings-inner">
+          <div id="metroSettings">
+            <span class="section-label" data-i18n="metroSig"></span>
+            <div class="chip-grid" id="metroSigs"></div>
+            <span class="section-label" data-i18n="metroDiv"></span>
+            <div class="chip-grid" id="metroDivs"></div>
+            <button class="chip" id="metroTap" type="button" data-i18n="metroTap"></button>
+            <span class="section-label" data-i18n="metroHint"></span>
+          </div>
         <div class="setting-section">
-          <label class="section-label" data-i18n="rhythm">Rhythm</label>
+          <div class="section-header rhythm-header">
+            <label class="section-label" for="rhythmGroup" data-i18n="rhythm">Rhythm</label>
+            <button type="button" class="track-label" id="rhythmGroup" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="title:groupPick"></button>
+            <button type="button" id="rhythmNew" data-i18n-attr="aria-label:newRhythm;title:newRhythm">+</button>
+          </div>
+          <div id="dpLibrary" hidden>
+            <span class="section-label" data-i18n="dpSavedRhythms"></span>
+            <p id="dpEmptyLibrary" data-i18n="dpEmptyLibrary"></p>
+          </div>
+          <button type="button" id="rhythmCurrent" data-i18n-attr="title:currentGroup" hidden></button>
           <div class="chip-grid" id="rhythmChips"></div>
+          <p id="dpPadHint" hidden></p>
           <div class="rhythm-actions" id="rhythmActions">
             <button class="rhythm-action-btn primary" id="saveRhythmBtn" data-i18n="saveRhythm">Save Rhythm</button>
             <button class="rhythm-action-btn" id="renameRhythmBtn" data-i18n="renameRhythm">Rename</button>
             <button class="rhythm-action-btn danger" id="deleteRhythmBtn" data-i18n="deleteRhythm">Delete</button>
           </div>
+          <p id="rhythmStorageNotice" role="alert" data-i18n="rhythmTemporary" hidden></p>
+          <p id="draftSaved" role="status" hidden></p>
         </div>
 
         <div class="setting-section">
@@ -253,37 +312,13 @@
             <span data-i18n="sampleManager">采样 & 鼓组管理</span>
           </button>
         </div>
-
-        <div class="setting-section smart-drums-section">
-          <label class="section-label" data-i18n="random">Random</label>
-          <div class="smart-drums">
-            <div class="sd-controls">
-              <button class="sd-power active" id="sdPower" data-i18n-attr="aria-label:smartDrumsToggle;title:smartDrumsToggle">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                  <path d="M12 3v7" />
-                  <path d="M5.6 7a7 7 0 1 0 12.8 0" />
-                </svg>
-              </button>
-              <button class="sd-dice" id="sdDice" data-i18n-attr="aria-label:smartDrumsRandom;title:smartDrumsRandom">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <circle cx="8" cy="8" r="1.8" fill="#1a1a1a" />
-                  <circle cx="16" cy="8" r="1.8" fill="#1a1a1a" />
-                  <circle cx="8" cy="16" r="1.8" fill="#1a1a1a" />
-                  <circle cx="16" cy="16" r="1.8" fill="#1a1a1a" />
-                </svg>
-              </button>
-            </div>
-            <div class="sd-pad" id="sdPad">
-              <span class="sd-label sd-top" data-i18n="loud">响亮</span>
-              <span class="sd-label sd-bottom" data-i18n="quiet">安静</span>
-              <span class="sd-label sd-left" data-i18n="simple">简单</span>
-              <span class="sd-label sd-right" data-i18n="complex">复杂</span>
-              <div class="sd-axis sd-axis-x"></div>
-              <div class="sd-axis sd-axis-y"></div>
-            </div>
-          </div>
+        <div class="setting-section">
+          <label class="lighting-setting">
+            <span data-i18n="lighting"></span>
+            <input id="lightingToggle" type="checkbox" checked>
+          </label>
         </div>
+
       </div>
 
     </aside>
@@ -382,8 +417,130 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-  <script src="data.js?rev=2"></script>
-  <script src="script.js?rev=191"></script>
+  <dialog id="drumImport" aria-labelledby="diTitle">
+    <header class="di-brand">
+      <strong>FourFour</strong>
+      <h2 id="diTitle" data-i18n="diTitle">自动扒鼓</h2>
+    </header>
+    <button type="button" id="diClose" data-i18n-attr="aria-label:cancel">
+      <svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4"/></svg>
+    </button>
+    <input type="file" id="diFile" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac" hidden>
+    <button type="button" id="diChoose" autofocus>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 16V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+      </svg>
+      <strong data-i18n="diChoose"></strong>
+      <span data-i18n="diFormats"></span>
+    </button>
+    <div id="diEditor" hidden>
+      <div class="di-main">
+        <div class="di-toolbar">
+          <div class="di-transport">
+            <button id="diPlay" class="play-btn" aria-pressed="false" data-i18n-attr="aria-label:diPlay;title:diPlay">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+                <path class="di-play" d="M8 5v14l11-7z"/><path class="di-stop" d="M6 6h12v12H6z"/>
+              </svg>
+            </button>
+            <button id="diHome" class="play-btn" data-i18n-attr="aria-label:diHome;title:diHome">
+              <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.4 6M4 4v7h7"/></svg>
+            </button>
+            <div class="di-monitor">
+              <button id="diOriginal" aria-pressed="false" data-i18n="diOriginal"></button>
+              <button id="diPreview" aria-pressed="false" data-i18n="diPreview"></button>
+              <button id="diCompare" aria-pressed="false" data-i18n="diCompare"></button>
+            </div>
+          </div>
+          <div class="di-tempo">
+            <button type="button" id="diHalf" class="step-btn" aria-label="BPM ÷ 2">÷2</button>
+            <label><input id="diBpm" class="bpm-value" type="number" min="40" max="220" step="1">BPM</label>
+            <button type="button" id="diDouble" class="step-btn" aria-label="BPM × 2">×2</button>
+          </div>
+        </div>
+        <div class="di-source">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6"/>
+          </svg>
+          <strong id="diFilename" dir="auto"></strong>
+          <span id="diDuration"></span>
+          <button type="button" id="diReplace" data-i18n="diReplace"></button>
+        </div>
+        <div id="diWave" class="display-stage" aria-hidden="true">
+          <canvas width="2400" height="200" id="diCanvas"></canvas>
+          <div id="diSelection"></div>
+          <div id="diCurrent"></div>
+          <div id="diCursor" hidden></div>
+        </div>
+        <div class="di-caption">
+          <span data-i18n="diWaveHint"></span>
+          <span id="diRange"></span>
+        </div>
+        <div class="di-overview">
+          <h3 data-i18n="diOrder"></h3>
+          <span id="diSummary"></span>
+          <span id="diHits"></span>
+        </div>
+        <div class="di-strip">
+          <button id="diPrev" data-i18n-attr="aria-label:previousPage">‹</button>
+          <div id="diBanks"></div>
+          <button id="diNext" data-i18n-attr="aria-label:nextPage">›</button>
+        </div>
+        <div class="di-caption di-links">
+          <span id="diMergeInfo"></span>
+          <div id="diParts" hidden>
+            <span data-i18n="diRepeat"></span>
+            <div id="diRepeats"></div>
+          </div>
+        </div>
+        <div class="di-bar">
+          <strong id="diBarName"></strong>
+          <span id="diTime"></span>
+          <button id="diMatches"></button>
+          <button id="diDetach" data-i18n="diDetach"></button>
+        </div>
+        <div id="diLanes">
+          <div class="di-lane">
+            <span>4/4</span>
+            <div id="diRuler"></div>
+            <span data-i18n="diSensitivity"></span>
+          </div>
+        </div>
+      </div>
+      <aside class="di-settings">
+        <h3 data-i18n="settings"></h3>
+        <div class="di-timing">
+          <label class="di-field"><span data-i18n="diStart"></span><input id="diStart" type="number" min="0" step="0.01"></label>
+          <label class="di-field"><span data-i18n="diBars"></span><input id="diBars" type="number" min="1" step="1" value="8"></label>
+          <button type="button" id="diAll" aria-pressed="true" data-i18n="diAll"></button>
+          <button type="button" id="diAlign" data-i18n="diAlign" data-i18n-attr="title:diAlignHint"></button>
+        </div>
+        <fieldset id="diMode">
+          <legend data-i18n="diMode"></legend>
+          <div class="di-options">
+            <label><input type="radio" name="diGroup" value="smart" checked><span data-i18n="diSmart"></span></label>
+            <label><input type="radio" name="diGroup" value="compact"><span data-i18n="diCompact"></span></label>
+            <label><input type="radio" name="diGroup" value="exact"><span data-i18n="diExact"></span></label>
+            <label><input type="radio" name="diGroup" value="separate"><span data-i18n="diSeparate"></span></label>
+          </div>
+        </fieldset>
+        <div class="di-save">
+          <label class="di-field"><span data-i18n="diName"></span><input type="text" id="diName" maxlength="64" autocomplete="off"></label>
+          <button type="button" id="diApply">
+            <span data-i18n="diApply"></span>
+            <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+          </button>
+          <p class="di-note" data-i18n="diHint"></p>
+        </div>
+      </aside>
+    </div>
+    <p role="status" id="diStatus"></p>
+    <p id="diInfo" data-i18n="diInfo"></p>
+  </dialog>
+
+  <script async src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <script src="data.js?rev=3"></script>
+  <script src="script.js?rev=207"></script>
+  <script src="drum-analysis.js?rev=4"></script>
+  <script src="drum-import.js?rev=6"></script>
 </body>
 </html>

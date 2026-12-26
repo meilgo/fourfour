@@ -162,6 +162,66 @@ window.FOURFOUR_PRESETS = {
       [],
       [0, 4, 8, 12],
     ],
+    House: [
+      [4, 12],
+      [0],
+      [],
+      [0, [2, 2], 4, [6, 2], 8, [10, 2], 12, [14, 2]],
+      [],
+      [],
+      [],
+      [0, 4, 8, 12],
+    ],
+    "Hip-Hop": [
+      [],
+      [0],
+      [],
+      [0, 2, 4, 6, 8, 10, 12, 14, 15],
+      [],
+      [],
+      [4, 12],
+      [0, 7, 10],
+    ],
+    Trap: [
+      [8],
+      [],
+      [],
+      [0, 2, 4, [6, 2], 8, 10, 11, 12, 13, 14, 15],
+      [],
+      [],
+      [8],
+      [0, 3, 6, 10],
+    ],
+    "Drum & Bass": [
+      [],
+      [0],
+      [],
+      [0, 2, 4, 6, 8, 10, 12, [14, 2]],
+      [],
+      [],
+      [[2, 1], [4, 3], [7, 1], [12, 3], [15, 1]],
+      [0, 10],
+    ],
+    Reggaeton: [
+      [],
+      [],
+      [],
+      [0, 2, 4, 6, 8, 10, 12, 14],
+      [],
+      [],
+      [3, 6, 11, 14],
+      [0, 4, 8, 12],
+    ],
+  },
+  patternSettings: {
+    Rock: { bpm: 110, kit: "Acoustic" },
+    Funk: { bpm: 82 },
+    Techno: { bpm: 132, kit: "808" },
+    House: { bpm: 124, kit: "808" },
+    "Hip-Hop": { bpm: 88, kit: "Vinyl" },
+    Trap: { bpm: 140, kit: "808" },
+    "Drum & Bass": { bpm: 174, kit: "Acoustic" },
+    Reggaeton: { bpm: 96, kit: "808" },
   },
   patternLayers: {
     Rock: {
@@ -176,6 +236,29 @@ window.FOURFOUR_PRESETS = {
       "Hi-Hat": 1,
       Kick: 2,
     },
+    House: {
+      Perc: 1,
+      Kick: 1,
+    },
+    "Hip-Hop": {
+      "Hi-Hat": 1,
+      Kick: 1,
+    },
+    Trap: {
+      Perc: 1,
+      "Hi-Hat": 1,
+      Snare: 1,
+      Kick: 1,
+    },
+    "Drum & Bass": {
+      "Hi-Hat": 1,
+      Kick: 1,
+    },
+    Reggaeton: {
+      "Hi-Hat": 1,
+      Snare: 1,
+      Kick: 1,
+    },
   },
   patternChannels: {
     Techno: { 4: "Conga" },
@@ -183,5 +266,69 @@ window.FOURFOUR_PRESETS = {
   patternAccents: {
     Rock: [0, 4, 8, 12],
     Techno: [0, 4, 8, 12],
+    House: [0, 4, 8, 12],
+    "Hip-Hop": [0, 4, 8, 12],
+    Trap: [0, 8],
+    "Drum & Bass": [0, 4, 8, 12],
+    Reggaeton: [0, 4, 8, 12],
   },
 };
+
+
+// Four-bar edits of the included grooves. Each replacement is an existing
+// full instrument lane. Keep explicit sample layers and rests intact.
+(function registerEdits(data) {
+  const { patterns, patternLayers, patternSettings, patternAccents, instruments } = data;
+  const arrangements = data.arrangements = {};
+  const rock = "Rock", funk = "Funk", breaks = "Drum & Bass";
+  const hip = "Hip-Hop", house = "House", trap = "Trap", techno = "Techno";
+  function edit(name, base, kit, bpm, bars) {
+    const rows = bars.map(changes => instruments.map((instrument, i) => {
+      const source = changes[instrument] ?? base;
+      if (source === "mute") return [];
+      const layer = patternLayers[source]?.[instrument];
+      const value = typeof layer === "object" ? layer[kit] ?? layer.default : layer;
+      return patterns[source][i].map(hit => Array.isArray(hit) ? hit.slice()
+        : value ? [hit, value] : hit);
+    }));
+    arrangements[name] = rows;
+    patterns[name] = rows[0];
+    patternSettings[name] = { kit, bpm };
+    patternAccents[name] = [...(patternAccents[base] || [])];
+  }
+
+  edit("Rock Drive", rock, "Acoustic", 128, [
+    { Crash: breaks }, { Kick: hip }, {}, { "Hi-Hat": breaks, Snare: breaks }
+  ]);
+  edit("Rock Half", rock, "Acoustic", 92, [
+    { Snare: trap }, { Snare: trap, Kick: trap },
+    { Snare: trap, Crash: hip }, { Kick: hip, "Hi-Hat": hip }
+  ]);
+  edit("Rock Fast", rock, "Acoustic", 158, [
+    { Kick: house, Crash: breaks }, { Kick: house, "Hi-Hat": hip },
+    { Kick: house }, { Kick: breaks, Snare: breaks, "Hi-Hat": breaks }
+  ]);
+  edit("Funk Dry", funk, "Acoustic", 94, [
+    { "Hi-Hat": "mute" }, {}, { Kick: rock }, { "Hi-Hat": hip }
+  ]);
+  edit("Funk Disco", funk, "Acoustic", 116, [
+    { Kick: house, "Hi-Hat": house }, { Kick: house, "Hi-Hat": house, Perc: house },
+    { Kick: house, "Hi-Hat": techno }, { "Hi-Hat": house, Perc: house }
+  ]);
+  edit("Funk Break", funk, "Vinyl", 104, [
+    { Crash: hip }, { "Hi-Hat": breaks, Kick: breaks },
+    { "Hi-Hat": hip }, { Snare: breaks, "Hi-Hat": trap }
+  ]);
+  edit("House Dub", house, "808", 122, [
+    { Perc: "mute" }, { Crash: "mute" },
+    { Crash: "mute", Rim: techno }, { Crash: "mute", "Hi-Hat": techno, Kick: "mute" }
+  ]);
+  edit("Lo-Fi Hop", hip, "Vinyl", 78, [
+    { "Hi-Hat": funk }, { Crash: "mute", Kick: funk },
+    { Crash: "mute" }, { Crash: "mute", Snare: funk, "Hi-Hat": "mute" }
+  ]);
+  edit("D&B Roll", breaks, "Acoustic", 168, [
+    {}, { Crash: "mute", Kick: funk },
+    { Crash: "mute", "Hi-Hat": hip }, { Crash: "mute", Kick: trap, "Hi-Hat": trap }
+  ]);
+})(window.FOURFOUR_PRESETS);
