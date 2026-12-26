@@ -7,17 +7,17 @@ window.FOURFOUR_PRESETS = {
   instruments: ["Perc", "Crash", "Ride", "Hi-Hat", "Rim", "Tom Hi", "Snare", "Kick"],
   kits: {
     Acoustic: {
-      masterGain: 0.95,
-      // 响度均衡：实测各乐器攻击段 RMS，Acoustic 采样普遍偏轻（尤以踩镲/叠镲/叮镲近静音），
-      // 按「匹配最响套件同乐器输出」逐通道提升；因重音改为相对 ×1.35，普通命中峰值限 ≈0.72 留 headroom（无压限器）
+      // 按单击前 200 ms 和两小节混音的 RMS 调平，保留各层差异与重音余量。
+      masterGain: 1.04,
+      layerGains: { Snare: [0.84] },
       channelGains: {
-        Kick: 1.2,
+        Kick: 1.24,
         Snare: 2.15,
-        "Tom Hi": 2.0,
-        Rim: 1.1,
+        "Tom Hi": 1.85,
+        Rim: 1.3,
         "Hi-Hat": 4.0,
-        Crash: 4.0,
-        Ride: 4.0,
+        Crash: 5.3,
+        Ride: 4.8,
         Perc: 3.1,
       },
       labels: ["Sidestick", "Ride", "Crash", "Hi-Hat", "Rack Tom", "Floor Tom", "Snare", "Kick"],
@@ -55,16 +55,16 @@ window.FOURFOUR_PRESETS = {
       },
     },
     Vinyl: {
-      masterGain: 0.88,
+      masterGain: 0.98,
       channelGains: {
         Kick: 0.95,
-        Snare: 0.9,
-        "Tom Hi": 1,
-        Rim: 1,
-        "Hi-Hat": 1,
-        Crash: 0.95,
-        Ride: 0.95,
-        Perc: 1.05,
+        Snare: 0.92,
+        "Tom Hi": 0.9,
+        Rim: 1.35,
+        "Hi-Hat": 1.5,
+        Crash: 1.2,
+        Ride: 2,
+        Perc: 1.45,
       },
       labels: ["Perc", "Crash", "Ride", "Hi-Hat", "Rim", "Tom Hi", "Snare", "Kick"],
       samples: {
@@ -86,16 +86,18 @@ window.FOURFOUR_PRESETS = {
       },
     },
     "808": {
-      masterGain: 0.85,
+      masterGain: 0.8,
+      // 延音层按完整小节的叠加能量校准，尤其是 Rock 默认选用的第三层底鼓。
+      layerGains: { Kick: [1, 0.56, 0.29], "Hi-Hat": [1, 0.86, 0.8] },
       channelGains: {
-        Kick: 0.92,
-        Snare: 0.88,
-        "Tom Hi": 1,
+        Kick: 0.72,
+        Snare: 1.08,
+        "Tom Hi": 0.84,
         Rim: 1,
-        "Hi-Hat": 1,
-        Crash: 0.95,
-        Ride: 0.95,
-        Perc: 0.95,
+        "Hi-Hat": 1.15,
+        Crash: 0.98,
+        Ride: 1.22,
+        Perc: 1.06,
       },
       labels: ["Clap", "Crash", "Cowbell", "Hi-Hat", "Rim", "Tom", "Snare", "Kick"],
       samples: {
@@ -330,5 +332,58 @@ window.FOURFOUR_PRESETS = {
   edit("D&B Roll", breaks, "Acoustic", 168, [
     {}, { Crash: "mute", Kick: funk },
     { Crash: "mute", "Hi-Hat": hip }, { Crash: "mute", Kick: trap, "Hi-Hat": trap }
+  ]);
+})(window.FOURFOUR_PRESETS);
+
+// CC0 one-shots. Each row gives a display name and its selectable articulations.
+// The first kick, snare and hat are also the reference voices for drum analysis.
+((data) => {
+  function add(name, gain, rows, mix = {}) {
+    const samples = {};
+    data.instruments.forEach((key, i) => {
+      samples[key] = rows[i].slice(2).map(sound => {
+        const path = sound.includes("/") ? sound : name + "/" + sound;
+        return "samples/Commons/" + path.replaceAll(" ", "%20") + ".wav";
+      });
+    });
+    data.kits[name] = {
+      masterGain:gain, ...mix, labels:rows.map(row => row[0]), labelsZh:rows.map(row => row[1]), samples
+    };
+  }
+  add("Rock", 1.09, [
+    ["Side Stick","侧击","Side Stick"], ["Crash","碎音镲","Crash","China"],
+    ["Ride","叮叮镲","Ride","Ride Bell"], ["Hi-Hat","踩镲","Closed Hat","Pedal Hat","Open Hat"],
+    ["Rimshot","边击","Rimshot"], ["Tom","桶鼓","Tom 14","Floor Tom 22"],
+    ["Snare","军鼓","Snare"], ["Kick","底鼓","Kick","Kick Open"]
+  ]);
+  add("Jazz", .99, [
+    ["Cross Stick","侧击","Cross Stick"], ["Crash","碎音镲","Crash","Crash Sizzle"],
+    ["Ride","叮叮镲","Ride","Flat Ride"], ["Hi-Hat","踩镲","Closed Hat","Pedal Hat","Open Hat"],
+    ["Rimshot","边击","Rimshot"], ["Tom","桶鼓","Rack Tom","Floor Tom"],
+    ["Snare","军鼓","Snare","Snare Off-Center"], ["Kick","底鼓","Kick"]
+  ]);
+  add("Analog", 1.04, [
+    ["Clap","拍手","Clap01"], ["Crash","碎音镲","Cymbal02"],
+    ["Cymbal","合成镲","Cymbal01-02"], ["Hi-Hat","踩镲","ClosedHiHat01-01","ClosedHiHat02-01","OpenHiHat02-01"],
+    ["Claves","响棒","Claves01"], ["Tom","合成桶鼓","LowTom02-01","MidTom02-01","HighTom02-01"],
+    ["Snare","军鼓","Snare14","Snare09"], ["Kick","底鼓","Kick06","Kick04"]
+  ], {layerGains:{Kick:[.78,1]}});
+  add("Brush", 1.04, [
+    ["Bongo","邦戈鼓","Hi Bongo","Low Bongo"], ["Splash","水镲","Splash"],
+    ["Ride","叮叮镲","Ride"], ["Hi-Hat","踩镲","Closed Hat","Pedal Hat","Open Hat"],
+    ["Snare Edge","鼓边","Snare Edge"], ["Tom","桶鼓","Tom 10","Tom 16"],
+    ["Brush","鼓刷","Snare","Snare Dig","Stir"], ["Kick","底鼓","Cajon Kick","Marching Kick"]
+  ], {layerGains:{Snare:[1,1,.26], Kick:[1,.88]}}); // Stir 的延音会在连续击打时叠加
+  add("Latin", .98, [
+    ["Tambourine","铃鼓","Tambourine","Cabasa"], ["Triangle","三角铁","Open Triangle"],
+    ["Cowbell","牛铃","Cowbell","High Agogo"], ["Shaker","沙锤","Shaker Down","Shaker Up"],
+    ["Claves","响棒","Claves","Low Woodblock"], ["Bongo","邦戈鼓","Hi Bongo","Low Bongo"],
+    ["Timbale","天巴鼓","High Timbale","Low Timbale"], ["Conga","康加鼓","Low Conga","Open Hi Conga"]
+  ], {channelGains:{Rim:.83, "Tom Hi":.94}, layerGains:{"Hi-Hat":[1,.76]}});
+  add("Seventies", .99, [
+    ["Side Stick","侧击","Side Stick"], ["Crash","碎音镲","Jazz/Crash Sizzle"],
+    ["Ride","叮叮镲","Jazz/Flat Ride"], ["Hi-Hat","踩镲","Tight Hat","Closed Hat","Loose Hat"],
+    ["Snare Edge","鼓边","Snare Edge"], ["Tom","桶鼓","High Tom","Mid Tom","Low Tom"],
+    ["Snare","军鼓","Snare"], ["Kick","底鼓","Kick"]
   ]);
 })(window.FOURFOUR_PRESETS);
