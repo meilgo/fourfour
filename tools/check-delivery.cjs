@@ -71,6 +71,19 @@ function intercept(cos) {
         if (state.mode === "http") return new Response("",{status:404});
         if (state.mode === "network") throw TypeError("Network unavailable");
         if (state.mode === "invalid") return new Response("<html>error</html>",{status:200});
+        if (state.mode === "slow") {
+          const data = new Uint8Array(await (await fetchLocal(u.pathname)).arrayBuffer());
+          return new Response(new ReadableStream({
+            async start(output) {
+              output.enqueue(data.slice(0,128));
+              await new Promise(resolve=>setTimeout(resolve,1700));
+              output.enqueue(data.slice(128,256));
+              await new Promise(resolve=>setTimeout(resolve,1700));
+              output.enqueue(data.slice(256));
+              output.close();
+            }
+          }));
+        }
         if (state.mode === "stall") {
           // Headers arrived, but reading the response body hangs.
           options.signal.addEventListener("abort", () => { call.aborted=true; }, {once:true});
@@ -119,6 +132,9 @@ async function check({open,run,call,until,warnings},port) {
     assert.deepEqual(await urls(),[source,site+kick],mode+" must fall back exactly once");
     if (mode==="stall") assert.ok(await run("delivery.calls[0].aborted"),"stalled request was not cancelled");
   }
+  await reset("slow");
+  assert.ok(await run("decodeSample(kits.Rock.samples.Kick[0]).then(b=>b.duration>0)"));
+  assert.deepEqual(await urls(),[source],"a progressing transfer must not restart at three seconds");
   await reset("stall");
   assert.equal(await run(`(async () => {
     const controller = new AbortController();

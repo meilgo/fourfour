@@ -2490,9 +2490,10 @@ function loadLocalAudioPack() {
   return audioPackPromise;
 }
 
-// 服务器可能返回 200 的错误页，读完响应体和成功解码都算在单次时限内。
-// decodeAudioData 本身不支持取消。超时或调用方取消后不再等待其结果。
-const SAMPLE_TIMEOUT_MS = 3000;
+// 大镲片的完整传输可能超过 3 秒。只要还在收数据，就延长等待，
+// 同时保留总时限，避免有问题的响应一直占用加载状态。
+const SAMPLE_IDLE_MS = 3000;
+const SAMPLE_LIMIT_MS = 15000;
 const failedSampleUrls = new Set();
 async function readSample(url, context, signal) {
   if (signal?.aborted) throw signal.reason ?? new DOMException("Cancelled", "AbortError");
@@ -2504,15 +2505,40 @@ async function readSample(url, context, signal) {
       reject(request.signal.reason ?? new DOMException("Cancelled", "AbortError"));
     }, {once:true});
   });
-  const timer = setTimeout(() => request.abort(new DOMException("Sample timed out", "TimeoutError")), SAMPLE_TIMEOUT_MS);
+  const online = typeof url === "string" && (url.startsWith(SAMPLE_COS + "/samples/") || url.startsWith("/samples/"));
+  const expire = () => request.abort(new DOMException("Sample timed out", "TimeoutError"));
+  const limit = setTimeout(expire, SAMPLE_LIMIT_MS);
+  let idle;
+  function progress() {
+    if (!online || request.signal.aborted) return;
+    clearTimeout(idle);
+    idle = setTimeout(expire, SAMPLE_IDLE_MS);
+  }
   async function read() {
+    progress();
     const res = await fetch(url, {
       signal:request.signal,
       cache:failedSampleUrls.has(url) ? "reload" : "default"
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const bytes = await res.arrayBuffer();
+    let body = res;
+    progress();
+    if (online && res.body) {
+      if (typeof TransformStream === "function" && res.body.pipeThrough) {
+        body = new Response(res.body.pipeThrough(new TransformStream({
+          transform(chunk, output) {
+            progress();
+            output.enqueue(chunk);
+          }
+        })));
+      } else {
+        // 旧浏览器无法报告流进度，读取时仅使用总时限。
+        clearTimeout(idle);
+      }
+    }
+    const bytes = await body.arrayBuffer();
     if (request.signal.aborted) throw request.signal.reason;
+    progress();
     return context.decodeAudioData(bytes);
   }
   try {
@@ -2520,12 +2546,11 @@ async function readSample(url, context, signal) {
     failedSampleUrls.delete(url);
     return buffer;
   } catch (error) {
-    if (!signal?.aborted && typeof url === "string" && (url.startsWith(SAMPLE_COS + "/samples/") || url.startsWith("/samples/"))) {
-      failedSampleUrls.add(url);
-    }
+    if (!signal?.aborted && online) failedSampleUrls.add(url);
     throw error;
   } finally {
-    clearTimeout(timer);
+    clearTimeout(idle);
+    clearTimeout(limit);
     signal?.removeEventListener("abort", cancel);
   }
 }
