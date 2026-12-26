@@ -666,9 +666,7 @@
       try { fn(); } catch { failed(); }
     };
     try {
-      await ensureAudio();
-      if (preview !== run) return;
-      if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") await audioCtx.resume();
+      await ensureAudioContext();
       if (preview !== run) return;
       const original = button !== el("Preview"), drums = button !== el("Original");
       const name = selectedKit, kit = kits[name];
@@ -679,19 +677,14 @@
         // in the previous song. Check even late hits before playback starts.
         sounds = await Promise.all(lanes.map(async (key, lane) => {
           if (!bars.some((bar, i) => i >= run.first && bar[lane].length)) return;
-          if (name !== currentKit) {
-            // Do not replace the sequencer's live sample cache or apply kit
-            // changes to the previous rhythm while auditioning a new sound.
-            const url = resolveSampleRef(kitSample(name,key));
-            if (previewSounds.has(url)) return previewSounds.get(url);
-            const sound = await decodeSample(url,audioCtx,run.request.signal);
-            if (preview === run) previewSounds.set(url,sound);
-            return sound;
-          }
-          const channel = getDefaultChannel(instruments.indexOf(key));
-          await loadChannelBuffers(channel);
-          const sound = sampleBuffers[channel.key]?.[0];
-          if (!sound) throw new Error("Missing drum sample");
+          // Reuse a ready voice. Any missing one belongs to this cancellable
+          // preview, even if its kit is also selected in the sequencer.
+          if (name === currentKit && sampleBuffers[key]?.[0]) return sampleBuffers[key][0];
+          const url = resolveSampleRef(kitSample(name,key));
+          if (!url || /^us\d+$/.test(url)) throw new Error("Missing drum sample");
+          if (previewSounds.has(url)) return previewSounds.get(url);
+          const sound = await decodeSample(url,audioCtx,run.request.signal);
+          if (preview === run) previewSounds.set(url,sound);
           return sound;
         }));
         if (preview !== run) return;

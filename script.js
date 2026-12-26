@@ -9,6 +9,9 @@ const i18n = {
   en: {
     settings: "Settings",
     offlineAudioMissing: "Could not load the drum sounds. Keep offline-samples.js next to index.html and try again.",
+    sampleRetry: "Some sounds did not load. Retry",
+    sampleUnavailable: "Sound unavailable. Retry the kit in Settings.",
+    sampleRetryOffline: "Check offline-samples.js and retry",
     diTitle: "Drum import",
     diChoose: "Choose or drop an audio file",
     diFormats: "WAV, MP3, M4A and more · Up to 5 minutes / 64 MB",
@@ -333,6 +336,9 @@ const i18n = {
   zh: {
     settings: "设置",
     offlineAudioMissing: "未能加载内置鼓声。请确认 offline-samples.js 和 index.html 在同一目录，再重试。",
+    sampleRetry: "有鼓声未加载，点此重试",
+    sampleUnavailable: "鼓声未加载，请在设置中重试鼓组",
+    sampleRetryOffline: "请检查 offline-samples.js，点此重试",
     diTitle: "自动扒鼓",
     diChoose: "选择音频或拖到这里",
     diFormats: "支持 WAV、MP3、M4A 等格式，最长 5 分钟，最大 64 MB",
@@ -946,6 +952,7 @@ const isLocalhost = (() => {
     host === "127.0.0.1" ||
     host === "0.0.0.0" ||
     host === "::1" ||
+    host === "[::1]" ||
     host.endsWith(".local") ||
     /^192\.168\./.test(host) ||
     /^10\./.test(host) ||
@@ -954,14 +961,17 @@ const isLocalhost = (() => {
   );
 })();
 
-const SAMPLE_BASE = isLocalhost
-  ? ""
-  : "https://fourfour-samples-1333371641.cos.ap-guangzhou.myqcloud.com";
+const SAMPLE_COS = "https://fourfour-samples-1333371641.cos.ap-guangzhou.myqcloud.com";
+const SAMPLE_BASE = isLocalhost ? "" : SAMPLE_COS;
 
 function presetSamplePath(url) {
-  if (typeof url !== "string" || !url.startsWith("samples/")) return url;
-  // The newer CC0 kits ship with the page and are not on the legacy sample CDN.
-  return (url.startsWith("samples/Commons/") ? "" : SAMPLE_BASE) + "/" + url;
+  // 历史鼓组会保存相对路径、站点根路径或旧 COS 地址。只归一化自带音源，
+  // 不改用户采样 id、blob:、data: 或其他服务器上的资源。
+  if (typeof url !== "string" || !url.includes("samples/")) return url;
+  const absolute = url.replace(/^(?:https?:)?\/\//i, "https://");
+  const path = absolute.startsWith(SAMPLE_COS + "/samples/") ? absolute.slice(SAMPLE_COS.length) : url;
+  const match = /^(?:\.?\/)?(samples\/.+)$/.exec(path);
+  return match ? SAMPLE_BASE + "/" + match[1] : url;
 }
 
 function prefixKitSamples(kit) {
@@ -1081,6 +1091,8 @@ let masterInput = null;
 let masterOut = null;
 let sampleBuffers = Object.create(null);
 const pendingDecodes = new WeakMap();
+let kitLoadController = new AbortController();
+const failedSampleChannels = new Set();
 let loadPromise = null;
 // 采样管理：用户自定义采样加载完成前的门控 Promise（见文件末尾的采样管理模块）
 let userSamplesReadyPromise = null;
@@ -1657,6 +1669,7 @@ function setAudioLoading(loading) {
   isLoadingAudio = loading;
   playBtn.classList.toggle("loading", loading);
   playBtn.disabled = loading;
+  sampleLoadRetry.disabled = loading;
 }
 
 function selectRhythmChip(name) {
@@ -1844,8 +1857,21 @@ const KIT_LABELS_ZH = {
 const kitMore = document.getElementById("kitMore");
 kitMore.addEventListener("change", () => choosePerformanceKit(kitMore.value));
 
+// 原生 select 选择同一项不会触发 change，给更多鼓组和快捷鼓组同一个重试入口。
+const sampleLoadRetry = document.createElement("button");
+sampleLoadRetry.id = "sampleLoadRetry";
+sampleLoadRetry.type = "button";
+sampleLoadRetry.className = "sample-manager-btn";
+sampleLoadRetry.dataset.i18n = location.protocol === "file:" ? "sampleRetryOffline" : "sampleRetry";
+sampleLoadRetry.textContent = t(sampleLoadRetry.dataset.i18n);
+sampleLoadRetry.setAttribute("aria-live", "polite");
+sampleLoadRetry.hidden = true;
+sampleLoadRetry.addEventListener("click", () => setKit(currentKit));
+document.getElementById("sampleChips").after(sampleLoadRetry);
+
 function choosePerformanceKit(name) {
-  if (!name || !Object.hasOwn(kits, name) || name === currentKit) return;
+  if (!name || !Object.hasOwn(kits, name)) return;
+  if (name === currentKit) return setKit(name);
   setKit(name);
   if (isCustomRhythm(currentRhythm)) autoSaveCustomRhythm();
 }
@@ -1939,41 +1965,49 @@ function createMasterBus(ctx, level) {
   return {input, output};
 }
 
+// 原音、单个采样和候选鼓组试听只解锁音频，不等待工作区整套音色下载。
+async function ensureAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.onstatechange = () => {
+      if (!isPlaying) return;
+      if (schedulerTimer) clearTimeout(schedulerTimer);
+      if (drawRaf) cancelAnimationFrame(drawRaf);
+      // AudioContext.currentTime and its queued nodes pause together. Keep the
+      // queue and playhead, including an overdub or a pending bank change.
+      if (audioCtx.state === "running") {
+        scheduler();
+        drawLoop();
+      }
+    };
+  }
+  if (!masterOut) {
+    ({input:masterInput, output:masterOut} = createMasterBus(audioCtx, volume));
+  }
+  if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+    await audioCtx.resume();
+  }
+}
+
 async function ensureAudio() {
+  if (failedSampleChannels.size && !isLoadingAudio) loadPromise = null;
   if (loadPromise) {
     if (audioCtx?.state === "suspended" || audioCtx?.state === "interrupted") await audioCtx.resume();
     return loadPromise;
   }
   setAudioLoading(true);
+  const signal = kitLoadController.signal;
   const pending = loadPromise = (async () => {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      audioCtx.onstatechange = () => {
-        if (!isPlaying) return;
-        if (schedulerTimer) clearTimeout(schedulerTimer);
-        if (drawRaf) cancelAnimationFrame(drawRaf);
-        // AudioContext.currentTime and its queued nodes pause together. Keep the
-        // queue and playhead, including an overdub or a pending bank change.
-        if (audioCtx.state === "running") {
-          scheduler();
-          drawLoop();
-        }
-      };
-    }
-    if (!masterOut) {
-      ({input:masterInput, output:masterOut} = createMasterBus(audioCtx, volume));
-    }
-    if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
-      await audioCtx.resume();
-    }
-    // Unlock Web Audio during the user gesture, before waiting for IndexedDB.
+    await ensureAudioContext();
     if (userSamplesReadyPromise) await userSamplesReadyPromise;
+    if (signal.aborted) return false;
     return loadSamples();
   })();
   try {
     const complete = await pending;
     // A partial kit stays playable. Retry missing layers at the next request.
     if (loadPromise === pending && !complete) loadPromise = null;
+    return complete;
   } catch (error) {
     if (loadPromise === pending) loadPromise = null;
     throw error;
@@ -2456,17 +2490,62 @@ function loadLocalAudioPack() {
   return audioPackPromise;
 }
 
+// 服务器可能返回 200 的错误页，读完响应体和成功解码都算在单次时限内。
+// decodeAudioData 本身不支持取消。超时或调用方取消后不再等待其结果。
+const SAMPLE_TIMEOUT_MS = 3000;
+const failedSampleUrls = new Set();
+async function readSample(url, context, signal) {
+  if (signal?.aborted) throw signal.reason ?? new DOMException("Cancelled", "AbortError");
+  const request = new AbortController();
+  const cancel = () => request.abort(signal.reason);
+  signal?.addEventListener("abort", cancel, {once:true});
+  const stopped = new Promise((_,reject) => {
+    request.signal.addEventListener("abort", () => {
+      reject(request.signal.reason ?? new DOMException("Cancelled", "AbortError"));
+    }, {once:true});
+  });
+  const timer = setTimeout(() => request.abort(new DOMException("Sample timed out", "TimeoutError")), SAMPLE_TIMEOUT_MS);
+  async function read() {
+    const res = await fetch(url, {
+      signal:request.signal,
+      cache:failedSampleUrls.has(url) ? "reload" : "default"
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bytes = await res.arrayBuffer();
+    if (request.signal.aborted) throw request.signal.reason;
+    return context.decodeAudioData(bytes);
+  }
+  try {
+    const buffer = await Promise.race([read(), stopped]);
+    failedSampleUrls.delete(url);
+    return buffer;
+  } catch (error) {
+    if (!signal?.aborted && typeof url === "string" && (url.startsWith(SAMPLE_COS + "/samples/") || url.startsWith("/samples/"))) {
+      failedSampleUrls.add(url);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", cancel);
+  }
+}
+
 async function decodeSample(url, context = audioCtx, signal) {
-  if (typeof url === "string" && /^\/?samples\//.test(url)
+  if (signal?.aborted) throw signal.reason ?? new DOMException("Cancelled", "AbortError");
+  url = presetSamplePath(url);
+  if (typeof url === "string" && url.startsWith("/samples/")
       && (location.protocol === "file:" || window.FOURFOUR_AUDIO)) {
     if (!window.FOURFOUR_AUDIO) await loadLocalAudioPack();
-    const key = decodeURIComponent(url.split("?")[0].replace(/^\//, ""));
+    const key = decodeURIComponent(url.split(/[?#]/, 1)[0].slice(1));
     url = window.FOURFOUR_AUDIO[key];
     if (!url) throw new Error("Missing audio sample: " + key);
   }
-  const res = await fetch(url, {signal});
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return context.decodeAudioData(await res.arrayBuffer());
+  try {
+    return await readSample(url, context, signal);
+  } catch (error) {
+    if (signal?.aborted || typeof url !== "string" || !url.startsWith(SAMPLE_COS + "/samples/")) throw error;
+    return readSample(url.slice(SAMPLE_COS.length), context, signal);
+  }
 }
 
 async function loadChannelBuffers(channel) {
@@ -2477,20 +2556,26 @@ async function loadChannelBuffers(channel) {
   // Each kit switch or channel invalidation detaches the old array. Late reads
   // can only modify their original array, even if the key has since been reused.
   const cache = sampleBuffers;
+  const signal = kitLoadController.signal;
   const buffers = cache[key] ??= new Array(urlList.length);
   if (pendingDecodes.has(buffers)) return pendingDecodes.get(buffers);
   if (urlList.every((_, i) => buffers[i])) return true;
   const pending = Promise.all(urlList.map(async (url, i) => {
     if (buffers[i]) return;
     try {
-      buffers[i] = await decodeSample(url);
+      buffers[i] = await decodeSample(url, audioCtx, signal);
     } catch (err) {
-      console.warn("加载采样失败:", key, url, err);
+      if (!signal.aborted && cache[key] === buffers) console.warn("加载采样失败:", key, url, err);
     }
   })).then(() => {
     pendingDecodes.delete(buffers);
-    if (!buffers.some(Boolean) && cache[key] === buffers) delete cache[key];
-    return urlList.every((_, i) => !!buffers[i]);
+    if (signal.aborted || cache[key] !== buffers) return false;
+    const complete = urlList.every((_, i) => !!buffers[i]);
+    if (complete) failedSampleChannels.delete(key);
+    else failedSampleChannels.add(key);
+    sampleLoadRetry.hidden = !failedSampleChannels.size;
+    if (!buffers.some(Boolean)) delete cache[key];
+    return complete;
   });
   pendingDecodes.set(buffers, pending);
   return pending;
@@ -2506,6 +2591,12 @@ async function loadSamples() {
     }
   }
   const unique = new Map(channels.map(ch => [ch.key, ch]));
+  // 也重试打击层快照或刚选中的备用通道，保留已经成功解码的层。
+  if (failedSampleChannels.size) {
+    for (const ch of getAllChannelsForKit(kits[currentKit])) {
+      if (failedSampleChannels.has(ch.key)) unique.set(ch.key, ch);
+    }
+  }
   return (await Promise.all(Array.from(unique.values(), loadChannelBuffers))).every(Boolean);
 }
 
@@ -2693,7 +2784,9 @@ async function dpLoadLoopChannels() {
   });
   dpLoopLayers.forEach(collect);
   dpBanks.forEach(bank => bank.layers.forEach(collect));
-  const channels = getAllChannelsForKit(kits[currentKit]).filter(ch => keys.has(ch.key));
+  // ensureAudio 已经尝试过当前鼓组及上次缺失的通道，不要在同一次起播中再次等待超时。
+  const channels = getAllChannelsForKit(kits[currentKit]).filter(ch =>
+    keys.has(ch.key) && !failedSampleChannels.has(ch.key));
   await Promise.all(channels.map(ch => loadChannelBuffers(ch)));
 }
 
@@ -3058,7 +3151,7 @@ async function selectChannel(rowIdx, channelKey) {
   }
   const channel = getActiveChannel(rowIdx);
   await ensureAudio();
-  if (currentKit === kit) await loadChannelBuffers(channel);
+  if (currentKit === kit && !failedSampleChannels.has(channel.key)) await loadChannelBuffers(channel);
 }
 
 function buildTrackVolumes() {
@@ -5407,6 +5500,15 @@ function setupChips(container, isRhythm = false) {
   });
 }
 
+function resetKitAudio() {
+  kitLoadController.abort();
+  kitLoadController = new AbortController();
+  loadPromise = null;
+  sampleBuffers = Object.create(null);
+  failedSampleChannels.clear();
+  sampleLoadRetry.hidden = true;
+}
+
 function setKit(name) {
   // 鼓组可能被重命名/删除，传入的旧名字不存在时回退到第一个可用鼓组
   if (!kits[name]) {
@@ -5414,10 +5516,12 @@ function setKit(name) {
     if (!fallback) return;
     name = fallback;
   }
-  if (currentKit === name) return;
+  if (currentKit === name) {
+    if (!isLoadingAudio && (!loadPromise || failedSampleChannels.size)) ensureAudio();
+    return;
+  }
   currentKit = name;
-  loadPromise = null;
-  sampleBuffers = Object.create(null);
+  resetKitAudio();
   // 取消可能挂起的 pad 刷新，避免旧 pad 的 RAF 回调在新 DOM 上操作
   if (padRefreshRaf) {
     cancelAnimationFrame(padRefreshRaf);
@@ -7348,13 +7452,20 @@ async function dpMonitorHit(rowIdx, layer, channel) {
     if (audioCtx?.state !== "running" || !sampleBuffers[channel.key]?.[layer - 1]) {
       await ensureAudio();
       if (!current()) return;
-      if (!sampleBuffers[channel.key]?.[layer - 1]) await loadChannelBuffers(channel);
+      if (!sampleBuffers[channel.key]?.[layer - 1] && !failedSampleChannels.has(channel.key)) {
+        await loadChannelBuffers(channel);
+      }
     }
   } catch (error) {
-    if (current()) dpShowHint(t("offlineAudioMissing"));
+    if (current()) dpShowHint(t(location.protocol === "file:" ? "offlineAudioMissing" : "sampleUnavailable"));
     return;
   }
-  if (current()) playInstrument(instruments[rowIdx], null, layer, channel.key);
+  if (!current()) return;
+  if (!sampleBuffers[channel.key]?.[layer - 1] && failedSampleChannels.has(channel.key)) {
+    dpShowHint(t("sampleUnavailable"));
+    return;
+  }
+  playInstrument(instruments[rowIdx], null, layer, channel.key);
 }
 
 function dpFlashPad(el, i) {
@@ -8689,7 +8800,7 @@ async function loadUserSamples() {
         key: c.key,
         label: c.label || c.key,
         labelZh: c.labelZh || "",
-        samples: Array.isArray(c.samples) ? c.samples.slice() : [],
+        samples: Array.isArray(c.samples) ? c.samples.map(presetSamplePath) : [],
       }));
       userChannelCounter = saved.channelCounter || userSampleChannels.length;
     }
@@ -8772,10 +8883,11 @@ async function smImportFiles(list) {
 
 /* ---------- 试听 ---------- */
 // 所有试听共用一个音源。取消后，迟到的解码与旧音源结束事件不能干扰下一次试听。
-let smPreviewVersion = 0;
+let smPreviewRequest = null;
 
 function stopSmPreview() {
-  smPreviewVersion++;
+  smPreviewRequest?.abort();
+  smPreviewRequest = null;
   if (userPreviewSrc) {
     userPreviewSrc.onended = null;
     try { userPreviewSrc.stop(); } catch {}
@@ -8788,14 +8900,14 @@ function stopSmPreview() {
 async function previewAudioUrl(url, id = null) {
   stopSmPreview();
   if (!url) return;
-  const version = smPreviewVersion;
+  const request = smPreviewRequest = new AbortController();
   currentPreviewId = id;
   updateUserPreviewButtons();
   try {
-    await ensureAudio();
-    if (version !== smPreviewVersion) return;
-    const buf = await decodeSample(url);
-    if (version !== smPreviewVersion) return;
+    await ensureAudioContext();
+    if (request.signal.aborted) return;
+    const buf = await decodeSample(url, audioCtx, request.signal);
+    if (request.signal.aborted) return;
     const src = audioCtx.createBufferSource();
     src.buffer = buf;
     const g = audioCtx.createGain();
@@ -8812,7 +8924,7 @@ async function previewAudioUrl(url, id = null) {
     src.start();
     userPreviewSrc = src;
   } catch (e) {
-    if (version !== smPreviewVersion) return;
+    if (request.signal.aborted) return;
     stopSmPreview();
     setSmStatus(t("smDecodeFail"), true);
   }
@@ -11875,8 +11987,7 @@ function closeSampleManager() {
   try {
     const k = kits[currentKit];
     if (k && audioCtx) {
-      sampleBuffers = Object.create(null);
-      loadPromise = null;
+      resetKitAudio();
       ensureAudio().catch(error => console.warn("Kit reload", error));
     }
   } catch (e) {}

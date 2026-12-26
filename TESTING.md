@@ -33,6 +33,8 @@ node tools/check-all.cjs --standalone --song "$song"
 
 | 单项命令 | 检查范围 |
 | --- | --- |
+| `node tools/check-delivery.cjs` | 在本机模拟公网主站与 COS，验证 126 个采样、旧地址、HTTP 及解码故障、超时回退、切组取消和只补缺层 |
+| `node tools/check-beta-audio.cjs` | 单独联网运行，在隔离 Chrome 中检查实际测试站每个鼓组的加载用时、COS 请求、同站回退和解码结果 |
 | `node tools/check-design.cjs` | 双主题开关位置、旧偏好迁移、面板收展中间帧和快速反向、短编排与长编排、平板布局 |
 | `node tools/check-kits.cjs` | 六组快捷入口、特色与用户菜单、九套音色逐层解码、侧灯亮起时刻、衰减、静音、模式与减少动态效果 |
 | `node tools/check-levels.cjs` | 参考鼓型、九套鼓组与预设组合、重音、推子、静音、重复密集击打峰值及原音和鼓点试听 |
@@ -46,6 +48,12 @@ node tools/check-all.cjs --standalone --song "$song"
 | `node tools/check-metro.cjs` | 拍号、细分、重拍与静音、快速变速、节拍时刻和停止后的实际 PCM 输出 |
 | `node tools/check-recording.cjs` | 录音中断与恢复、录制时长、重复启动、双声道 WAV、节点释放和编码异常回退 |
 | `node tools/check-audio.cjs --local-web` | 本地页面、单文件和 HTTP 下的内置鼓组、原音试听、鼓点试听、叠加与导入播放 |
+
+### 新音源上线
+
+1. 线上主源是 `fourfour-samples-1333371641.cos.ap-guangzhou.myqcloud.com`。在 COS 根目录保留仓库的 `samples/...` 路径，如 `samples/Commons/Rock/Kick.wav`。目录名、空格和大小写应与本地一致。只同步内置打击声，避免把开发目录、用户作品或测试歌曲放进桶里。
+2. 用测试站的 Origin 检查对象的 HTTP 状态、跨域响应与文件长度。用浏览器实际解码，另用本机 `check-delivery` 覆盖故障情况。COS 以外仍需保留仓库中的 WAV 作为回退，并重建离线包。
+3. 推送 `beta` 后，核对线上版本并手动运行 `node tools/check-beta-audio.cjs`。此检查访问公网，未加入日常离线回归。确认每个鼓组都能解码并核查是否使用了同站回退。只查看 Vercel 的部署状态无法确定采样是否已同步。
 
 ### 音色和电平
 
