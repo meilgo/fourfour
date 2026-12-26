@@ -78,12 +78,15 @@ withBrowser(async ({call, run, until, wait, size, screenshot, warnings}) => {
     await until("!diEditor.hidden && !diApply.disabled && diBanks.children.length > 0");
     await wait(250);
     const order = await run("Array.from(diBanks.children,b=>Number(b.dataset.bank))");
+    const suggested = await run("[diKit.value,diKit.selectedOptions[0].text,diKitInfo.textContent]");
+    console.log("Suggested kit",suggested,"auditions",await run("diKitChoices.hidden?[]:[...diKitChoices.children].map(key=>key.dataset.kit)"));
     console.log("Bars",order.length,await run("[diBpm.value,diSummary.textContent,diMergeInfo.textContent,diHits.textContent]"));
     console.log(order.join(" "));
     console.log("Phrases",await run("diRepeats.innerText"));
     await screenshot("editor");
-    for (let i = 0; i < 3; i++) {
+    for (const expected of ["studio","real"]) {
       const theme = await run("document.documentElement.dataset.theme");
+      assert.equal(theme,expected);
       const fits = await run("drumImport.scrollWidth <= drumImport.clientWidth+1 && diEditor.scrollWidth <= diEditor.clientWidth+1");
       assert.ok(fits, theme + " editor overflow");
       assert.ok(await run("getComputedStyle(drumImport).backgroundImage.includes('gradient')"), theme + " case");
@@ -140,6 +143,7 @@ withBrowser(async ({call, run, until, wait, size, screenshot, warnings}) => {
     await run("diApply.click()");
     await until("!drumImport.open && isCustomRhythm(currentRhythm)");
     await wait(900);
+    console.log("Imported kit",await run("currentKit"));
     console.log("Saved",await run("[bankCount,sequence.length,sequence.filter(s=>s?.repeat>1).map(s=>[bankName(s.bank),s.repeat])]"));
     assert.deepEqual(await run("playOrder.flatMap(s=>Array(s.repeat).fill(s.bank))"),order);
     await screenshot("arranged");
@@ -166,7 +170,7 @@ withBrowser(async ({call, run, until, wait, size, screenshot, warnings}) => {
       assert.deepEqual(await run(grid),notes.at(-1));
     }
     await run("setBank(bankCount-1)");
-    for(let i=0;i<3;i++){
+    for(const expected of ["studio","real"]){
       await wait(380);
       const rect=await run(`(()=>{
         const r=bankTabs.getBoundingClientRect(), m=document.querySelector('.main-area').getBoundingClientRect();
@@ -175,7 +179,8 @@ withBrowser(async ({call, run, until, wait, size, screenshot, warnings}) => {
         return [document.documentElement.dataset.theme,Math.round(r.width),toggle.left-btn.right,active.left>=r.left && active.right<=r.right];
       })()`);
       console.log("Layout",rect);
-      await screenshot("theme"+i);
+      assert.equal(rect[0],expected);
+      await screenshot("theme-"+expected);
       assert.ok(rect[2]>=-1 && rect[3]);
       await run("themeButton.click()");
     }
@@ -223,7 +228,7 @@ withBrowser(async ({call, run, until, wait, size, screenshot, warnings}) => {
         assert.ok(await run("!window.FOURFOUR_AUDIO && performance.getEntriesByType('resource').some(r=>r.name.includes('/samples/'))"));
       }
       await run("stop()");
-      for (const kit of ["808", "Vinyl", "Acoustic"]) {
+      for (const kit of ["808", "Vinyl", "Rock", "Analog", "Latin", "Acoustic"]) {
         await wait(850);
         await run("setKit(" + JSON.stringify(kit) + "); ensureAudio()");
         await run("playBtn.click()");

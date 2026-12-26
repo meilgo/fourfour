@@ -82,9 +82,10 @@ withBrowser(async ({call,run,until,wait,open,size,screenshot,warnings}) => {
     dpBanks=Array.from({length:8},(_,i)=>({layers:dpCloneLayers(dpLoopLayers),length:16,name:bankName(i)}));
     dpSeq=Array.from({length:24},(_,i)=>({type:"bank",bank:i%8,repeat:1}));
     dpUpdateLoopUI();renderBankList();renderSeqSlots();dpShowLoopHint();setLanguage('en')`);
-  for (let i=0; i<3; i++) {
+  for (const expected of ["studio","real"]) {
     await wait(420);
     const theme = await run("document.documentElement.dataset.theme");
+    assert.equal(theme,expected);
     const bounds = await run(`(()=> {
       const area=document.querySelector('.main-area').getBoundingClientRect();
       const r=dpArrangePlayBtn.getBoundingClientRect();
@@ -98,9 +99,10 @@ withBrowser(async ({call,run,until,wait,open,size,screenshot,warnings}) => {
     await run("themeButton.click()");
   }
   await size(768,1024);
-  for (let i=0; i<3; i++) {
+  for (const expected of ["studio","real"]) {
     await wait(740);
     const theme = await run("document.documentElement.dataset.theme");
+    assert.equal(theme,expected);
     if (await run("appEl.classList.contains('collapsed')")) await run("panelToggle.click()");
     await wait(350);
     for (const name of ["pad","seq","metro"]) {

@@ -5,26 +5,32 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { scanDrumAudio, estimateDrumTiming, quantizeDrums, trackDrumPulses,
   arrangeDrumBars, repeatedDrumParts, drumBarCount, drumSourceTime,
-  drumAnalysisChannels } = require("../drum-analysis.js");
+  drumAnalysisChannels, drumSampleTone, drumToneExamples, matchDrumKit } = require("../drum-analysis.js");
 global.window = {};
 require("../data.js");
 const { kits, instruments, patterns, patternSettings } = window.FOURFOUR_PRESETS;
 const rate = 22050;
 const lanes = ["Kick", "Snare", "Hi-Hat"];
 
-// Read the included 44.1 kHz PCM fixtures without an external audio decoder.
+// Average PCM over each output frame, including fractional boundaries for
+// 48 kHz one-shots. The production importer uses the browser's resampler.
 function sample(url) {
   const file = fs.readFileSync(path.resolve(__dirname, "..", decodeURIComponent(url)));
   const fmt = file.indexOf("fmt ") + 8, start = file.indexOf("data") + 8;
   assert.equal(file.readUInt16LE(fmt), 1);
-  assert.equal(file.readUInt32LE(fmt + 4), rate * 2);
+  const ratio = file.readUInt32LE(fmt + 4) / rate;
   const channels = file.readUInt16LE(fmt + 2), bytes = file.readUInt16LE(fmt + 14) / 8;
-  const stride = channels * 2 * bytes;
-  const frames = Math.floor(file.readUInt32LE(start - 4) / stride);
+  const stride = channels * bytes;
+  const length = Math.floor(file.readUInt32LE(start - 4) / stride);
+  const frames = Math.floor(length / ratio);
   return Float32Array.from({length: frames}, (_, i) => {
     let sum = 0;
-    for (let j = 0; j < stride; j += bytes) sum += file.readIntLE(start + i * stride + j, bytes);
-    return sum / (2 ** (bytes * 8 - 1) * channels * 2);
+    const lo = i*ratio, hi = Math.min(length,(i+1)*ratio);
+    for (let k=Math.floor(lo); k<hi; k++) {
+      const fraction = Math.min(hi,k+1)-Math.max(lo,k);
+      for (let j=0; j<stride; j+=bytes) sum += fraction * file.readIntLE(start + k*stride + j, bytes);
+    }
+    return sum / (2 ** (bytes * 8 - 1) * channels * ratio);
   });
 }
 
@@ -36,13 +42,65 @@ function mix(kit, grid, bpm, bars, offset = 0) {
       for (const step of grid[lane]) {
         const start = Math.round(rate * (offset + (bar * 16 + step) * 15 / bpm));
         for (let i = 0; i < sound.length && i + start < audio.length; i++) {
-          audio[i + start] += sound[i] * .6 * kit.channelGains[key];
+          audio[i + start] += sound[i] * .6 * (kit.channelGains?.[key] ?? 1);
         }
       }
     }
   }
   return audio;
 }
+
+function referenceKits() {
+  return Object.entries(kits).filter(([name]) => name !== "Latin").map(([name,kit]) => ({
+    name, tones:lanes.map(key => drumSampleTone(sample(kit.samples[key][0])))
+  }));
+}
+
+function examples(events, options) {
+  const tones = [[],[],[]];
+  quantizeDrums(events, options, tones);
+  return drumToneExamples(tones);
+}
+
+test("kit matching follows real attack spectra in overlapping, gain-scaled drum recordings", () => {
+  const refs = referenceKits();
+  const grid = [[0,6,8],[4,12],[0,2,4,6,8,10,12,14]];
+  const options = {start:0,bpm:120,bars:4};
+  for (const {name,tones} of refs) {
+    assert.ok(tones.every(Boolean), name + " has three measurable voices");
+    const audio = mix(kits[name],grid,120,4);
+    for (let k=0; k<audio.length; k++) {
+      // Same grid and backing for every kit, no filename, tempo or genre cues.
+      audio[k] = .37 * (audio[k]+.055*Math.sin(k*.06)+.034*Math.sin(.31*k)*Math.sin(k*.0008));
+    }
+    const events = scanDrumAudio(audio,null,true);
+    const result = matchDrumKit(examples(events,options),refs);
+    assert.equal(result?.name,name);
+    assert.ok(result.lanes.length >= 2);
+  }
+});
+
+test("kit evidence follows the selected bars and mutes, uncertain or tied matches abstain", () => {
+  const refs = referenceKits();
+  const grid = [[0,6,8],[4,12],[0,2,4,6,8,10,12,14]];
+  const audio = new Float32Array(8*rate);
+  audio.set(mix(kits.Vinyl,grid,120,2));
+  audio.set(mix(kits.Acoustic,grid,120,2),4*rate);
+  const events = scanDrumAudio(audio,null,true);
+  const options = {start:0,bpm:120,bars:2};
+  assert.deepEqual(quantizeDrums(events,options),quantizeDrums(scanDrumAudio(audio),options));
+  const first = examples(events,options);
+  assert.equal(matchDrumKit(first,refs).name,"Vinyl");
+  assert.equal(matchDrumKit(examples(events,{...options,start:4}),refs).name,"Acoustic");
+  assert.equal(matchDrumKit(examples(events,{...options,sensitivity:[50,0,0]}),refs),null);
+  const choices = [];
+  assert.equal(matchDrumKit(first,refs.slice(0,1),choices),null);
+  assert.deepEqual(choices,[]);
+  assert.equal(matchDrumKit(first,[...refs, {...refs.find(r=>r.name==="Vinyl"),name:"Twin"}],choices),null);
+  assert.deepEqual(choices,["Vinyl","Twin"]);
+  assert.equal(matchDrumKit(first,[{name:"Broken",tones:[null,null,null]}]),null);
+  assert.equal(drumSampleTone(new Float32Array(rate)),null);
+});
 
 // Use only the three supported lanes and layer 1 from each included kit.
 for (const name of ["Rock", "Funk", "Techno", "House", "Hip-Hop", "Trap", "Drum & Bass", "Reggaeton"]) {

@@ -94,7 +94,7 @@ withBrowser(async ({ open, run, until, warnings, wait, call }) => {
     dpBanks.push({name:"B",length:48,layers:dpCloneLayers(dpLoopLayers)});
     dpSeq=Array.from({length:48},(_,i)=>({type:"bank",bank:i%2,repeat:1}));
     buildDpArrangement(); renderDpBankList(); renderDpSeqSlots();`);
-  for (let i=0; i<3; i++) {
+  for (const expected of ["studio","real"]) {
     await wait(380);
     const [theme, width, scroll, visible] = await run(`(() => {
       dpUpdateSeqSlotHighlight(0); dpUpdateSeqSlotHighlight(46);
@@ -102,6 +102,7 @@ withBrowser(async ({ open, run, until, warnings, wait, call }) => {
       return [document.documentElement.dataset.theme,rail.width,seqSlotsEl.scrollLeft,
         rail.left <= slot.left + 2 && slot.right <= rail.right + 2];
     })()`);
+    assert.equal(theme,expected);
     assert.ok(width>0 && scroll>0 && visible, theme+" did not follow slot 47");
     await run("themeButton.click()");
   }

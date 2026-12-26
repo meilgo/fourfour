@@ -103,6 +103,9 @@ async function withBrowser(test) {
     }
     await test({call, run, until, wait, open, size, screenshot, warnings, errors});
     if (errors.length) throw Error(errors.join("\n"));
+  } catch (error) {
+    console.error("Browser test failed:", error.message);
+    throw error;
   } finally {
     if (socket?.readyState === WebSocket.OPEN) {
       socket.send(JSON.stringify({id:99999, method:"Browser.close"}));
@@ -113,7 +116,7 @@ async function withBrowser(test) {
     if (browser.exitCode === null) browser.kill();
     await exited;
     if (path.dirname(profile) === path.resolve(os.tmpdir()) && path.basename(profile).startsWith("fourfour-audio-")) {
-      fs.rmSync(profile, {recursive:true, force:true, maxRetries:3});
+      await fs.promises.rm(profile, {recursive:true, force:true, maxRetries:8, retryDelay:150});
     }
   }
 }

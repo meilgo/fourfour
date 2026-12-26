@@ -225,15 +225,7 @@ withBrowser(async ({call,run,open:openPage,wait,until,screenshot}) => {
     assert.equal((await probe(sceneProbe,120)).frames,60);
   }
   await run("themeButton.click()");
-  for (const name of ["train","pond","band","highway","visitors"]) {
-    await scene(name);
-    assert.equal((await probe(sceneProbe,90)).frames,30);
-  }
-  if (process.argv.includes("--screens")) {
-    await wait(400);
-    await screenshot("toy-scene");
-  }
-  await run("themeButton.click()");
+  assert.equal(await run("document.documentElement.dataset.theme"),"real");
   await stable();
   assert.equal(await run("revealItems.length"),0);
   const pulse = (await probe(sceneProbe,120)).kick;

@@ -3,11 +3,13 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { withBrowser } = require("./browser.cjs");
+const { attachMasterMeter } = require("./meter.cjs");
 const entry = process.argv.includes("--standalone")
   ? {url:pathToFileURL(path.resolve(__dirname,"../../../FourFour.html")).href} : {};
 
 withBrowser(async ({open,run,until,warnings}) => {
   const issues = [];
+  let measure;
   function check(ok,description,state) {
     if (ok) return;
     issues.push(description);
@@ -33,6 +35,7 @@ withBrowser(async ({open,run,until,warnings}) => {
         smFileInput.dispatchEvent(new Event("change",{bubbles:true}));
       };
     })()`);
+    measure=await attachMasterMeter(run,until);
   }
   async function upload() {
     await run("uploadPulse()");
@@ -41,20 +44,11 @@ withBrowser(async ({open,run,until,warnings}) => {
   }
   async function playPulse(label) {
     await until("!isLoadingAudio");
-    const result = await run(`(async()=>{
-      await ensureAudio();
-      const meter=audioCtx.createAnalyser();
-      meter.fftSize=32768;
-      masterOut.connect(meter);
-      const src=playInstrument("Kick",null,1,"Kick");
-      await new Promise(resolve=>setTimeout(resolve,200));
-      const data=new Float32Array(meter.fftSize);
-      meter.getFloatTimeDomainData(data);
-      masterOut.disconnect(meter);
-      return [src?.buffer.duration,data.reduce((p,v)=>Math.max(p,Math.abs(v)),0)];
-    })()`);
-    console.log(label,result);
-    assert.ok(Math.abs(result[0]-.1)<.001 && result[1]>.02,label+" did not play uploaded PCM");
+    await run("ensureAudio()");
+    const peak=await measure('window.testDuration=playInstrument("Kick",null,1,"Kick")?.buffer.duration');
+    const duration=await run("testDuration");
+    console.log(label,{duration,peak});
+    assert.ok(Math.abs(duration-.1)<.001 && peak>.55 && peak<.7,label+" did not play uploaded PCM at the expected level");
   }
 
   await load();

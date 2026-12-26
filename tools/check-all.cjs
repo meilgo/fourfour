@@ -23,13 +23,13 @@ for (const file of fs.readdirSync(root).filter(file => /\.js$/.test(file))) run(
 run("--test", ...fs.readdirSync(path.join(root,"test")).filter(file=>file.endsWith(".cjs")).map(file=>"test/"+file));
 run("tools/build-offline.cjs","--check");
 if (!options.includes("--no-browser")) {
-  for (const suite of ["library","sync","workspaces","loop","import","samples","performance","metro","recording"]) {
+  for (const suite of ["design","kits","levels","library","sync","workspaces","loop","import","samples","performance","metro","recording"]) {
     run("tools/check-"+suite+".cjs");
   }
   run("tools/check-audio.cjs", "--local-web");
   if (song) run("tools/check-audio.cjs","--song",path.resolve(song));
   if (options.includes("--standalone")) {
-    for (const suite of ["loop","samples","performance","metro","recording","sync"]) run("tools/check-"+suite+".cjs","--standalone");
+    for (const suite of ["design","kits","levels","loop","import","samples","performance","metro","recording","sync"]) run("tools/check-"+suite+".cjs","--standalone");
   }
 }
 console.log("\nFourFour checks passed.");
