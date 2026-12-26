@@ -1150,6 +1150,65 @@ let dpCurrentRhythm = null; // 当前选中的打击节奏名 (null = 空白)
 // Entries are replaced as whole snapshots. Only merge names edited in this
 // tab. localStorage has no transaction across simultaneous browser processes.
 const rhythmBases = new Map();
+
+// Web Locks serialize our writes, but a different renderer can still see an
+// older localStorage value immediately after acquiring the lock. Store only a
+// short-lived checksum in IndexedDB, never another copy of the user's songs.
+const staleRhythmReads = new Set();
+async function rhythmChecksum(raw) {
+  if (raw == null) return "";
+  const bytes = new TextEncoder().encode(raw);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash)).join(".");
+}
+
+async function checkedRhythmWrite(key, action) {
+  const marker = "revision:" + key; // separate from uploaded sample ids (us1, us2, ...)
+  let before, canStamp = false;
+  try {
+    const last = await idbReadValue(marker);
+    before = localStorage.getItem(key);
+    // An older build, a storage reset or an external edit may have replaced
+    // the library entirely. Only check propagation of recent writes.
+    if (last && Date.now() - last.time < 30000 && await rhythmChecksum(before) !== last.hash) {
+      for (let attempt = 0; attempt < 4; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 8));
+        before = localStorage.getItem(key);
+        if (await rhythmChecksum(before) === last.hash) break;
+      }
+      if (await rhythmChecksum(before) !== last.hash) staleRhythmReads.add(key);
+    }
+    canStamp = true;
+  } catch { /* private browsing can deny IndexedDB while localStorage works */ }
+  let result;
+  try { result = action(); }
+  finally { staleRhythmReads.delete(key); }
+  if (canStamp) {
+    try {
+      const after = localStorage.getItem(key);
+      if (after !== before) {
+        await idbWriteValue(marker, {time:Date.now(), hash:await rhythmChecksum(after)});
+      }
+    } catch { /* The primary save already completed. Keep it usable without a marker. */ }
+  }
+  return result;
+}
+
+async function withRhythmLock(key, action) {
+  let entered = false;
+  try {
+    if (navigator.locks?.request) {
+      return await navigator.locks.request(key, () => {
+        entered = true;
+        return checkedRhythmWrite(key, action);
+      });
+    }
+  } catch (error) {
+    if (entered) throw error;
+  }
+  return action();
+}
+
 function readRhythmLibrary(key, raw) {
   const data = raw && JSON.parse(raw);
   const library = Object.create(null);
@@ -1184,6 +1243,7 @@ function loadRhythmLibrary(key) {
 }
 
 function writeRhythmLibrary(key, next, copyFrom) {
+  if (staleRhythmReads.has(key)) return "rhythmConflict";
   try {
     const raw = localStorage.getItem(key);
     const base = rhythmBases.get(key) ?? {entries:{}};
@@ -1508,14 +1568,20 @@ async function saveCurrentRhythm(name) {
     });
     return false;
   }
-  const source = trimmed !== currentRhythm ? currentRhythm : undefined;
-  if (!commitRhythmLibrary({...customPatterns, [trimmed]: captureRhythm()}, source)) return false;
-  unsavedRhythmEdits = false;
-  currentRhythm = trimmed;
-  renderRhythmChips();
-  selectRhythmChip(trimmed);
-  updateRhythmActions();
-  return true;
+  const original = currentRhythm;
+  const source = trimmed !== original ? original : undefined;
+  const snapshot = captureRhythm();
+  return withRhythmLock(CUSTOM_PATTERN_KEY, () => {
+    if (!commitRhythmLibrary({...customPatterns, [trimmed]:snapshot}, source)) return false;
+    if (currentRhythm === original) {
+      unsavedRhythmEdits = false;
+      currentRhythm = trimmed;
+    }
+    renderRhythmChips();
+    selectRhythmChip(currentRhythm);
+    updateRhythmActions();
+    return true;
+  });
 }
 
 async function renameCurrentRhythm(newName) {
@@ -1532,22 +1598,29 @@ async function renameCurrentRhythm(newName) {
     });
     return false;
   }
-  const next = {...customPatterns, [trimmed]:customPatterns[currentRhythm]};
-  delete next[currentRhythm];
-  if (!commitRhythmLibrary(next)) return false;
-  currentRhythm = trimmed;
-  renderRhythmChips();
-  selectRhythmChip(trimmed);
-  return true;
+  const original = currentRhythm;
+  return withRhythmLock(CUSTOM_PATTERN_KEY, () => {
+    if (!isCustomRhythm(original) || isCustomRhythm(trimmed)) return false;
+    const next = {...customPatterns, [trimmed]:customPatterns[original]};
+    delete next[original];
+    if (!commitRhythmLibrary(next)) return false;
+    if (currentRhythm === original) currentRhythm = trimmed;
+    renderRhythmChips();
+    selectRhythmChip(currentRhythm);
+    return true;
+  });
 }
 
 function deleteCurrentRhythm() {
   if (!isCustomRhythm(currentRhythm)) return;
-  const next = {...customPatterns};
-  delete next[currentRhythm];
-  if (!commitRhythmLibrary(next)) return;
-  renderRhythmChips();
-  selectRhythm("Rock");
+  const original = currentRhythm;
+  return withRhythmLock(CUSTOM_PATTERN_KEY, () => {
+    const next = {...customPatterns};
+    delete next[original];
+    if (!commitRhythmLibrary(next)) return;
+    renderRhythmChips();
+    if (currentRhythm === original) selectRhythm("Rock");
+  });
 }
 
 function autoSaveCustomRhythm() {
@@ -1561,7 +1634,7 @@ function autoSaveCustomRhythm() {
     ...captureRhythm(),
     createdAt:customPatterns[currentRhythm].createdAt ?? Date.now(),
   };
-  saveCustomPatternsToStorage();
+  return withRhythmLock(CUSTOM_PATTERN_KEY, () => saveCustomPatternsToStorage());
 }
 
 function setAudioLoading(loading) {
@@ -8046,13 +8119,17 @@ async function dpSaveToRhythm() {
     });
     if (!overwrite) return;
   }
-  const next = { ...dpRhythms, [trimmed]: { ...dpSnapshotRhythm(), createdAt: Date.now() } };
-  const source = trimmed !== dpCurrentRhythm ? dpCurrentRhythm : undefined;
-  if (!saveDpRhythmsToStorage(next, source)) return;
-  dpRhythms = next;
-  dpCurrentRhythm = trimmed;
-  renderRhythmChips();
-  selectDpRhythmChip(trimmed);
+  const original = dpCurrentRhythm;
+  const source = trimmed !== original ? original : undefined;
+  const snapshot = { ...dpSnapshotRhythm(), createdAt: Date.now() };
+  return withRhythmLock(DP_RHYTHM_STORAGE_KEY, () => {
+    const next = { ...dpRhythms, [trimmed]:snapshot };
+    if (!saveDpRhythmsToStorage(next, source)) return;
+    dpRhythms = next;
+    if (dpCurrentRhythm === original) dpCurrentRhythm = trimmed;
+    renderRhythmChips();
+    if (dpPadModeActive) selectDpRhythmChip(dpCurrentRhythm);
+  });
 }
 
 function dpSnapshotRhythm() {
@@ -8111,7 +8188,7 @@ function dpSerializeSeq() {
 function dpSaveToRhythmSilent() {
   if (!dpCurrentRhythm || !dpRhythms[dpCurrentRhythm]) return;
   dpRhythms[dpCurrentRhythm] = { ...dpRhythms[dpCurrentRhythm], ...dpSnapshotRhythm() };
-  saveDpRhythmsToStorage();
+  return withRhythmLock(DP_RHYTHM_STORAGE_KEY, () => saveDpRhythmsToStorage());
 }
 // 从节奏对象还原 dpBanks/dpSeq（旧数据无 banks/seq → 空数组，向后兼容）
 function dpRestoreBanksSeq(r) {
@@ -8648,18 +8725,20 @@ function idb() {
   });
   return idbPromise;
 }
-function idbPutBlob(id, blob) {
+function idbPutBlob(id, blob) { return idbWriteValue(id, blob); }
+function idbGetBlob(id) { return idbReadValue(id); }
+function idbWriteValue(id, value) {
   return idb().then(
     (db) =>
       new Promise((resolve, reject) => {
         const tx = db.transaction(USER_SAMPLE_STORE, "readwrite");
-        tx.objectStore(USER_SAMPLE_STORE).put(blob, id);
+        tx.objectStore(USER_SAMPLE_STORE).put(value, id);
         tx.oncomplete = () => resolve();
         tx.onabort = tx.onerror = () => reject(tx.error);
       })
   );
 }
-function idbGetBlob(id) {
+function idbReadValue(id) {
   return idb().then(
     (db) =>
       new Promise((resolve, reject) => {

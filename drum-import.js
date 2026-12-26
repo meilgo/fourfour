@@ -616,20 +616,30 @@
 
   el("Apply").onclick = async () => {
     stopPreview();
-    const {banks, sequence} = arrangement;
-    const name = el("Name").value.trim();
-    if (nameTaken(name) || !bars.flat(2).length) return validate();
-    const data = banks.map(bank => instruments.map(key => {
-      const lane = lanes.indexOf(key);
-      return lane < 0 ? [] : bank[lane].map(col => [col, 1]);
-    }));
-    const next = {...customPatterns};
-    if (draftName) next[draftName] = captureRhythm();
-    next[name] = {
-      banks: data, pattern: data[0], bankCount: data.length, sequence,
-      accents: [], bpm: options.bpm, kit: currentKit, createdAt: Date.now()
-    };
-    const error = saveCustomPatternsToStorage(next);
+    const token = generation, pending = arrangement;
+    el("Apply").disabled = true;
+    const result = await withRhythmLock(CUSTOM_PATTERN_KEY, () => {
+      if (!dialog.open || generation !== token || pending !== arrangement) return;
+      const {banks, sequence} = arrangement;
+      const name = el("Name").value.trim();
+      if (nameTaken(name) || !bars.flat(2).length) return validate();
+      const data = banks.map(bank => instruments.map(key => {
+        const lane = lanes.indexOf(key);
+        return lane < 0 ? [] : bank[lane].map(col => [col, 1]);
+      }));
+      const next = {...customPatterns};
+      if (draftName) next[draftName] = captureRhythm();
+      next[name] = {
+        banks: data, pattern: data[0], bankCount: data.length, sequence,
+        accents: [], bpm: options.bpm, kit: currentKit, createdAt: Date.now()
+      };
+      const error = saveCustomPatternsToStorage(next);
+      if (!error) customPatterns = next;
+      return {error, name, next};
+    });
+    if (!result || generation !== token || !dialog.open) return;
+    const {error, name, next} = result;
+    if (error) validate();
     if (error === "rhythmConflict") {
       el("Info").textContent = t(error);
       return;
@@ -640,8 +650,8 @@
       notice.dataset.i18n = "rhythmTemporary";
       notice.textContent = t("rhythmTemporary");
       notice.hidden = false;
+      customPatterns = next;
     }
-    customPatterns = next;
     dialog.close();
     if (pickingSlot >= 0) exitPicking();
     renderRhythmChips();
