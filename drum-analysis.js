@@ -34,10 +34,45 @@ function drumAnalysisChannels(buffer) {
   return {mono, side};
 }
 
+// Reuse the detector FFT. Each row holds roughly logarithmic frequency bands
+// from 22 Hz to 10.55 kHz. At the five-minute limit this takes under 5 MiB,
+// local to the worker. Only short onset descriptors leave the worker.
+function drumToneFrames(frames) {
+  const edges = [1,2,3,4,5,7,9,12,16,21,27,34,44,57,74,96,125,162,210,260,318,385,442,490];
+  const n = edges.length - 1, rows = new Float32Array(frames*n);
+  function add(f, spectrum) {
+    for (let j=0; j<n; j++) {
+      let power = 0;
+      for (let k=edges[j]; k<edges[j+1]; k++) power += spectrum[k] ** 2;
+      rows[f*n+j] = Math.sqrt(power);
+    }
+  }
+  function describe(f) {
+    const tone = new Float32Array(n*2);
+    for (let j=0; j<n; j++) {
+      let bed = 0, peak = 0, tail = 0;
+      for (let i=Math.max(0,f-12); i<f-5; i++) bed += rows[i*n+j] / 7;
+      for (let i=Math.max(0,f-2); i<Math.min(frames,f+6); i++) peak = Math.max(peak,rows[i*n+j]);
+      for (let i=f+8; i<Math.min(frames,f+16); i++) tail += rows[i*n+j] / 8;
+      // Suppress the preceding musical bed and compress the level range.
+      // Keep the 46–93 ms decay relative to the attack in the same vector.
+      tone[j] = Math.sqrt(Math.max(0,peak-bed));
+      tone[n+j] = Math.sqrt(Math.max(0,tail-bed));
+    }
+    return tone;
+  }
+  return {add,describe};
+}
+
 // The scanner is also run in a Blob worker in the offline, single-file app.
 // Input is the mid signal and optionally the stereo difference at 22050 Hz.
-function scanDrumAudio(samples, side) {
+function scanDrumAudio(samples, side, withTones = false) {
   const rate = 22050, size = 1024, hop = 128, frames = Math.ceil(samples.length / hop);
+  const tones = withTones && drumToneFrames(frames);
+  function finish(events) {
+    if (tones) for (const hit of events) hit.tone = tones.describe(Math.round(hit.time*rate/hop));
+    return events;
+  }
   const re = new Float32Array(size), im = new Float32Array(size);
   const reverse = new Uint16Array(size), window = new Float32Array(size);
   const cos = new Float32Array(size), sin = new Float32Array(size);
@@ -89,6 +124,7 @@ function scanDrumAudio(samples, side) {
       }
       energy[j][f] = Math.sqrt(power);
     }
+    if (tones) tones.add(f, current);
     for (let b = 0; b < rise.length; b++) {
       let sum = 0;
       for (let k = edges[b]; k < edges[b + 1]; k++) {
@@ -105,7 +141,7 @@ function scanDrumAudio(samples, side) {
     return levels[Math.floor(frames * .5)] > Math.max(.0001, ratio * levels[Math.floor(frames * .93)]);
   }
   if (frames > 200 && sustained(7, .22) && sustained(6, .28) && sustained(3, .19)) {
-    return scanMixedDrums(energy, samples, side, hop, hop / rate);
+    return finish(scanMixedDrums(energy, samples, side, hop, hop / rate));
   }
   // Find independent attacks so a kick and hat on the same beat both survive.
   for (const band of [0, 1, 3, 4, 5]) {
@@ -143,7 +179,7 @@ function scanDrumAudio(samples, side) {
     const hat = Math.max(0, air - Math.max(.68 * snap, wires));
     events.push({ time: Math.max(0, (first - .65) * hop / rate), scores: [kick, snare, hat] });
   }
-  return events;
+  return finish(events);
 }
 
 // Track slow low-end pulses separately from sharp drumhead and cymbal
@@ -244,13 +280,13 @@ function drumHits(events, start, end, sensitivity = [50, 50, 50]) {
   });
   const peak = Math.max(.001, ...levels);
   const hits = [];
-  for (const { time, scores } of passage) {
+  for (const { time, scores, tone } of passage) {
     const weights = scores.map((score, lane) => {
       const threshold = Math.max(levels[lane] * .28, peak * .045, .0005)
         * 2 ** ((50 - sensitivity[lane]) / 23);
       return sensitivity[lane] && score >= threshold ? Math.min(1, score / (threshold * 3)) : 0;
     });
-    if (weights.some(Boolean)) hits.push({time, weights});
+    if (weights.some(Boolean)) hits.push({time, weights, tone});
   }
   return hits;
 }
@@ -424,7 +460,7 @@ function drumBarCount(events, options, duration) {
   return count;
 }
 
-function quantizeMixed(events, options, banks) {
+function quantizeMixed(events, options, banks, tones) {
   const {start, bpm, bars, sensitivity = [50,50,50], phase = start, tempo = bpm} = options;
   const step = 15/tempo;
   const pulses = options.pulses;
@@ -446,7 +482,7 @@ function quantizeMixed(events, options, banks) {
       offsets[k] = Math.atan2(im,re)/Math.PI;
     }
   }
-  for (const {time, lane, strength} of hits) {
+  for (const {time, lane, strength, tone} of hits) {
     if (!sensitivity[lane]) continue;
     const pos = (time-phase)/step;
     const segment = Math.max(0, Math.min(2*bars-1, Math.floor(pos/8)));
@@ -462,6 +498,7 @@ function quantizeMixed(events, options, banks) {
     if (lane === 2) gate = index%2 ? 1.65 : .72;
     gate *= 2 ** ((50-sensitivity[lane])/23);
     if (strength < gate) continue;
+    if (tones && tone) tones[lane][index] ??= tone;
     const row = banks[Math.floor(index/16)][lane];
     if (!row.includes(index%16)) row.push(index%16);
   }
@@ -470,10 +507,10 @@ function quantizeMixed(events, options, banks) {
 
 // Return separate 16-step banks, including rests. Multiple attacks quantized
 // onto one cell only contribute one note.
-function quantizeDrums(events, options) {
+function quantizeDrums(events, options, tones) {
   const {start, bpm, bars, sensitivity} = options;
   const banks = Array.from({length: bars}, () => [[], [], []]);
-  if (events[0]?.lane != null) return quantizeMixed(events, options, banks);
+  if (events[0]?.lane != null) return quantizeMixed(events, options, banks, tones);
   const step = 15 / bpm;
   const end = drumSourceTime(options, bars * 16 - .5);
   for (const hit of drumHits(events, start, end, sensitivity)) {
@@ -482,10 +519,95 @@ function quantizeDrums(events, options) {
     if (index < 0 || index >= bars * 16) continue;
     const bank = banks[Math.floor(index / 16)];
     hit.weights.forEach((weight, lane) => {
+      if (weight && tones && hit.tone) tones[lane][index] ??= hit.tone;
       if (weight && !bank[lane].includes(index % 16)) bank[lane].push(index % 16);
     });
   }
   return banks;
+}
+
+// Measure the same attack and decay on a kit's first playable layer. Extra
+// silence before the first hit and long reverb tails do not define its tone.
+function drumSampleTone(pcm) {
+  const head = pcm.subarray(0, 11025);
+  let peak = 0;
+  for (const v of head) peak = Math.max(peak,Math.abs(v));
+  if (peak < .0005) return null;
+  const offset = Math.max(0,head.findIndex(v => Math.abs(v) >= peak*.08) - 128);
+  const events = scanDrumAudio(pcm.subarray(offset,offset+4096), null, true);
+  return events[0]?.tone ?? null;
+}
+
+// Focus on the kick's low end, the snare body and wires, and the hat's
+// high bands. Normalize both time windows together so gain cancels out.
+function drumToneVector(tone, lane) {
+  if (!tone) return null;
+  const [lo,hi] = [[0,10],[6,18],[17,23]][lane];
+  const vector = [];
+  for (const offset of [0,tone.length/2]) {
+    for (let j=lo; j<hi; j++) vector.push(tone[offset+j]);
+  }
+  const level = Math.hypot(...vector);
+  if (!(level > .001)) return null;
+  return {level, values:vector.map(x => x/level)};
+}
+
+// Only accepted cells in the selected passage contribute. Prefer isolated
+// hats over snare spill, and compare at most 16 examples per instrument.
+function drumToneExamples(tones) {
+  return tones.map((row,lane) => {
+    const hits = [];
+    row.forEach((tone,i) => {
+      const vector = drumToneVector(tone,lane);
+      if (!vector) return;
+      const overlap = lane === 2 ? tones[1][i] || tones[0][i] : tones[1-lane][i];
+      hits.push({...vector,isolated:!overlap});
+    });
+    if (hits.length < 2) return [];
+    const clear = hits.filter(hit => hit.isolated);
+    return (clear.length >= 2 ? clear : hits).sort((a,b) => b.level-a.level)
+      .slice(0,16).map(hit => hit.values);
+  });
+}
+
+function matchDrumKit(examples, candidates, shortlist) {
+  const lanes = [0,1,2].filter(i => examples[i].length >= 2);
+  if (lanes.length < 2) return null;
+  const ranked = [];
+  for (const {name,tones} of candidates) {
+    const distances = [];
+    for (const lane of lanes) {
+      const ref = drumToneVector(tones[lane],lane);
+      if (!ref) break;
+      const errors = examples[lane].map(hit =>
+        Math.sqrt(hit.reduce((sum,x,j) => sum + (x-ref.values[j])**2,0))
+      ).sort((a,b) => a-b);
+      // A lane can contain spill from other instruments and delayed hits
+      // from a ringing drum. Require more than one good attack and average
+      // the closer half rather than relying on one exceptional hit.
+      const repeated = errors.slice(0,Math.max(2,Math.ceil(errors.length/2)));
+      distances.push(repeated.reduce((a,b) => a+b,0) / repeated.length);
+    }
+    if (distances.length !== lanes.length) continue;
+    ranked.push({name,distances});
+  }
+  // Discard a spurious third voice when none of the kits can explain it.
+  // Use the same set of rows for every candidate.
+  const used = lanes.filter((_,j) => ranked.some(kit => kit.distances[j] < .5));
+  if (used.length < 2) return null;
+  for (const kit of ranked) {
+    kit.error = used.reduce((sum,lane) => sum + kit.distances[lanes.indexOf(lane)],0) / used.length;
+  }
+  ranked.sort((a,b) => a.error-b.error);
+  const [best,second] = ranked;
+  // When the two closest kits are hard to separate, let the listener decide.
+  // A shortlist needs two usable references, just like automatic selection.
+  if (shortlist && second && best.error < .5) {
+    shortlist.push(best.name, second.name);
+  }
+  // An absolute fit and separation from the runner-up are both required.
+  if (!second || best.error > .33 || second.error-best.error < .04) return null;
+  return {name:best.name,lanes:used};
 }
 
 // Exact repeated phrases are measured on the notes, before clustering.
@@ -589,5 +711,5 @@ function arrangeDrumBars(bars, mode = "smart", detached = new Set(), rows = [0,1
 
 if (typeof module !== "undefined") module.exports = {
   scanDrumAudio, estimateDrumTiming, quantizeDrums, trackDrumPulses, arrangeDrumBars, repeatedDrumParts,
-  drumSourceTime, drumBarCount, drumAnalysisChannels
+  drumSourceTime, drumBarCount, drumAnalysisChannels, drumSampleTone, drumToneExamples, matchDrumKit
 };

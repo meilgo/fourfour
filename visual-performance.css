@@ -75,9 +75,9 @@
 /* Reduced motion leaves the instrument still. Timing is shown by discrete state changes. */
 @media (prefers-reduced-motion:reduce) {
   .page-loader, .page-loader .bar,
-  .app-scaler, .app, .app :is(.settings,.settings-inner,.settings-header,.setting-section,.setting-row,
-    .main-area,.sequencer-area,.panel-toggle,.panel-toggle svg,.pad,.dp-pad,.dp-layers i,.beat-digit,
-    .beat-marker,.seq-slot,.dp-pill.recording svg,.dp-beat-dot,.loading-icon),
+  .app-scaler, .app, .app :is(.settings,.settings-sheet,.settings-inner,.settings-header,.setting-section,.setting-row,
+    .main-area,.top-bar,.sequencer-area,.panel-toggle,.panel-toggle svg,.pad,.dp-pad,.dp-layers i,.beat-digit,
+    .beat-marker,.seq-slot,.dp-pill.recording svg,.dp-beat-dot,.loading-icon,.seq-labels,.seq-grid,.track-volumes,.track-btn),
   .lighting-setting input::before, .app .play-btn.playing::before, .app .beat-dot::before,
   .channel-morph, .morph-menu, .morph-label {
     transition:none !important; animation:none !important;

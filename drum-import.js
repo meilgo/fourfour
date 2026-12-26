@@ -9,6 +9,8 @@
   let monitor = monitors[0];
   let audio, events, worker, cancelProbe, preview, draftName, autoGrid, wave;
   let generation = 0, selected = 0, bars = [], arrangement, options, toEnd;
+  const toneCache = new Map(), previewSounds = new Map();
+  let examples, references, search, selectedKit, missingVoice;
   const detached = new Set();
   const clock = seconds => {
     const cs = Math.max(0, Math.round(seconds * 100));
@@ -50,6 +52,7 @@
 
   function cancelRead() {
     generation++;
+    stopKitSearch();
     cancelProbe?.();
     worker?.terminate();
     worker = null;
@@ -59,6 +62,8 @@
     cancelRead();
     stopPreview();
     audio = events = autoGrid = wave = null;
+    examples = references = selectedKit = null;
+    previewSounds.clear();
     bars = [];
     arrangement = options = null;
     detached.clear();
@@ -114,6 +119,10 @@
     el("Choose").disabled = false;
     el("Choose").hidden = !!audio;
     el("Editor").hidden = !audio;
+    if (audio) {
+      updateKit();
+      validate();
+    }
     status(t(key), true);
   }
 
@@ -168,8 +177,8 @@
       const envelope = waveEnvelope(mono);
       // The same worker code works over HTTP and from a file:// export.
       const url = URL.createObjectURL(new Blob([
-        scanMixedDrums.toString(), "\n", scanDrumAudio.toString(),
-        "\nself.onmessage = e => self.postMessage(scanDrumAudio(e.data.mono, e.data.side));"
+        drumToneFrames.toString(), "\n", scanMixedDrums.toString(), "\n", scanDrumAudio.toString(),
+        "\nself.onmessage = e => self.postMessage(scanDrumAudio(e.data.mono, e.data.side, true));"
       ], {type: "text/javascript"}));
       try { worker = new Worker(url); }
       finally { URL.revokeObjectURL(url); }
@@ -229,6 +238,8 @@
     drawWave();
     if (changes.some(change => change.attributeName === "lang")) {
       el("Info").textContent = draftName ? t("diDraft", {name:draftName}) : "";
+      kitOptions(el("Kit").value);
+      updateKit();
       arrange();
     }
   }).observe(document.documentElement, {attributeFilter:["lang","data-theme"]});
@@ -254,11 +265,128 @@
       slider.setAttribute("aria-label", t(lanes[lane]) + " · " + t("diSensitivity"));
     });
     toEnd = true;
+    references = null;
+    previewSounds.clear();
+    kitOptions("auto");
     el("Mode").querySelector('[value="smart"]').checked = true;
     selectMonitor(monitors[0]);
     align(0);
     el("Play").focus({preventScroll:true});
   }
+
+  // Imports use the default channel and first layer on each of the three
+  // rows. Ignore any custom routing on the song behind the dialog.
+  function kitSample(name, key) {
+    const refs = kits[name]?.samples?.[key];
+    return Array.isArray(refs) ? refs[0] : refs;
+  }
+
+  function kitOptions(choice) {
+    const menu = el("Kit");
+    menu.replaceChildren(new Option("", "auto"),
+      new Option(t("diKitKeep", {name:kitDisplayName(currentKit)}), "keep"),
+      ...Object.keys(kits).map(name => new Option(kitDisplayName(name), "kit:"+name)));
+    menu.value = choice;
+  }
+
+  function stopKitSearch() {
+    search?.abort();
+    search = null;
+  }
+
+  // Compare only built-in drum voices. Latin uses conga, timbale and shaker
+  // on these rows. It and user kits remain available for manual selection.
+  // Cache small descriptors by URL, never retain an entire kit's PCM here.
+  function loadKitTones() {
+    const groups = BUILTIN_KIT_NAMES.filter(name => name !== "Latin" && kits[name])
+      .map(name => ({name,urls:lanes.map(key => kitSample(name,key))}))
+      .filter(kit => kit.urls.every(url => typeof url === "string" &&
+        (url.startsWith("samples/") || url.startsWith("/samples/") || url.startsWith(SAMPLE_BASE+"/samples/"))));
+    const pending = [...new Set(groups.flatMap(group => group.urls))].filter(url => !toneCache.has(url));
+    function collect() {
+      references = groups.map(({name,urls}) => ({name,tones:urls.map(url => toneCache.get(url))}))
+        .filter(kit => kit.tones.every(Boolean));
+    }
+    if (!pending.length || groups.length < 2) return collect();
+    const request = search = new AbortController();
+    const decoder = new OfflineAudioContext(1,1,22050);
+    async function read() {
+      while (pending.length && !request.signal.aborted) {
+        const url = pending.shift();
+        try {
+          const sound = await decodeSample(url,decoder,request.signal);
+          if (request.signal.aborted) return;
+          const tone = drumSampleTone(drumAnalysisChannels(sound).mono);
+          if (tone) toneCache.set(url,tone);
+        } catch { /* Skip unavailable kit voices without losing the recording. */ }
+      }
+    }
+    function finish() {
+      if (search !== request || !dialog.open) return;
+      stopKitSearch();
+      collect();
+      updateKit();
+      validate();
+    }
+    const timeout = setTimeout(finish,5000);
+    request.signal.onabort = () => clearTimeout(timeout);
+    Promise.all(Array.from({length:3}, read)).then(finish,finish);
+  }
+
+  function updateKit() {
+    const menu = el("Kit"), choice = menu.value;
+    const suitable = examples.filter(row => row.length).length >= 2;
+    if (choice !== "auto" || !suitable) stopKitSearch();
+    else if (!references && !search) loadKitTones();
+    const shortlist = [];
+    const match = references && matchDrumKit(examples,references,shortlist);
+    const auto = match?.name ?? currentKit;
+    const name = choice === "auto" ? auto : choice === "keep" ? currentKit : choice.slice(4);
+    if (name !== selectedKit) previewSounds.clear();
+    selectedKit = name;
+    menu.options[0].text = search ? t("diKitLoading") : t("diKitAuto",{name:kitDisplayName(auto)});
+    menu.title = menu.selectedOptions[0].text;
+    missingVoice = lanes.some((key,lane) => {
+      if (!bars.some(bar => bar[lane].length)) return false;
+      const ref = kitSample(selectedKit,key);
+      return !ref || /^us\d+$/.test(resolveSampleRef(ref));
+    });
+    const info = search ? t("diKitCompare") : missingVoice ? t("diKitMissing")
+      : choice !== "auto" ? t("diKitManual")
+      : !match ? t(shortlist.length ? "diKitUncertain" : "diKitFallback")
+      : t("diKitFound",{lanes:match.lanes.map(i => t(lanes[i])).join(currentLang === "zh" ? "、" : ", ")});
+    if (el("KitInfo").textContent !== info) el("KitInfo").textContent = info;
+    const choices = el("KitChoices");
+    choices.hidden = shortlist.length !== 2;
+    choices.setAttribute("aria-label",t("diKitChoices"));
+    shortlist.forEach((kit,i) => {
+      const key = choices.children[i], label = kitDisplayName(kit);
+      key.dataset.kit = kit;
+      key.textContent = label;
+      key.title = t("diKitAudition",{name:label});
+      key.setAttribute("aria-label",key.title);
+      key.setAttribute("aria-pressed",String(kit === selectedKit));
+    });
+  }
+  el("KitChoices").onclick = event => {
+    const name = event.target.closest("button")?.dataset.kit;
+    if (!name || search || el("KitChoices").hidden) return;
+    const button = monitor === el("Compare") ? monitor : el("Preview");
+    if (selectedKit !== name) {
+      // Return to the same starting bar so both sounds can be compared.
+      stopPreview();
+      el("Kit").value = "kit:" + name;
+      updateKit();
+      validate();
+    }
+    if (!button.disabled) listen(button);
+  };
+  el("Kit").onchange = () => {
+    stopPreview();
+    if (el("Kit").value === "auto" && references?.length < 2) references = null;
+    updateKit();
+    validate();
+  };
 
   function align(from) {
     const span = toEnd ? 8 : Math.min(8, +el("Bars").value || 1);
@@ -361,7 +489,10 @@
     el("Range").textContent = clock(start) + " – " + clock(end);
     el("Selection").style.left = start / audio.duration * 100 + "%";
     el("Selection").style.width = (end - start) / audio.duration * 100 + "%";
-    bars = quantizeDrums(events, options);
+    const tones = [[],[],[]];
+    bars = quantizeDrums(events, options, tones);
+    examples = drumToneExamples(tones);
+    updateKit();
     const parts = repeatedDrumParts(bars);
     el("Parts").hidden = !parts.length;
     el("Repeats").replaceChildren(...parts.map(({start, other, length}) => {
@@ -449,9 +580,9 @@
     el("Hits").textContent = t("diHits", {n});
     const taken = nameTaken(el("Name").value.trim());
     const error = !n ? "diNone" : taken ? "diDuplicate" : "";
-    el("Preview").disabled = el("Compare").disabled = !n;
+    el("Preview").disabled = el("Compare").disabled = !n || !!search || missingVoice;
     if (monitor.disabled) selectMonitor(monitors[0]);
-    el("Apply").disabled = !!error;
+    el("Apply").disabled = !!error || !!search || missingVoice;
     status(error ? t(error) : "", !!error);
   }
 
@@ -496,6 +627,7 @@
     if (!preview) return;
     const run = preview;
     preview = null;
+    run.request.abort();
     cancelAnimationFrame(run.frame);
     clearInterval(run.timer);
     el("Play").setAttribute("aria-pressed", "false");
@@ -519,7 +651,7 @@
     stopPreview();
     if (toggle) return;
     validate();
-    const run = preview = {button, first:selected, sources:new Set()};
+    const run = preview = {button, first:selected, sources:new Set(), request:new AbortController()};
     selectMonitor(button);
     el("Play").setAttribute("aria-pressed", "true");
     function failed() {
@@ -539,7 +671,7 @@
       if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") await audioCtx.resume();
       if (preview !== run) return;
       const original = button !== el("Preview"), drums = button !== el("Original");
-      const kit = kits[currentKit];
+      const name = selectedKit, kit = kits[name];
       const {order} = arrangement;
       let sounds;
       if (drums) {
@@ -547,6 +679,15 @@
         // in the previous song. Check even late hits before playback starts.
         sounds = await Promise.all(lanes.map(async (key, lane) => {
           if (!bars.some((bar, i) => i >= run.first && bar[lane].length)) return;
+          if (name !== currentKit) {
+            // Do not replace the sequencer's live sample cache or apply kit
+            // changes to the previous rhythm while auditioning a new sound.
+            const url = resolveSampleRef(kitSample(name,key));
+            if (previewSounds.has(url)) return previewSounds.get(url);
+            const sound = await decodeSample(url,audioCtx,run.request.signal);
+            if (preview === run) previewSounds.set(url,sound);
+            return sound;
+          }
           const channel = getDefaultChannel(instruments.indexOf(key));
           await loadChannelBuffers(channel);
           const sound = sampleBuffers[channel.key]?.[0];
@@ -564,13 +705,13 @@
         if (when >= length) return;
         const src = audioCtx.createBufferSource(), gain = audioCtx.createGain();
         src.buffer = buffer;
-        gain.gain.value = volume * level;
-        src.connect(gain).connect(audioCtx.destination);
+        gain.gain.value = level;
+        src.connect(gain).connect(masterInput);
         src.start(time + when, offset, length - when);
         run.sources.add(src);
         src.onended = () => run.sources.delete(src);
       }
-      if (original) schedule(audio, 0, drums ? .42 : 1, start);
+      if (original) schedule(audio, 0, drums ? .62 : 1, start);
       let next = first;
       function queue() {
         const elapsed = audioCtx.currentTime - time;
@@ -579,8 +720,7 @@
           if (when > elapsed - .05) bars[Math.floor(next/STEPS)].forEach((row, lane) => {
             if (!row.includes(next % STEPS)) return;
             const key = lanes[lane];
-            const level = (original ? .65 : .8) * (kit.masterGain ?? 1) * (kit.channelGains?.[key] ?? 1)
-              * (currentKit === "Acoustic" && key === "Snare" ? .7 : 1);
+            const level = (original ? .45 : .8) * drumVoiceGain(kit, key, 0);
             schedule(sounds[lane], when, level);
           });
           next++;
@@ -615,11 +755,13 @@
   monitors.forEach(button => button.onclick = () => listen(button));
 
   el("Apply").onclick = async () => {
+    if (search || missingVoice) return;
     stopPreview();
-    const token = generation, pending = arrangement;
+    const token = generation, pending = arrangement, kit = selectedKit;
     el("Apply").disabled = true;
     const result = await withRhythmLock(CUSTOM_PATTERN_KEY, () => {
-      if (!dialog.open || generation !== token || pending !== arrangement) return;
+      if (!dialog.open || generation !== token || pending !== arrangement ||
+          search || missingVoice || kit !== selectedKit) return;
       const {banks, sequence} = arrangement;
       const name = el("Name").value.trim();
       if (nameTaken(name) || !bars.flat(2).length) return validate();
@@ -631,7 +773,7 @@
       if (draftName) next[draftName] = captureRhythm();
       next[name] = {
         banks: data, pattern: data[0], bankCount: data.length, sequence,
-        accents: [], bpm: options.bpm, kit: currentKit, createdAt: Date.now()
+        accents: [], bpm: options.bpm, kit, createdAt: Date.now()
       };
       const error = saveCustomPatternsToStorage(next);
       if (!error) customPatterns = next;

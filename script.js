@@ -30,6 +30,18 @@ const i18n = {
     diCompare: "Play together",
     diHits: "{n} hits",
     diSensitivity: "Sensitivity",
+    diKit: "Drum kit",
+    diKitAuto: "Auto · {name}",
+    diKitKeep: "Keep · {name}",
+    diKitLoading: "Matching drum sounds…",
+    diKitCompare: "Comparing attack and decay",
+    diKitFound: "Matched by attack and decay · {lanes}",
+    diKitFallback: "No clear match. Keeping your kit.",
+    diKitUncertain: "Keeping your kit. Try these two sounds.",
+    diKitManual: "Used for preview and import.",
+    diKitChoices: "Closest kits",
+    diKitAudition: "Select and preview {name}",
+    diKitMissing: "Missing a drum sound. Choose another kit.",
     diAll: "To end",
     diOrder: "Arrangement",
     diSummary: "{bars} bars → {banks} banks",
@@ -59,7 +71,10 @@ const i18n = {
     language: "Language",
     lighting: "Pad lighting",
     rhythm: "Rhythm",
-    sample: "Sample",
+    sample: "Drum kits",
+    kitMore: "More kits",
+    kitCustom: "My kits",
+    kitSpecial: "Specialty",
     accent: "Accent",
     mute: "Mute",
     solo: "Solo",
@@ -90,16 +105,11 @@ const i18n = {
     seqSlotEmpty: "Empty step — click to assign a bank",
     setRepeat: "Set repeat count",
     repeatHint: "How many times to play this bank (1-8)",
-    themeStudio: "Studio", themeToy: "Toy", themeReal: "Real",
-    themeSwitch: "Cycle themes · Studio / Toy / Real",
+    themeStudio: "Studio", themeReal: "Real",
+    themeSwitch: "Switch theme · Studio / Real",
     scene_pulse: "Pulse", scene_bounce: "Bounce",
     scene_tape: "Reels", scene_press: "Pistons", scene_scope: "Scope",
     scenePick: "Choose animation",
-    scene_train: "Night Train",
-    scene_pond: "Koi Pond",
-    scene_highway: "Sunset Run",
-    scene_band: "Bot Crew",
-    scene_visitors: "Visitors",
     clearConfirmTitle: "Clear all?",
     clearConfirmText: "This will clear all set pad sounds and accent markers.",
     cancel: "Cancel",
@@ -344,6 +354,18 @@ const i18n = {
     diCompare: "叠加对比",
     diHits: "共 {n} 个鼓点",
     diSensitivity: "灵敏度",
+    diKit: "鼓组",
+    diKitAuto: "自动 · {name}",
+    diKitKeep: "保留当前 · {name}",
+    diKitLoading: "正在匹配鼓组…",
+    diKitCompare: "正在比对鼓声的起音与衰减",
+    diKitFound: "按{lanes}的起音与衰减匹配",
+    diKitFallback: "未找到明显匹配，保留当前鼓组",
+    diKitUncertain: "保留当前鼓组，可点选下方相近音色试听",
+    diKitManual: "试听和导入均使用此鼓组",
+    diKitChoices: "相近鼓组",
+    diKitAudition: "选择并试听{name}",
+    diKitMissing: "缺少所需鼓声，请换一个鼓组",
     diAll: "至结尾",
     diOrder: "小节编排",
     diSummary: "{bars} 小节 → {banks} 个 Bank",
@@ -374,6 +396,9 @@ const i18n = {
     lighting: "鼓垫灯效",
     rhythm: "节奏型",
     sample: "鼓组",
+    kitMore: "更多鼓组",
+    kitCustom: "我的鼓组",
+    kitSpecial: "特色音色",
     accent: "重音",
     mute: "静音",
     solo: "独奏",
@@ -404,16 +429,11 @@ const i18n = {
     seqSlotEmpty: "空步骤—点击选择一个 bank",
     setRepeat: "设置重复次数",
     repeatHint: "该 bank 连续播放几遍（1-8）",
-    themeStudio: "黑白", themeToy: "童趣", themeReal: "真实",
-    themeSwitch: "切换主题 · 黑白 / 童趣 / 真实",
+    themeStudio: "黑白", themeReal: "真实",
+    themeSwitch: "切换主题 · 黑白 / 真实",
     scene_pulse: "脉冲", scene_bounce: "弹跳",
     scene_tape: "双卷盘", scene_press: "节拍活塞", scene_scope: "示波器",
     scenePick: "选择动画",
-    scene_train: "夜行列车",
-    scene_pond: "锦鲤池",
-    scene_highway: "落日公路",
-    scene_band: "机械舞团",
-    scene_visitors: "天外来客",
     clearConfirmTitle: "确定要清空吗？",
     clearConfirmText: "这会清除所有已设置好的鼓垫声音和重音标记。",
     cancel: "取消",
@@ -679,6 +699,7 @@ function setLanguage(lang) {
   try { localStorage.setItem("fourfour_lang", lang); } catch {}
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   applyTranslations();
+  renderSampleChips();
   document.querySelectorAll("#languageChips .chip").forEach(chip => {
     chip.classList.toggle("active", chip.dataset.lang === lang);
   });
@@ -804,31 +825,22 @@ const pageLoader = document.getElementById("pageLoader");
 const sceneCanvas = document.getElementById("sceneCanvas");
 const appEl = document.querySelector(".app");
 
-// 窗口大小或浏览器缩放变化时：对 .app 做 CSS zoom 缩放，
-// 同时考虑窗口可用宽高，确保 UI 不会被 body flex 容器挤到一起；
-// 超过 125% 不再继续缩放，直接由 body overflow 产生滚动条。
+// 按宽高同比缩放，两款面板沿用同一尺寸，竖屏平板的设置移至机身下方。
 function updateAppScale() {
   const scale = window.visualViewport ? window.visualViewport.scale : 1;
   // body 水平 padding 为 16px + 16px = 32px，垂直 padding 为 8px + 8px = 16px
   const availableWidth = Math.max(1, window.innerWidth - 32);
   const availableHeight = Math.max(1, window.innerHeight - 16);
-  const isCollapsed = appEl && appEl.classList.contains('collapsed');
   const tabletStack = window.matchMedia("(pointer:coarse) and (min-width:700px) and (max-width:1023px)").matches;
   appEl.classList.toggle("tablet-stack", tabletStack);
-  const naturalWidth = tabletStack ? Math.min(1120, Math.max(980, Math.floor(availableWidth * 1.21))) : isCollapsed ? 1320 : 1360;
-  const naturalHeight = 788;
+  const naturalWidth = tabletStack ? Math.min(1120, Math.max(980, Math.floor(availableWidth * 1.21))) : 1360;
+  const naturalHeight = 880;
   // 当可用宽高不足时，需要把 .app 缩放到适应窗口；同时抵消浏览器缩放
   const widthScale = naturalWidth / availableWidth;
   const heightScale = naturalHeight / availableHeight;
-  const hardware = document.documentElement.dataset.theme === "real";
-  // Allow the real panel to fill large monitors while preserving desk margins.
-  const needed = hardware
-    ? Math.max(scale / 1.55, widthScale * 1.075, heightScale)
-    : Math.max(scale, widthScale, heightScale);
-  // 触屏横向 1024px 时整机可见；竖屏仍限制缩小幅度，避免鼓垫过小。
-  const limit = window.matchMedia("(pointer: coarse)").matches ? 1.42 : 1.25;
-  const clamped = tabletStack ? Math.max(1, widthScale) :
-    hardware ? Math.min(needed, 1.45) : Math.max(1, Math.min(needed, limit));
+  // Shared scale keeps the switch under the pointer and the chassis still while folding.
+  const needed = Math.max(scale / 1.55, widthScale * 1.075, heightScale);
+  const clamped = tabletStack ? Math.max(1, widthScale) : Math.min(needed, 1.45);
   document.documentElement.style.setProperty("--app-scale", clamped.toFixed(3));
   document.documentElement.style.setProperty("--app-width", naturalWidth + "px");
   updateAppHeight();
@@ -864,6 +876,7 @@ if (pointerCoarse) {
   else lightingTier = "minimal";
 }
 const panelToggle = document.getElementById("panelToggle");
+const settingsPanel = document.getElementById("settingsPanel");
 const volumeSlider = document.getElementById("volumeSlider");
 const volumeIconBtn = document.getElementById("volumeIconBtn");
 const volumeControl = document.getElementById("volumeControl");
@@ -945,20 +958,22 @@ const SAMPLE_BASE = isLocalhost
   ? ""
   : "https://fourfour-samples-1333371641.cos.ap-guangzhou.myqcloud.com";
 
+function presetSamplePath(url) {
+  if (typeof url !== "string" || !url.startsWith("samples/")) return url;
+  // The newer CC0 kits ship with the page and are not on the legacy sample CDN.
+  return (url.startsWith("samples/Commons/") ? "" : SAMPLE_BASE) + "/" + url;
+}
+
 function prefixKitSamples(kit) {
   if (!kit) return;
   Object.keys(kit.samples || {}).forEach((key) => {
     const urls = kit.samples[key];
-    kit.samples[key] = (Array.isArray(urls) ? urls : [urls]).map(
-      (url) => (typeof url === "string" && url.startsWith("samples") ? `${SAMPLE_BASE}/${url}` : url)
-    );
+    kit.samples[key] = (Array.isArray(urls) ? urls : [urls]).map(presetSamplePath);
   });
   Object.values(kit.channels || {}).forEach((channelList) => {
     channelList.forEach((channel) => {
       const urls = channel.samples;
-      channel.samples = (Array.isArray(urls) ? urls : [urls]).map(
-        (url) => (typeof url === "string" && url.startsWith("samples") ? `${SAMPLE_BASE}/${url}` : url)
-      );
+      channel.samples = (Array.isArray(urls) ? urls : [urls]).map(presetSamplePath);
     });
   });
 }
@@ -1062,6 +1077,7 @@ if (typeof currentKit === "string" && !kits[currentKit]) {
 prefixSamples();
 
 let audioCtx = null;
+let masterInput = null;
 let masterOut = null;
 let sampleBuffers = Object.create(null);
 const pendingDecodes = new WeakMap();
@@ -1820,24 +1836,62 @@ function renderRhythmChips() {
 }
 
 
+const quickKits = ["Acoustic", "808", "Vinyl", "Rock", "Jazz", "Analog"];
+const KIT_LABELS_ZH = {
+  Acoustic:"原声", Vinyl:"黑胶", Rock:"摇滚", Jazz:"爵士", Analog:"模拟",
+  Brush:"鼓刷", Latin:"拉丁打击乐", Seventies:"复古 70s"
+};
+const kitMore = document.getElementById("kitMore");
+kitMore.addEventListener("change", () => choosePerformanceKit(kitMore.value));
+
+function choosePerformanceKit(name) {
+  if (!name || !Object.hasOwn(kits, name) || name === currentKit) return;
+  setKit(name);
+  if (isCustomRhythm(currentRhythm)) autoSaveCustomRhythm();
+}
+
+function updateKitSelection() {
+  document.querySelectorAll("#sampleChips .chip").forEach(chip => {
+    const active = chip.dataset.kit === currentKit;
+    chip.classList.toggle("active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+  const secondary = !quickKits.includes(currentKit) && Object.hasOwn(kits,currentKit);
+  kitMore.value = secondary ? currentKit : "";
+  kitMore.parentElement.classList.toggle("active", secondary);
+  const label = secondary ? kitDisplayName(currentKit) : t("kitMore");
+  document.getElementById("kitMoreLabel").textContent = label;
+  kitMore.title = label;
+}
+
 function renderSampleChips() {
   const container = document.getElementById("sampleChips");
-  if (!container) return;
-  // 整体重建：鼓组重命名/新增/克隆/删除后需要同步最新的鼓组名列表
-  container.innerHTML = "";
-  Object.keys(kits).forEach((name) => {
+  container.replaceChildren();
+  for (const name of quickKits) {
+    if (!Object.hasOwn(kits,name)) continue;
     const btn = document.createElement("button");
     btn.className = "chip";
     btn.type = "button";
     btn.dataset.kit = name;
-    btn.textContent = name;
+    btn.textContent = kitDisplayName(name);
+    btn.title = name;
     container.appendChild(btn);
-  });
-  // 同步当前鼓组高亮
-  const activeName = typeof currentKit === "string" ? currentKit : currentKit && currentKit.name;
-  container.querySelectorAll(".chip").forEach((c) => {
-    c.classList.toggle("active", c.textContent.trim() === activeName);
-  });
+  }
+  container.hidden = !container.childElementCount;
+  const more = new Option(t("kitMore"), "");
+  more.disabled = true;
+  kitMore.replaceChildren(more);
+  for (const builtin of [true,false]) {
+    const group = document.createElement("optgroup");
+    group.label = t(builtin ? "kitSpecial" : "kitCustom");
+    for (const name of Object.keys(kits)) {
+      if (quickKits.includes(name) || BUILTIN_KIT_NAMES.includes(name) !== builtin) continue;
+      group.appendChild(new Option(kitDisplayName(name),name));
+    }
+    if (group.childElementCount) kitMore.appendChild(group);
+  }
+  kitMore.parentElement.hidden = kitMore.options.length === 1;
+  updateKitSelection();
 }
 
 function hidePageLoader() {
@@ -1850,6 +1904,39 @@ function hidePageLoader() {
       pageLoader.parentNode.removeChild(pageLoader);
     }
   }, 700);
+}
+
+// 乐器、试听和节拍器先合流。压缩器处理持续过载，极短的峰值由末级软限幅兜底。
+// 先衰减 8 倍给 WaveShaper 留出混音余量，曲线在线性区还原，以免 ±1 处硬削波。
+let masterCurve;
+function createMasterBus(ctx, level) {
+  const input = ctx.createGain();
+  input.gain.value = level;
+  const compressor = ctx.createDynamicsCompressor();
+  compressor.threshold.value = -1.5;
+  compressor.knee.value = 0;
+  compressor.ratio.value = 12;
+  compressor.attack.value = .002;
+  // 部分浏览器新建压缩器时从静音启动。快速完成初始化，避免第一个打击垫音头偏轻。
+  compressor.release.setValueAtTime(.001, ctx.currentTime);
+  compressor.release.setValueAtTime(.05, ctx.currentTime + .012);
+  const reserve = ctx.createGain();
+  reserve.gain.value = .76;
+  const trim = ctx.createGain();
+  trim.gain.value = .91 / reserve.gain.value / 8; // 补偿压缩器在起压点下的自动增益
+  const guard = ctx.createWaveShaper();
+  if (!masterCurve) {
+    masterCurve = Float32Array.from({length:16385}, (_, i) => {
+      const x = (i - 8192) / 1024;
+      const over = Math.abs(x) - .8;
+      return over <= 0 ? x : Math.sign(x) * (.8 + .16 * over / Math.hypot(.16, over));
+    });
+  }
+  guard.curve = masterCurve;
+  const output = ctx.createGain();
+  output.gain.value = level ? 1 : 0;
+  input.connect(reserve).connect(compressor).connect(trim).connect(guard).connect(output).connect(ctx.destination);
+  return {input, output};
 }
 
 async function ensureAudio() {
@@ -1874,8 +1961,7 @@ async function ensureAudio() {
       };
     }
     if (!masterOut) {
-      masterOut = audioCtx.createGain();
-      masterOut.connect(audioCtx.destination);
+      ({input:masterInput, output:masterOut} = createMasterBus(audioCtx, volume));
     }
     if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
       await audioCtx.resume();
@@ -1896,371 +1982,25 @@ async function ensureAudio() {
   }
 }
 
-// 鼓机动画。固定 56 像素高的画面，按实际屏宽扩展风景。
+// 显示器使用 56 单位高的坐标系，按屏幕比例和像素密度绘制。
 // 事件采用 Web Audio 的时钟，避免把提前调度的鼓声提前画出来。
+const beatRail = document.getElementById("beatRail");
+let railLevel = -1;
+function lightBeatRail(energy) {
+  const visible = lightingEnabled && !reducedMotion && !document.hidden && volume > 0 &&
+    document.documentElement.dataset.theme === "real";
+  const level = visible ? Math.min(8, Math.round(energy*8)) : 0;
+  if (railLevel === level) return;
+  railLevel = level;
+  beatRail.dataset.level = String(level);
+  beatRail.style.setProperty("--inset", (8-level)*6.25+"%");
+}
+
 function createScenes(canvas) {
   const ctx = canvas.getContext("2d", { alpha: false });
   const pending = [];
   const hits = new Float32Array(8);
   let width = 448, travel = 0, lastTime = null, nextPaint = 0, frame = 0;
-  const ink = "#101322", iron = "#31354a", steel = "#82879a", rim = "#d6d2bf";
-  const gold = "#ffc465", pearl = "#fff1b6", red = "#db5940";
-  function box(x,y,w,h,color) {
-    ctx.fillStyle = color;
-    ctx.fillRect(Math.round(x), Math.round(y), w, h);
-  }
-  function disc(x,y,r,color) {
-    for (let j=-r; j<=r; j++) {
-      const dx = Math.round(Math.sqrt(r*r-j*j));
-      box(x-dx,y+j,2*dx+1,1,color);
-    }
-  }
-  function noise(i) {
-    let a = Math.imul(i ^ 7391, 0x45d9f3b);
-    a = Math.imul(a ^ (a >>> 16), 0x45d9f3b);
-    return (a ^ (a >>> 16)) >>> 0;
-  }
-  const sky = document.createElement("canvas");
-  function makeSky() {
-    sky.width = width;
-    sky.height = 56;
-    const bg = sky.getContext("2d");
-    const gradient = bg.createLinearGradient(0,0,0,42);
-    gradient.addColorStop(0,"#111325");
-    gradient.addColorStop(.47,"#393454");
-    gradient.addColorStop(.8,"#aa6262");
-    gradient.addColorStop(1,"#ffa762");
-    bg.fillStyle = gradient;
-    bg.fillRect(0,0,width,56);
-    for (let i=0; i<width/4; i++) {
-      bg.fillStyle = ["#706680","#514969","#c3a598"][i%3];
-      bg.fillRect(noise(i)%width,noise(i+714)%28,1,1);
-    }
-  }
-  function hills(speed,y,color,seed) {
-    const offset = Math.floor(travel*speed);
-    let from = -offset%24;
-    for (let i=Math.floor(offset/24); from<width; i++,from+=24) {
-      const a = noise(i+seed)%12, b = noise(i+seed+1)%12;
-      for (let k=0; k<24; k+=2) {
-        const top = y-Math.round(a+(b-a)*k/24);
-        box(from+k,top,2,48-top,color);
-      }
-    }
-  }
-  function wheel(x,y,r) {
-    disc(x,y,r,ink);
-    disc(x,y,r-1,steel);
-    disc(x,y,r-2,iron);
-    const angle = travel/5;
-    box(x+Math.cos(angle)*(r-2),y+Math.sin(angle)*(r-2),1,1,pearl);
-    box(x,y,1,1,rim);
-  }
-  function carriage(x,y,i) {
-    box(x-4,40,6,2,steel);
-    box(x,y,34,14,ink);
-    box(x-1,y,36,2,steel);
-    box(x+1,y-1,32,1,rim);
-    box(x+1,y+2,32,9,"#385057");
-    box(x+1,y+10,32,1,gold);
-    box(x+1,y+11,32,2,"#85362e");
-    for(let j=0;j<6;j++){
-      const light = hits[(i*6+j)%8];
-      box(x+2+j*5,y+4,4,5,light>.3?pearl:(j+i)%3?gold:"#d88647");
-      box(x+2+j*5,y+4,4,1,light>.3?"#ffffff":"#ffdd89");
-      if ((j+i)%2===0) box(x+3+j*5,y+8,2,1,iron);
-    }
-    wheel(x+6,44,3);
-    wheel(x+27,44,3);
-  }
-  function train() {
-    ctx.drawImage(sky,0,0);
-    const moon = Math.floor(width*.81);
-    disc(moon,15,10,"#735365");
-    disc(moon,15,9,"#ffb979");
-    disc(moon,15,8,"#ffdfa0");
-    box(moon-6,12,3,2,"#ffcd89");
-    box(moon+2,18,4,1,"#ffcd89");
-    for(let i=0;i<11;i++){
-      const x = (noise(21+i)%width), y = 4+noise(i+99)%18;
-      if(Math.abs(x-moon)<13) continue;
-      const r = hits[(i+2)%8]>.35 ? 2 : i%4===0 ? 1 : 0;
-      box(x-r,y,r*2+1,1,pearl);
-      box(x,y-r,1,r*2+1,pearl);
-    }
-    for(let i=0;i<8;i++){
-      const x = (noise(i+40)%width-Math.floor(travel*.08)%(width+45)+width+45)%(width+45)-40;
-      const y=16+noise(i+23)%13;
-      box(x,y,34,1,"#ac7077");
-      box(x+8,y-1,18,1,"#996375");
-    }
-    hills(.17,36,"#51405a",15);
-    hills(.35,43,"#302e46",89);
-    const offset=Math.floor(travel*.57);
-    for(let i=Math.floor(offset/9),x=-offset%9;x<width;i++,x+=9){
-      const h=4+noise(i+32)%9;
-      box(x,47-h,8,h,ink);
-      if(i%3===0) box(x+2,44-h,1,4,ink);
-      for(let k=0;k<3;k++) box(x+1+k*2,49-h+(noise(i+k)%2)*2,1,1,k===0?gold:"#b87456");
-    }
-    box(0,46,width,10,ink);
-    box(0,47,width,1,steel);
-    box(0,48,width,1,iron);
-    for(let x=-Math.floor(travel)%8;x<width;x+=8) box(x,49,5,2,"#514152");
-    for(let x=-Math.floor(travel)%48;x<width;x+=48){
-      box(x,52,40,1,iron);
-      box(x+3,53,34,1,iron);
-      box(x+5,54,30,2,"#212237");
-    }
-    const engine = Math.round(width*.59);
-    const rise = Math.round(hits[7]*2);
-    for(let i=0;i<4;i++) carriage(engine-38*(4-i),29-Math.round(hits[4+i]*2),i);
-    // 蒸汽从烟囱漂向车尾，军鼓加大新冒出的烟团。
-    for(let i=11;i>=0;i--){
-      const u=((travel*.62+i*10)%120)/120;
-      const x=engine+39-112*u;
-      const y=22-14*Math.sqrt(u)+2*Math.sin(16*u+travel*.04);
-      const r=Math.round(2+u*3+hits[6]*3*(1-u));
-      disc(x,y,r,u>.74?"#514964":u>.46?"#83748a":"#c2b4b2");
-      disc(x+1,y-1,Math.max(1,r-2),u>.74?"#665977":u>.46?"#a7949e":"#f2ded0");
-    }
-    const y=24-rise;
-    box(engine,y,17,17,red);
-    box(engine-2,y-2,21,2,ink);
-    box(engine,y-3,17,1,rim);
-    box(engine+3,y+2,11,9,ink);
-    // 司机的耳朵和眼睛
-    const cat=y+5-Math.round(hits[6]*3);
-    box(engine+5,cat,7,6,pearl);
-    box(engine+5,cat-2,2,2,pearl);
-    box(engine+10,cat-2,2,2,pearl);
-    box(engine+7,cat+2,1,2,ink);
-    box(engine+10,cat+2,1,2,ink);
-    box(engine+17,y+5,29,12,iron);
-    box(engine+18,y+6,27,2,steel);
-    box(engine+21,y+2,6,3,gold);
-    box(engine+36,y-2,6,8,ink);
-    box(engine+34,y-4,10,3,red);
-    box(engine+34,y-4,10,1,gold);
-    for(let x=19;x<=45;x+=12) box(engine+x,y+5,2,11,rim);
-    box(engine+46,y+8,4,5,gold);
-    box(engine+47,y+9,3,3,pearl);
-    for(let i=0;i<4;i++) box(engine+51+i*3,y+10,2,1,hits[3]>.25?pearl:"#b78464");
-    box(engine-2,y+15,52,3,red);
-    box(engine-2,y+15,52,1,gold);
-    for(let i=0;i<3;i++) wheel(engine+6+i*13,42,5);
-    wheel(engine+44,44,3);
-    box(engine+6+2*Math.cos(travel/5),42+2*Math.sin(travel/5),27,1,rim);
-    for(let i=0;i<5;i++) box(engine+48+i,42+i,4,1,red);
-    // 前景轨旁的信号灯。
-    for(let x=36-Math.floor(travel)%222;x<width;x+=222){
-      box(x,25,2,28,ink);
-      box(x-2,21,6,10,ink);
-      box(x-1,22,4,3,hits[7]>.25?pearl:red);
-      box(x-1,27,4,2,hits[7]>.25?red:"#5a3542");
-      box(x-2,50,6,3,iron);
-    }
-  }
-  // 场景只负责绘制。共用音频时钟、击打包络和唯一的帧循环。
-  const fishRows = [7,6,3,4,5,0];
-  function pond(){
-    box(0,0,width,56,"#103339");
-    const t=travel*.035;
-    for(let i=0;i<110;i++){
-      const x=noise(i)%width+Math.sin(t+i)*3, y=noise(i+247)%56;
-      box(x,y,2+noise(i+86)%13,1,i%4?"#164249":"#22565a");
-    }
-    for(let i=0;i<12;i++){
-      const x=(i+.25)*width/12+Math.sin(t+i)*2;
-      const y=i%2?54-noise(i)%8:noise(i)%9;
-      const r=6+noise(i+13)%6;
-      disc(x,y+2,r,"#0a262b");
-      disc(x,y,r,i%3?"#32715a":"#489469");
-      box(x-r+2,y-3,r-2,1,"#6aaa72");
-      for(let j=0;j<r;j++)box(x+j,y-Math.floor(j/3),1,1+Math.floor(j/3),"#103339");
-      if(i%3===1){
-        const open=Math.round(hits[i%8]*2);
-        disc(x-3-open,y,3,"#e9818e");
-        disc(x+3+open,y,3,"#e9818e");
-        disc(x,y-2-open,3,"#ffe0cf");
-        disc(x,y+1,2,"#ffbc58");
-      }
-    }
-    // 每条鱼沿自己的曲线游动，尾鳍的摆幅随敲击增强。
-    for(let i=0;i<6;i++){
-      const dir=i%2?-1:1, beat=hits[fishRows[i]];
-      const x=((width+86)*(.15+i*.166)+travel*.54*dir)%(width+86);
-      const head=(x+width+86)%(width+86)-43;
-      const y=27+Math.sin(i*3.7+t*.68)*10;
-      const white=i%3===1?"#ffc65b":"#ffe4bd", orange=i%3===1?"#f58c3c":"#f35936";
-      for(let j=30;j>=0;j--){
-        const a=head-j*dir;
-        const b=y+Math.sin(j*.245-t*3+i)*(1+beat+j*j*.005);
-        const r=j<22?Math.round(5*Math.sin(Math.PI*(j+3)/26)**.8):1;
-        if(j>23){
-          const k=Math.round((j-23)*.65);
-          box(a,b-k,1,2,white);box(a,b+k,1,2,white);
-        }else{
-          if(j>=8&&j<14)box(a,b-r-3,1,2*r+7,"#d0b78d");
-          box(a,b-r,1,2*r+1,white);
-          if(j<5||(j>=9&&j<14)||j===18)box(a,b-r,1,r+2,orange);
-          if(j===3){box(a,b-3,1,1,ink);box(a,b+3,1,1,ink)}
-        }
-      }
-    }
-    for(let i=0;i<8;i++){
-      if(hits[i]<.04)continue;
-      const r=3+Math.round((1-Math.min(1,hits[i]))*16);
-      for(let j=0;j<56;j++){
-        const angle=j*Math.PI/28;
-        box((i+.5)*width/8+r*Math.cos(angle),26+10*Math.sin(i*4)+r*.54*Math.sin(angle),1,1,hits[i]>.25?"#94d4bd":"#488785");
-      }
-    }
-  }
-
-  function highway(){
-    const mid=width/2, bend=Math.sin(travel*.012)*width*.06;
-    const horizon=mid+bend;
-    box(0,0,width,56,"#25183c");
-    for(let j=0;j<6;j++) box(0,8+j*3,width,3,["#3c2152","#622659","#902e61","#be3e58","#db5b50","#fa8646"][j]);
-    for(let i=0;i<45;i++)box(noise(i)%width,noise(i+100)%13,1,1,i%3?"#ae629c":"#ffdfcb");
-    disc(horizon,17,13+Math.round(hits[7]*2),"#ffcd68");
-    for(let i=0;i<5;i++)box(horizon-15,14+i*3,31,i<3?1:2,"#e85652");
-    for(let i=-1;i<width/7+2;i++){
-      const x=i*7+Math.round(bend*.18);
-      if(Math.abs(x-horizon)<20)continue;
-      const h=3+noise(i+23)%16;
-      box(x,27-h,8,h,"#291b42");
-      box(x,27-h,1,h,"#673265");
-      for(let j=0;j<3;j++)box(x+2+j*2,28-h+noise(i+j)%4,1,2,i%4?"#935089":"#5bd5de");
-    }
-    box(0,26,width,30,"#1a142f");
-    for(let y=0;y<30;y++){
-      const q=y/30, c=horizon-bend*q*q, r=8+q*width*.33;
-      const stripe=(Math.floor(124/(y+6)+travel*.09)%2)===0;
-      box(c-r,26+y,Math.ceil(r*2),1,"#35304c");
-      for(const side of [-1,1]){
-        box(c+side*r-3,26+y,7+Math.floor(4*q),1,stripe?"#ff4276":"#ffa089");
-        if(stripe)box(c+side*r*.51-1,26+y,3+Math.floor(3*q),1,"#f8ce9c");
-      }
-    }
-    for(let i=0;i<6;i++){
-      const q=((travel*.004+i/6)%1)**2;
-      for(const side of [-1,1]){
-        const x=horizon+side*(22+width*.51*q)-q*bend;
-        const y=25+26*q, h=4+Math.round(29*q);
-        box(x,y-h,1+Math.floor(q*2),h,"#110f27");
-        box(x-(side>0?8:0),y-h,9,1,"#51dce3");
-        box(x-(side>0?7:0),y-h+1,7,1,hits[3]>.2?pearl:"#597fbe");
-      }
-    }
-    const x=mid+Math.sin(travel*.027)*10,y=40-Math.round(hits[7]*2);
-    box(x-24,50,48,2,"#1b112b");
-    box(x-18,45,7,5,ink);box(x+11,45,7,5,ink);
-    box(x-11,y-6,22,2,"#ff8877");
-    for(let i=0;i<5;i++)box(x-11-i,y-5+i,22+i*2,1,"#161630");
-    box(x-8,y-4,13,1,"#576091");
-    box(x-19,y,38,8,"#ae2152");box(x-18,y,36,2,"#ff5369");
-    box(x-19,y+2,38,4,ink);box(x-17,y+7,34,1,"#ff936d");
-    box(x-4,y+4,8,2,pearl);
-    for(const d of [-1,1]) {
-      for(let i=0;i<3;i++)box(x+d*(9+i*3)-1,y+3,2,2,hits[6]>.2?"#fffdeb":"#ff484d");
-      box(x+10*d-2,y+8,4,1+Math.round(hits[6]*5),"#55dcf8");
-    }
-  }
-
-  const paints=["#f47b62","#e9b944","#ace99a","#6cd6ca","#75aefa","#ae93e6","#f992bf","#ffc979"];
-  function band(){
-    box(0,0,width,56,"#171820");
-    const step=width/8;
-    for(let i=0;i<8;i++){
-      const x=Math.round((i+.5)*step), c=paints[i], v=hits[i];
-      const phase=travel*.16+i*1.4, sway=Math.round(Math.sin(phase)*2);
-      const y=20+Math.round(Math.cos(phase)*2-v*8);
-      box(x-17,49,35,1,"#494553");
-      for(let k=0;k<3;k++)box(x-13+k*10,51,7,1,v>.2?c:"#33313d");
-      box(x-10,45,21,2,"#0c0c17");
-      for(const d of [-1,1]){
-        const leg=x+d*5;
-        box(leg-1,y+16,3,10,"#838091");
-        box(leg-3,y+24,7,3,c);
-        const arm=y+12-Math.round(v*8)+d*sway;
-        box(x+9*d-3,y+11,7,2,"#838091");
-        box(x+12*d-1,Math.min(arm,y+12),2,Math.abs(y+12-arm)+2,"#838091");
-        box(x+12*d-2,arm-2,5,5,c);
-      }
-      box(x-7,y+9,15,11,c);
-      box(x-5,y+12,11,5,ink);
-      for(let k=0;k<4;k++)box(x-4+3*k,y+13,2,3,v*5>k?pearl:"#615462");
-      const head=x+sway;
-      box(head-9,y-4,19,13,c);
-      box(head-7,y-5,15,1,pearl);
-      box(head-7,y-2,15,8,ink);
-      for(const d of [-1,1]){
-        box(head+d*9-1,y,3,5,c);
-        box(head+d*4-1,y+1,3,v>.24?1:3,v>.24?pearl:c);
-        if(v>.24)box(head+d*4,y,1,1,pearl);
-      }
-      if(i%3===0){
-        box(head,y-9,1,5,steel);disc(head,y-10,1,c);
-      }else if(i%3===1){
-        for(const d of [-1,1])box(head+d*6-1,y-8,3,4,c);
-      }else box(head-4,y-7,9,2,c);
-      if(v>.2)for(const d of [-1,1]){
-        box(x+16*d,y-3,1,5,pearl);box(x+16*d-2,y-1,5,1,pearl);
-      }
-    }
-  }
-
-  function visitors(){
-    box(0,0,width,56,"#131632");
-    const t=travel*.036;
-    for(let i=0;i<100;i++){
-      const x=noise(i)%width,y=noise(i+36)%34;
-      box(x,y,1,1,i%5?"#596698":"#f3d9bf");
-      if(hits[i%8]>.35&&i%5===0){box(x-1,y,3,1,pearl);box(x,y-1,1,3,pearl)}
-    }
-    disc(width*.19,15,9,"#db746e");
-    box(width*.19-8,12,15,2,"#ffab77");
-    for(let i=-19;i<=19;i++)box(width*.19+i,16-i*.24,1,2,"#ffc480");
-    hills(.13,44,"#484578",43);hills(.3,50,"#2d3055",31);
-    box(0,44,width,12,"#1d203b");
-    for(let i=0;i<50;i++)box(noise(i)%width,45+noise(i+9)%10,3+i%7,1,"#35395a");
-    for(let i=0;i<7;i++){
-      const x=(i+.4)*width/7;
-      if(Math.abs(x-width*.52)<65)continue;
-      const y=33+noise(i)%9;
-      box(x,y,3,49-y,"#548b87");
-      box(x-4,y+7,11,3,"#548b87");box(x-4,y+3,2,6,"#548b87");box(x+5,y+4,2,5,"#548b87");
-    }
-    const x=width*.52+Math.sin(t*.5)*25,y=12+Math.round(Math.sin(t)*2);
-    const beam=hits[7]>.22;
-    for(let j=y+6;j<48;j++){
-      const r=7+Math.floor((j-y)*.55);
-      box(x-r,j,2*r,1,beam?(j%3?"#54ac9d":"#77c6a6"):(j%3?"#306772":"#397b7c"));
-    }
-    disc(x,y,10,"#7ee5cc");disc(x,y,8,"#305169");
-    box(x-4,y-5,9,7,"#c4f678");box(x-3,y-3,2,2,ink);box(x+2,y-3,2,2,ink);
-    box(x-19,y,39,6,"#737aa8");box(x-23,y+2,47,2,"#c7d2da");
-    box(x-14,y+6,29,2,"#444976");
-    for(let i=0;i<8;i++)box(x-18+i*5,y+3,3,2,hits[i]>.14?pearl:"#67eff2");
-    const cow=34+Math.round(Math.sin(t*1.2)*3-Math.min(1,hits[7])*6);
-    box(x-9,cow,15,8,"#fff0ce");
-    box(x-7,cow,5,4,ink);box(x+1,cow+4,4,4,ink);
-    box(x-11,cow-2,2,5,ink);
-    for(const d of [-1,1]){
-      box(x+d*5-1,cow+8,2,3,pearl);box(x+d*5-1,cow+11,2,1,ink);
-    }
-    box(x+4,cow-3,9,8,"#fff0ce");box(x+3,cow-4,2,3,gold);box(x+12,cow-4,2,3,gold);
-    box(x+5,cow,2,1,ink);box(x+10,cow,2,1,ink);
-    box(x+5,cow+2,7,3,"#ef9d91");
-    if(hits[6]>.15){
-      box(x+18,cow-6,1,6,pearl);box(x+18,cow+1,1,1,pearl);
-    }
-  }
-
-
-  // Vector instruments use the same 56-unit coordinate system as the pixel scenes.
   // One attack/decay curve per voice. Hits drive brightness and height.
   function hardwareScope() {
     const c = ctx;
@@ -2476,13 +2216,13 @@ function createScenes(canvas) {
     const end=meter.queue[0]?.time ?? meter.next;
     const phase=event && !reducedMotion ? Math.max(0,Math.min(1,(now-event.time)/Math.max(.001,end-event.time))) : 0;
     const energy=reducedMotion ? 1 : Math.exp(-phase*5);
-    const base=bounce?41:29, light=toy?"#ffdf86":"#fff", soft=toy?"#90e8ca":"#cecece";
+    const base=bounce?41:29, light="#fff", soft="#cecece";
     c.save();
     c.scale(canvas.width/width,canvas.height/56);
     const bg=c.createLinearGradient(0,0,0,56);
-    bg.addColorStop(0,toy?"#22213c":"#080808");
-    bg.addColorStop(.55,toy?"#393964":"#191919");
-    bg.addColorStop(1,toy?"#252442":"#080808");
+    bg.addColorStop(0,"#080808");
+    bg.addColorStop(.55,"#191919");
+    bg.addColorStop(1,"#080808");
     c.fillStyle=bg;c.fillRect(0,0,width,56);
     c.lineCap="round";c.lineJoin="round";
     function stroke(color,weight){
@@ -2555,7 +2295,7 @@ function createScenes(canvas) {
     c.restore();
   }
   const meterScenes={pulse:()=>meterDisplay(false),bounce:()=>meterDisplay(true)};
-  function storageKey(){return meter?"fourfour_meter_scene":toy?"fourfour_scene":theme==="real"?"fourfour_real_scene":"fourfour_studio_scene"}
+  function storageKey(){return meter?"fourfour_meter_scene":"fourfour_"+theme+"_scene"}
   function setMeter(value){
     resetSceneClock();
     meter=value;
@@ -2568,17 +2308,15 @@ function createScenes(canvas) {
   }
 
 
-  const toyScenes={train,pond,highway,band,visitors};
   const studioScenes={tape:()=>instrument("tape"),press:()=>instrument("press"),scope:()=>instrument("scope")};
   const picker=document.getElementById("scenePicker");
   const themeButton=document.getElementById("themeButton");
   function read(key){try{return localStorage.getItem(key)}catch{return null}}
   function save(key,value){try{localStorage.setItem(key,value)}catch{}}
-  const themes = ["studio", "toy", "real"];
   const savedTheme = read("fourfour_theme");
-  let theme = themes.includes(savedTheme) ? savedTheme : "studio";
-  let toy = theme === "toy", scene;
-  function choices(){return meter?meterScenes:toy?toyScenes:studioScenes}
+  let theme = savedTheme === "real" ? "real" : "studio", scene;
+  if (savedTheme && theme !== savedTheme) save("fourfour_theme",theme);
+  function choices(){return meter?meterScenes:studioScenes}
   function paint(){choices()[scene]()}
   function changeScene(key){
     scene=key;
@@ -2589,23 +2327,17 @@ function createScenes(canvas) {
     save(storageKey(),key);
     paint();
   }
-  // Keep the settings drawer position separate from Studio and Toy.
-  let regularClosed = appEl.classList.contains("collapsed"), hardwareClosed = true;
   function setTheme(){
-    const wasReal = document.documentElement.dataset.theme === "real";
     const real = theme === "real";
-    document.documentElement.dataset.theme = theme;
-    if (real !== wasReal) {
-      if (wasReal) hardwareClosed = appEl.classList.contains("collapsed");
-      else regularClosed = appEl.classList.contains("collapsed");
-      appEl.classList.toggle("collapsed", real ? hardwareClosed : regularClosed);
-      appEl.classList.toggle("animate-settings", !real && regularClosed);
-      updatePanelToggleAria();
+    lightBeatRail(0);
+    // Both faces share the same drawer and switch. Keep them under the pointer.
+    if (document.documentElement.dataset.theme !== theme) {
+      document.documentElement.dataset.theme = theme;
       updateAppScale();
       requestAnimationFrame(refreshRevealEls);
     }
     document.querySelectorAll(".pad.current").forEach(pad => pad.classList.remove("current"));
-    themeButton.dataset.i18n=toy?"themeToy":theme==="real"?"themeReal":"themeStudio";
+    themeButton.dataset.i18n=real?"themeReal":"themeStudio";
     themeButton.textContent=t(themeButton.dataset.i18n);
     themeButton.setAttribute("aria-label", t("themeSwitch")+" · "+themeButton.textContent);
     const saved=read(storageKey());
@@ -2616,8 +2348,7 @@ function createScenes(canvas) {
   }
   themeButton.addEventListener("click",()=>{
     closeChannelMorph();
-    theme = themes[(themes.indexOf(theme)+1)%themes.length];
-    toy = theme === "toy";
+    theme = theme === "studio" ? "real" : "studio";
     save("fourfour_theme",theme);
     setTheme();
   });
@@ -2628,18 +2359,17 @@ function createScenes(canvas) {
   });
   function resize(){
     const next=Math.max(160,Math.round(56*canvas.clientWidth/(canvas.clientHeight||110))||448);
-    const scale=toy && !meter?1:Math.min(pointerCoarse?3:4,Math.max(2,Math.ceil((canvas.clientHeight||110)*devicePixelRatio/56)));
-    if(canvas.width===next*scale && canvas.height===56*scale && (!toy || sky.width===next))return;
+    const scale=Math.min(pointerCoarse?3:4,Math.max(2,Math.ceil((canvas.clientHeight||110)*devicePixelRatio/56)));
+    if(canvas.width===next*scale && canvas.height===56*scale)return;
     width=next;
     canvas.width=width*scale;
     canvas.height=56*scale;
-    if(toy)makeSky();
     paint();
   }
   // Carry fractional frame time forward, including on 90/100/144 Hz displays.
   function paintDue(now) {
     if (now + .5 < nextPaint) return false;
-    const rate = lightingTier === "minimal" ? 20 : (pointerCoarse || (toy && !meter)) ? 30 : 60;
+    const rate = lightingTier === "minimal" ? 20 : pointerCoarse ? 30 : 60;
     const interval = 1000/rate;
     nextPaint = (nextPaint && now-nextPaint < interval ? nextPaint : now) + interval;
     return true;
@@ -2655,16 +2385,19 @@ function createScenes(canvas) {
       // Evaluate the same fast attack and slow release at the audio clock, regardless
       // of frame skips. Simultaneous hits share an envelope without adding brightness.
       hits.fill(0);
-      let kept=0;
+      let kept=0, rail=0;
       for(const hit of pending){
         const age=time-hit.time;
-        if(age>=.7) continue;
+        if(age>=.7 || hit.source?.cancelled) continue;
         pending[kept++]=hit;
         if(age<0) continue;
         const envelope=1.46*(1-Math.exp(-age/.015))*Math.exp(-age/.125);
-        hits[hit.row]=Math.max(hits[hit.row],hit.strength*envelope);
+        if(hit.row>=0) hits[hit.row]=Math.max(hits[hit.row],hit.strength*envelope);
+        const weight = hit.row===7 ? .94 : hit.row===6 ? .82 : hit.row===3 ? .48 : .68;
+        rail=Math.max(rail,weight*hit.strength*envelope);
       }
       pending.length=kept;
+      lightBeatRail(rail);
       paint();
     }
     if(isPlaying || pending.length) wake();
@@ -2674,6 +2407,7 @@ function createScenes(canvas) {
     if(!meter && !document.hidden && !reducedMotion && !frame) frame=requestAnimationFrame(tick);
   }
   function resetSceneClock(){
+    lightBeatRail(0);
     cancelAnimationFrame(frame);
     frame=nextPaint=0;
     lastTime=null;
@@ -2684,9 +2418,9 @@ function createScenes(canvas) {
     resetSceneClock();
     if(!document.hidden) paint();
   }
-  function note(row,time,strength){
-    if(row<0 || row>=hits.length || document.hidden || reducedMotion || meter) return;
-    pending.push({row,time,strength});
+  function note(row,time,strength,source){
+    if(row < -1 || row>=hits.length || document.hidden || reducedMotion || meter) return;
+    pending.push({row,time,strength,source});
     wake();
   }
   function syncMotion(){
@@ -2722,7 +2456,7 @@ function loadLocalAudioPack() {
   return audioPackPromise;
 }
 
-async function decodeSample(url) {
+async function decodeSample(url, context = audioCtx, signal) {
   if (typeof url === "string" && /^\/?samples\//.test(url)
       && (location.protocol === "file:" || window.FOURFOUR_AUDIO)) {
     if (!window.FOURFOUR_AUDIO) await loadLocalAudioPack();
@@ -2730,9 +2464,9 @@ async function decodeSample(url) {
     url = window.FOURFOUR_AUDIO[key];
     if (!url) throw new Error("Missing audio sample: " + key);
   }
-  const res = await fetch(url);
+  const res = await fetch(url, {signal});
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return audioCtx.decodeAudioData(await res.arrayBuffer());
+  return context.decodeAudioData(await res.arrayBuffer());
 }
 
 async function loadChannelBuffers(channel) {
@@ -2826,6 +2560,30 @@ function getMaxLayer(rowIdx, bank = currentBank) {
   return Math.max(1, Array.isArray(urls) ? urls.length : 1);
 }
 
+// 工厂调音跟随采样，换通道、重排层或从旧版保存的鼓组打开时仍用同一电平。
+// 不把专门补偿安静镲片的系数施加到用户刚拖进该通道的其他录音。
+function presetVoiceGain(kit, key, layer) {
+  return 2 * (kit?.masterGain ?? 1) * (kit?.channelGains?.[key] ?? 1)
+    * (kit?.layerGains?.[key]?.[layer] ?? 1);
+}
+
+const USER_SAMPLE_GAIN = 1.25;
+const factoryVoiceGains = new Map();
+for (const kit of Object.values(BUILTIN_KIT_SNAPSHOT)) {
+  for (const {key,samples} of getAllChannelsForKit(kit)) {
+    samples?.forEach((url, i) => {
+      // 与采样管理器同源，复用另一套件的镲片时沿用原采样的调音。
+      if (!factoryVoiceGains.has(url)) factoryVoiceGains.set(url, presetVoiceGain(kit, key, i));
+    });
+  }
+}
+
+function drumVoiceGain(kit, key, layer) {
+  const ref = getKitChannelSamples(kit, key)?.[layer];
+  if (/^us\d+$/.test(ref)) return USER_SAMPLE_GAIN;
+  return factoryVoiceGains.get(ref) ?? presetVoiceGain(kit, key, layer);
+}
+
 function playInstrument(name, when, layer, channelKey, step, forceAccent) {
   const buffers = sampleBuffers[channelKey ?? name];
   if (!audioCtx || !buffers || buffers.length === 0) return;
@@ -2840,26 +2598,22 @@ function playInstrument(name, when, layer, channelKey, step, forceAccent) {
   const instIdx = instruments.indexOf(name);
   const anySolo = soloTracks.some(Boolean);
   const isAudible = !mutedTracks[instIdx] && (!anySolo || soloTracks[instIdx]);
-  const voice = dpPadModeActive ? channelKey ?? name : name;
-  const sampleGain = (currentKit === "Acoustic" && voice === "Snare" && idx === 0) ? 0.7 : 1;
-  const kit = kits[currentKit] ?? {};
-  const kitMasterGain = kit.masterGain ?? 1;
-  const kitChannelGain = kit.channelGains?.[voice] ?? 1;
+  const voiceGain = drumVoiceGain(kits[currentKit], channelKey ?? name, idx);
   const isAccent = forceAccent === true || (!dpPadModeActive && accentSteps.includes(step));
-  let finalGain = volume * (trackVolumes[instIdx] ?? 1) * kitMasterGain * kitChannelGain * sampleGain;
+  let finalGain = (trackVolumes[instIdx] ?? 1) * voiceGain;
   // 重音=在普通增益基础上乘一个倍率（相对），而非绝对写死 1.0；
   // 否则当套件 channelGain>1（如响度均衡后的 Acoustic）时，普通命中会比重音还响，重音失效
   if (isAccent) finalGain *= 1.35;
   gain.gain.value = isAudible ? finalGain : 0;
   src.connect(gain);
-  gain.connect(masterOut || audioCtx.destination);
+  gain.connect(masterInput);
   activeSources.add(src);
   src.onended = () => {
     activeSources.delete(src);
     try { src.disconnect(); } catch (e) {}
   };
   src.start(t);
-  if (gain.gain.value > 0) visualizer.note(instIdx, t, isAccent ? 1.35 : 1);
+  if (volume > 0 && gain.gain.value > 0) visualizer.note(instIdx, t, isAccent ? 1.35 : 1, src);
   return src;
 }
 
@@ -3772,6 +3526,7 @@ function dpPlayheadLoopLength() {
 }
 
 function stopSource(src) {
+  src.cancelled = true;
   try { src.stop(); } catch (e) {}
   try { src.disconnect(); } catch (e) {}
   activeSources.delete(src);
@@ -4579,27 +4334,21 @@ function updatePanelToggleAria() {
   panelToggle.setAttribute("aria-label", isCollapsed ? t("expandSettings") : t("collapseSettings"));
   panelToggle.title = panelToggle.getAttribute("aria-label");
   panelToggle.setAttribute("aria-expanded", String(!isCollapsed));
+  settingsPanel.inert = isCollapsed;
 }
 
 if (panelToggle) {
   panelToggle.addEventListener("click", () => {
-    appEl.classList.add("animate-settings");
-    const isCollapsed = appEl.classList.contains("collapsed");
-    if (isCollapsed) {
-      appEl.classList.remove("collapsed");
-      updateAppScale();
-    } else {
-      appEl.classList.add("collapsed");
-      updateAppScale();
-    }
+    closeChannelMorph();
+    if (settingsPanel.contains(document.activeElement)) panelToggle.focus({preventScroll:true});
+    appEl.classList.toggle("collapsed");
     updatePanelToggleAria();
     // 动画期间持续刷新位置与高亮，避免 pad 移动和高光脱节；限制 30fps 降低重排开销
     stopPanelRevealAnimation();
-    const animStart = performance.now();
-    const animDuration = 700;
     let lastAnimFrame = 0;
     function animateRevealHighlights(now) {
-      if (!revealEnabled()) { panelRevealAnimation = null; return; }
+      panelRevealAnimation = null;
+      if (!revealEnabled()) return;
       if (now - lastAnimFrame >= 33) {
         lastAnimFrame = now;
         // reduced/minimal 不需要动画期间逐帧重算，伪元素会跟随父元素移动
@@ -4607,17 +4356,14 @@ if (panelToggle) {
           refreshRevealEls();
         }
       }
-      if (now - animStart < animDuration) {
-        panelRevealAnimation = requestAnimationFrame(animateRevealHighlights);
-      } else {
-        panelRevealAnimation = null;
-      }
+      if (settingsPanel.getAnimations().length) panelRevealAnimation = requestAnimationFrame(animateRevealHighlights);
+      else refreshRevealEls();
     }
     if (lightingTier === "full" && revealEnabled()) panelRevealAnimation = requestAnimationFrame(animateRevealHighlights);
-    // 面板展开/收起动画结束后刷新元素位置缓存
-    setTimeout(() => {
-      refreshRevealEls();
-    }, 700);
+    else requestAnimationFrame(refreshRevealEls);
+  });
+  settingsPanel.addEventListener("transitionend", event => {
+    if (event.target === settingsPanel) refreshRevealEls();
   });
 }
 
@@ -4700,9 +4446,12 @@ function updateMasterVolUI() {
 
 function setVolume(val) {
   volume = Math.max(0, Math.min(1, val));
-  if (metro.output) metro.output.gain.value = volume;
+  if (masterInput) masterInput.gain.value = volume;
+  // 压缩器有短暂的预读延迟。静音同时切断末端，让已起音的鼓尾、录音和试听立即归零。
+  if (masterOut) masterOut.gain.value = volume ? 1 : 0;
   updateMasterVolUI();
   if (volume === 0) {
+    lightBeatRail(0);
     isMuted = true;
     volumeControl.classList.add("muted");
   } else {
@@ -5475,17 +5224,6 @@ if (lightingScheme === 'aura') {
   refreshRevealEls();
 }
 
-// .app-scaler 宽度过渡期间元素位置连续变化，过渡结束后再刷新一次缓存，
-// 避免过渡最后一帧的位置与缓存有细微偏差。
-const appScalerEl = document.querySelector('.app-scaler');
-if (appScalerEl) {
-  appScalerEl.addEventListener('transitionend', (e) => {
-    if (e.propertyName === 'width' && lightingScheme === 'aura') {
-      refreshRevealEls();
-    }
-  });
-}
-
 function setBpm(next) {
   const oldBpm = bpm;
   bpm = Math.max(40, Math.min(220, Math.round(next)));
@@ -5560,6 +5298,7 @@ function setScheme(scheme) {
   }
   lightingScheme = scheme;
   lightingEnabled = scheme !== 'off';
+  if (!lightingEnabled) lightBeatRail(0);
   appEl.setAttribute('data-lighting-scheme', scheme);
   appEl.classList.toggle('lighting-off', !lightingEnabled);
 
@@ -5663,9 +5402,7 @@ function setupChips(container, isRhythm = false) {
         await selectRhythm(name);
       }
     } else {
-      const kit = chip.textContent.trim();
-      setKit(kit);
-      if (isCustomRhythm(currentRhythm)) autoSaveCustomRhythm();
+      choosePerformanceKit(chip.dataset.kit);
     }
   });
 }
@@ -5699,9 +5436,7 @@ function setKit(name) {
   dpRefreshPads(); // 切换鼓组后刷新打击 pad 的通道标签与层级
   refreshRevealEls();
   // 同步 Sample 选择区高亮
-  document.querySelectorAll("#sampleChips .chip").forEach((c) => {
-    c.classList.toggle("active", c.textContent.trim() === name);
-  });
+  updateKitSelection();
   refreshSelectedCenters();
   scheduleRevealUpdate();
 }
@@ -6674,8 +6409,7 @@ function scheduleMetro(){
   const now=audioCtx.currentTime;
   if(!metro.output){
     metro.output=audioCtx.createGain();
-    metro.output.gain.value=volume;
-    metro.output.connect(masterOut || audioCtx.destination);
+    metro.output.connect(masterInput);
   }
   if(metro.next<now)metro.next=now+.015;
   // BPM counts the displayed beats, including eighth notes in 6/8.
@@ -6702,6 +6436,9 @@ function drawMetro(now=audioCtx.currentTime){
     [...metroEl("Beats").children].forEach((b,i)=>b.classList.toggle("now",i===metro.last.beat));
   }
   if(changed || (metro.last && !reducedMotion))visualizer.refreshMeter(!changed);
+  const tick = metro.pulse;
+  const energy = tick?.level ? (tick.part ? .38 : tick.level===2 ? 1.12 : .77) : 0;
+  lightBeatRail(energy ? energy * Math.exp(-(now-tick.time)/.112) : 0);
   if(metro.last && !reducedMotion){
     const {ordinal,time,duration}=metro.last;
     const fraction=Math.min(1,(now-time)/duration);
@@ -7664,7 +7401,7 @@ function dpFixedLen() {
   return Math.max(STEPS, (Math.floor(dpLoopBars) || 1) * STEPS);
 }
 
-// locked 数拍用的轻量 click：短促方波，强拍音高/音量略高；走 masterOut。
+// locked 数拍用的轻量 click：短促方波，强拍音高/音量略高，与节拍器共用总线。
 function dpClick(when, strong, output = null, scale = 1) {
   if (!audioCtx || (!output && volume <= 0)) return;
   try {
@@ -7673,14 +7410,15 @@ function dpClick(when, strong, output = null, scale = 1) {
     osc.type = "square";
     osc.frequency.value = strong ? 1500 : 900;
     const t0 = Math.max(when, audioCtx.currentTime);
-    const peak = (strong ? 0.16 : 0.09) * scale * (output ? 1 : volume);
+    const peak = (strong ? 0.20 : 0.11) * scale;
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(peak, t0 + 0.001);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
     osc.connect(g);
-    g.connect(output || masterOut || audioCtx.destination);
+    g.connect(output || masterInput);
     if (!output) {
       activeSources.add(osc);
+      visualizer.note(-1, t0, strong ? 1.45 : 1, osc);
       osc.onended = () => { activeSources.delete(osc); osc.disconnect(); };
     }
     osc.start(t0);
@@ -9061,10 +8799,10 @@ async function previewAudioUrl(url, id = null) {
     const src = audioCtx.createBufferSource();
     src.buffer = buf;
     const g = audioCtx.createGain();
-    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.008);
+    // 试听以默认轨道音量播放，保留鼓点开头的瞬态。
+    g.gain.value = .8 * (factoryVoiceGains.get(url) ?? USER_SAMPLE_GAIN);
     src.connect(g);
-    g.connect(masterOut || audioCtx.destination);
+    g.connect(masterInput);
     src.onended = () => {
       if (userPreviewSrc !== src) return;
       userPreviewSrc = null;
@@ -9437,7 +9175,7 @@ function buildBuiltinFolder(kitName, items) {
 
 // 内置鼓组文件夹标题：中文界面下显示中文名
 function kitDisplayName(kitName) {
-  if (currentLang === "zh" && typeof KIT_LABELS_ZH === "object" && KIT_LABELS_ZH[kitName]) {
+  if (currentLang === "zh" && Object.hasOwn(KIT_LABELS_ZH, kitName)) {
     return KIT_LABELS_ZH[kitName];
   }
   return kitName;

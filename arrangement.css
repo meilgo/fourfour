@@ -59,14 +59,91 @@
 }
 #songSeek::-webkit-slider-thumb {appearance:none; height:11px; width:5px; border-radius:1px; background:white; box-shadow:0 0 0 1px #0007}
 #songSeek::-moz-range-thumb {height:11px; width:5px; border-radius:1px; background:white; border:1px solid #0007}
-[data-theme=real] .app:not(.metro-active) #bankTabs.song {
-  --strip-gap:2px; --strip-accent:var(--signal); --strip-key:34px;
-  grid-column:span 8; margin:0; gap:2px; background:var(--seam);
+@property --song-key {
+  syntax:"<length>";
+  initial-value:30px;
+  inherits:true;
 }
-[data-theme=real] #bankTabs.song .song-label,
-[data-theme=real] #bankTabs.song .song-arrow {background:var(--abs); height:var(--strip-key); align-content:center}
+/* Twelve columns of controls, then eight for two parallel, independently
+   scrolling strips. The two rows share a single play key at their right. */
+[data-theme=real] .app:not(.metro-active):has(#bankTabs.song) .top-bar {
+  --song-key:30px;
+  --key:calc(var(--song-key) * 2 + var(--line));
+  transition:--song-key var(--fold-duration) var(--fold-easing);
+}
+[data-theme=real] .app.dp-coarse:not(.metro-active):has(#bankTabs.song) .top-bar,
+[data-theme=real] .app.collapsed:not(.tablet-stack,.metro-active):has(#bankTabs.song) .top-bar {--song-key:36px}
+[data-theme=real] .app:not(.metro-active):has(#bankTabs.song) .transport-grid {
+  display:grid; grid-area:auto / span 5; grid-template:1fr / repeat(4,minmax(0,1fr)); gap:var(--line);
+}
+[data-theme=real] .app:not(.metro-active):has(#bankTabs.song) .mode-switch {
+  grid-column:span 4; grid-template-columns:repeat(3,minmax(0,1fr));
+}
+[data-theme=real] .app:not(.metro-active):has(#bankTabs.song) .top-controls-right {
+  display:grid; grid-column:span 3; grid-template-columns:subgrid; margin:0; align-self:stretch;
+  grid-template-rows:repeat(2,var(--song-key)); gap:var(--line);
+}
+[data-theme=real] .app:not(.metro-active) .top-bar:has(#bankTabs.song) .top-controls-right .volume-control {
+  grid-column:1/-1; height:100%; padding-right:16px;
+}
+[data-theme=real] .app:not(.metro-active) .top-bar:has(#bankTabs.song) .top-controls-right :is(.step-btn,.volume-icon-btn) {
+  min-height:0; height:100%;
+}
+[data-theme=real] .app:not(.metro-active) .top-bar:has(#bankTabs.song) .top-controls-right .volume-icon-btn {width:30%}
+[data-theme=real] .app:not(.metro-active) .top-bar:has(#bankTabs.song) .top-bpm {display:grid; grid-template-columns:1fr 1.65fr 1fr}
+[data-theme=real] .app:not(.metro-active) .top-bar:has(#bankTabs.song) .bpm-value {
+  padding:0 23px 1px 0; font:500 16px/1 "Segoe UI",sans-serif; letter-spacing:0;
+}
+[data-theme=real] .app:not(.metro-active) .top-bar:has(#bankTabs.song) .top-bpm::after {
+  inset:50% auto auto calc(50% + 6px); transform:translateY(-50%);
+  font-size:9px; letter-spacing:.03em;
+}
+[data-theme=real] .app:not(.metro-active) #bankTabs.song {
+  --strip-gap:var(--line); --strip-accent:var(--signal); --strip-key:var(--song-key);
+  grid-column:span 8; grid-template-columns:minmax(0,1fr) calc((100% - var(--line) * 7) / 8);
+  grid-template-rows:repeat(2,var(--strip-key));
+  margin:0; gap:var(--line); background:var(--seam);
+}
+[data-theme=real] #bankTabs.song :is(#bankList,#seqSlots) {
+  grid-column:1;
+  grid-template-columns:54px 22px minmax(0,1fr) 22px var(--strip-key);
+}
+[data-theme=real] #bankTabs.song:not(:has(.song-arrow:enabled)) :is(#bankList,#seqSlots) {
+  grid-template-columns:54px minmax(0,1fr) var(--strip-key);
+}
+[data-theme=real] #bankTabs.song:not(:has(.song-arrow:enabled)) .song-arrow {display:none}
+[data-theme=real] #bankTabs.song :is(.song-label,.song-arrow) {
+  background:var(--abs); height:var(--strip-key); align-content:center;
+  border-radius:2px; color:var(--ink);
+}
+[data-theme=real] #bankTabs.song .song-label {gap:0; font-size:10px; line-height:1.15}
+[data-theme=real] #bankTabs.song .song-label b {font-size:11px}
 [data-theme=real] #bankTabs.song .song-arrow:disabled {opacity:1; color:#b4b2b2}
-[data-theme=real] #bankTabs.song .song-rail {padding:0}
+[data-theme=real] #bankTabs.song .song-rail {padding:0; border-radius:2px}
+[data-theme=real] #bankTabs.song .song-rail:empty {
+  height:100%; background:repeating-linear-gradient(115deg,#dcdbda 0 5px,#d4d2d1 5px 6px);
+}
 [data-theme=real] #bankTabs.song #bankList {min-height:0}
 [data-theme=real] #bankTabs.song :is(.bank-btn,.seq-slot,.bank-add,.slot-add,#dpArrangePlayBtn) {border-radius:2px}
-[data-theme=real] #bankTabs.song #dpArrangePlayBtn {height:var(--strip-key); color:#fff}
+[data-theme=real] #bankTabs.song :is(.bank-btn,.seq-slot) {
+  flex:1 0 auto; padding-inline:6px; font-size:14px; font-weight:500;
+}
+[data-theme=real] #bankTabs.song .seq-slot.filled {
+  background:#d7d5d5; color:var(--ink); border:1px solid #bcb9b9;
+}
+[data-theme=real] #bankTabs.song .seq-slot:is(.viewing,.playing-current) {
+  background:var(--selected); color:#fff; border-color:transparent;
+  outline:none; box-shadow:inset 0 -3px var(--signal);
+}
+[data-theme=real] #bankTabs.song #dpArrangePlayBtn {
+  grid-area:1 / 2 / 3 / 3; width:100%; height:100%; color:#fff;
+}
+/* Long arrangements get a timeline across the whole instrument, keeping the
+   transport, bank strips and tempo keys level at both edges. */
+[data-theme=real] .app:not(.metro-active) .top-bar:has(#songSeek) {
+  position:relative; padding-bottom:13px;
+}
+[data-theme=real] #bankTabs.song:has(#songSeek) {position:static}
+[data-theme=real] #bankTabs.song #songSeek {
+  position:absolute; bottom:0; left:0; width:100%; grid-column:auto;
+}

@@ -8,10 +8,9 @@
 [data-theme=real] body {
   background:radial-gradient(ellipse at 35% 28%,#d8d9da,#c9cbcc 82%);
 }
-[data-theme=real] :is(.app-scaler,.app) {transition:opacity .3s}
 [data-theme=real] .app, [data-theme=real] #drumImport {
   --rail:74px;
-  --pitch:44px;
+  --pitch:57px;
   /* Two columns for the track names, sixteen steps and two for the mixer. */
   --columns:repeat(20,minmax(0,1fr));
   --line:2px;
@@ -27,7 +26,8 @@
     0 0 0 1px #626363aa,0 2px #8e8f90,0 3px #656667,
     1px 4px 4px #26242829,7px 13px 22px -11px #1918164a,10px 24px 48px -18px #1113;
 }
-[data-theme=real] .app.collapsed {--key:57px;--pitch:52px}
+[data-theme=real] .app.collapsed:not(.tablet-stack) {--key:57px;--pitch:70.5px}
+[data-theme=real] .app.tablet-stack {--pitch:55px}
 [data-theme=real] .app::before {
   background:var(--surface-grain) 0 0/160px 160px;
   mix-blend-mode:hard-light;
@@ -66,36 +66,27 @@
 [data-theme=real] .is-playing .main-area::before {
   background:#ff6326;box-shadow:0 0 4px #fc5428,0 0 9px #f44118;
 }
-[data-theme=real] .main-area::after {
-  content:"";position:absolute;right:-52px;top:36%;height:94px;width:34px;
-  background:linear-gradient(#575759,#575759) center/100% 1px no-repeat,
-    repeating-linear-gradient(#535458 0 4px,transparent 4px 6px) center/2px 100% no-repeat;
-}
 [data-theme=real] .app .panel-toggle {
-  top:82px;right:253px;width:48px;height:48px;transition:none;
+  top:82px;right:253px;width:48px;height:48px;
   border:none;border-radius:50%;color:#303236;background:linear-gradient(135deg,#e1e1e1,#bfbfc0);
   box-shadow:inset 1px 1px 1px #fff,inset -1px -1px 2px #7c7a7b,1px 2px #888,2px 4px 5px #0004;
 }
 [data-theme=real] .app.collapsed .panel-toggle {right:13px}
-[data-theme=real] .panel-toggle svg {display:none}
-[data-theme=real] .panel-toggle::before {
-  content:"";inset:0;position:absolute;opacity:1;transform:none;mask:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='23' viewBox='0 0 24 24' fill='none' stroke='%23272b2e' stroke-linecap='round' stroke-width='1.4'%3E%3Cpath d='M2 5h4m5 0h11M2 12h11m5 0h4M2 19h6m5 0h9'/%3E%3Ccircle cx='8.5' cy='5' r='2.4'/%3E%3Ccircle cx='15.5' cy='12' r='2.4'/%3E%3Ccircle cx='10.5' cy='19' r='2.4'/%3E%3C/svg%3E") center no-repeat;
-}
+[data-theme=real] .app #panelToggle svg {transform:none}
+.panel-toggle .settings-icon,
+[data-theme=real] .app #panelToggle::before,
+[data-theme=real] .panel-toggle .arrow-icon {display:none}
+[data-theme=real] .panel-toggle .settings-icon {display:block}
 [data-theme=real] .app .panel-toggle:active {transform:translateY(2px);box-shadow:inset 1px 2px 2px #0004}
 [data-theme=real] .panel-toggle::after {display:none}
 
 /* Perforated grille, utility keys, inset glass, then the four encoders. */
-[data-theme=real] .scene-row {
-  order:-1;grid-template-columns:var(--columns);
-  gap:var(--line);margin:0;align-items:stretch;
-}
+[data-theme=real] .scene-row {margin:0}
 [data-theme=real] .scene-row::before {
   grid-column:span 2;aspect-ratio:1;
   content:"";border-radius:3px;box-shadow:var(--seated);
   background:var(--abs) var(--surface-grille) center/cover;
 }
-[data-theme=real] .scene-controls {grid-column:span 2;gap:var(--line);grid-template-rows:1fr 1fr}
 [data-theme=real] .app :is(.scene-controls,.seq-labels) .track-label {
   width:100%;min-width:0;height:100%;padding:0 11px;
   color:var(--ink);text-align:center;
@@ -103,13 +94,16 @@
   overflow:hidden;text-overflow:ellipsis;transition:none;
 }
 [data-theme=real] .app .scene-controls .track-label {
-  background:var(--abs) var(--surface-long) center/100% 100%;box-shadow:var(--seated);
+  background:var(--abs);box-shadow:none;transform:none;
+  font-weight:500;letter-spacing:.02em;
 }
-[data-theme=real] .app .scene-controls .track-label:active {
-  filter:brightness(.95);background-size:95% 95%;background-repeat:no-repeat;
-}
-[data-theme=real] #themeButton::before {
-  width:7px;height:7px;margin-right:5px;background:#ed501e;border:none;
+[data-theme=real] .app .scene-controls .track-label:hover {background:#faf8f6}
+[data-theme=real] .app .scene-controls .track-label:active {background:#d9d7d6}
+[data-theme=real] .app .scene-controls .track-label:focus-visible {outline:2px solid var(--signal);outline-offset:-4px}
+[data-theme=real] #themeButton::before {color:var(--ink);background:linear-gradient(90deg,var(--signal) 50%,transparent 50%);border-color:var(--signal)}
+#scenePicker::after {
+  content:"";display:inline-block;width:5px;height:5px;vertical-align:3px;
+  margin-left:8px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);
 }
 [data-theme=real] .display-stage {
   grid-column:span 8;
@@ -212,8 +206,7 @@
 [data-theme=real] .app #recordBtn {color:#f34c10}
 [data-theme=real] .app #recordBtn.recording {background:var(--selected);color:#ff501f}
 [data-theme=real] .record-timer {
-  position:absolute;top:12px;left:calc(20% + 18px);
-  z-index:5;color:#ff7449;font:13px/1 Consolas,monospace;
+  color:#ff7449;font:13px/1 Consolas,monospace;
 }
 [data-theme=real] .mode-btn svg {width:18px;height:18px}
 [data-theme=real] .app .volume-control {
@@ -239,6 +232,7 @@
 }
 [data-theme=real] .app :is(.seq-grid,.seq-labels,.track-volumes) {
   grid-template-rows:repeat(8,var(--pitch));
+  transition:grid-template-rows var(--fold-duration) var(--fold-easing);
 }
 [data-theme=real] .app:not(.metro-active,.pad-mode-active) .sequencer-area {
   display:grid;grid-template-columns:var(--columns);
@@ -302,7 +296,7 @@
 [data-theme=real] .track-actions {gap:2px}
 [data-theme=real] .app .track-actions .track-btn {
   height:calc(var(--pitch) * .48);background:var(--abs);border:0;
-  box-shadow:none;transition:none;transform:none;
+  box-shadow:none;transition:height var(--fold-duration) var(--fold-easing);transform:none;
   color:var(--ink);border-radius:2px;font:11px/1 "Segoe UI",sans-serif;
 }
 [data-theme=real] .app .track-actions .track-btn.active {color:#fff;background:var(--selected);box-shadow:none}
@@ -346,19 +340,36 @@
 
 
 /* Settings, performance pads and metronome. */
-[data-theme=real] .app .settings, [data-theme=real] .di-settings {background:#dedddc;border-left:1px solid #888;animation:none}
-[data-theme=real] .app.collapsed .settings {display:none}
-[data-theme=real] .app .settings-inner {min-height:0;overflow-y:auto;max-height:600px}
-[data-theme=real] .app :is(.chip,.rhythm-action-btn,.sample-manager-btn,.dp-pill:not(.dp-arrange-play),.col-btn,#metroBeats button) {
-  background:linear-gradient(135deg,#eeebea,#e4e1df);color:#303037;border:1px solid #ccc8c5;
-  box-shadow:inset 1px 1px 1px white,inset -1px -1px 2px #0001,2px 3px 4px #0003;
+[data-theme=real] .app .settings, [data-theme=real] .di-settings {background:#dedddc;border-left:1px solid #aaa7a7}
+[data-theme=real] .app .settings {box-shadow:none}
+[data-theme=real] .app :is(.chip,.rhythm-action-btn,.sample-manager-btn,.dp-pill:not(.dp-arrange-play),.col-btn),
+[data-theme=real] .app #metroBeats button {
+  background:var(--abs);color:var(--ink);border:1px solid #c4c1bf;
+  border-radius:4px;box-shadow:none;transform:none;
 }
-[data-theme=real] .app :is(.chip.active,.dp-pill.active,.dp-pill.recording,#metroBeats button.now) {
+[data-theme=real] .app .settings .chip {font-size:12px;min-height:32px}
+[data-theme=real] .app.dp-coarse .settings :is(.chip,.rhythm-action-btn,.sample-manager-btn) {min-height:42px}
+[data-theme=real] .app .settings #languageChips {grid-template-columns:1fr 1fr}
+[data-theme=real] .app .settings .section-label {font-size:12px;font-weight:500}
+[data-theme=real] .app .settings #rhythmChips .chip {font-size:12px;min-height:45px}
+[data-theme=real] .app .settings #rhythmChips .rhythm-length {font-size:10px;opacity:.82}
+[data-theme=real] .app .settings .rhythm-action-btn {font-size:11px;min-height:32px}
+[data-theme=real] .app .settings .rhythm-action-btn.danger {color:#a23815}
+[data-theme=real] .app .settings .rhythm-actions {margin-top:1px}
+[data-theme=real] .app .settings .chip::before,
+[data-theme=real] .app .settings .chip::after {display:none}
+[data-theme=real] .app .settings :is(.chip,.rhythm-action-btn,.sample-manager-btn):enabled:hover {
+  background:#faf9f7;border-color:#a6a2a0;box-shadow:none;
+}
+[data-theme=real] .app .settings :is(.chip,.rhythm-action-btn,.sample-manager-btn):enabled:active {background:#cfccca}
+[data-theme=real] .app .settings :is(.chip,.rhythm-action-btn,.sample-manager-btn):focus-visible {outline:2px solid var(--signal);outline-offset:1px}
+[data-theme=real] .app .settings .chip.active,
+[data-theme=real] .app .settings .chip.active:enabled:hover,
+[data-theme=real] .app :is(.dp-pill.active,.dp-pill.recording,#metroBeats button.now) {
   background:#2e2f32;color:#fff;
+  border-color:#2e2f32;box-shadow:none;
 }
 [data-theme=real] .app :is(#metro,.pad-mode) {background:var(--abs);margin:0;padding:18px;border-radius:3px}
-[data-theme=real] .app:not(.dp-coarse) .pad-stage {grid-template-rows:repeat(2,170px)}
-[data-theme=real] .app:not(.dp-coarse) .dp-pad {aspect-ratio:auto}
 [data-theme=real] .app .dp-pad {
   background:var(--abs) var(--surface-performance) center/100% 100%;
   box-shadow:var(--seated);border:0;border-radius:3px;

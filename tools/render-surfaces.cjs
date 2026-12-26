@@ -105,7 +105,6 @@ const maps = {
   grain: image(160,160,grain,1,1),
   performance: image(270,180,key(118,75,30),2),
   performanceDark: image(270,180,key(118,75,30,true,true),2),
-  long: image(94,52,key(37,17.8,17.8)),
   dial: image(132,132,dial),
 };
 const lines = Object.entries(maps).map(([name,url]) => '  --surface-'+name+': '+url+';');
