@@ -24,7 +24,7 @@ run("--test", ...fs.readdirSync(path.join(root,"test")).filter(file=>file.endsWi
 run("tools/build-offline.cjs","--check");
 if (!options.includes("--no-browser")) {
   run("tools/check-delivery.cjs");
-  for (const suite of ["design","kits","levels","library","sync","workspaces","loop","import","samples","performance","metro","recording"]) {
+  for (const suite of ["design","transport-feedback","kits","levels","library","sync","workspaces","loop","import","samples","performance","metro","recording"]) {
     run("tools/check-"+suite+".cjs");
   }
   run("tools/check-audio.cjs", "--local-web");
