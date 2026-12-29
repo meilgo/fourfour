@@ -83,6 +83,10 @@ const i18n = {
     solo: "Solo",
     masterVolume: "Master Volume",
     playPause: "Play/Pause",
+    transportBank: "Play or pause current bank",
+    transportBankShort: "Bank",
+    transportOrderShort: "Order",
+    transportPreparing: "Preparing sounds…",
     restart: "Restart",
     clear: "Clear",
     record: "Record",
@@ -410,6 +414,10 @@ const i18n = {
     solo: "独奏",
     masterVolume: "主音量",
     playPause: "播放/暂停",
+    transportBank: "播放或暂停当前段",
+    transportBankShort: "单段",
+    transportOrderShort: "编排",
+    transportPreparing: "正在准备音色…",
     restart: "从头播放",
     clear: "清空",
     record: "录音",
@@ -806,6 +814,25 @@ const seqSlotsEl = document.getElementById("seqSlots");
 let pickingSlot = -1; // 正在拾取 bank 的目标槽位索引（-1 无）
 let seqPlayArrangement = false; // 音序模式：当前回放的是接龙序列（true）还是只循环当前选中 Bank（false）
 const playBtn = document.getElementById("playBtn");
+let pendingSeqTransport = null;
+
+function refreshSeqTransport() {
+  const sequencerView = !appEl.classList.contains("pad-mode-active") && !appEl.classList.contains("metro-active");
+  const arrange = document.getElementById("dpArrangePlayBtn");
+  const transportLabel = t(sequencerView ? "transportBank" : "playPause");
+  playBtn.setAttribute("aria-label", transportLabel);
+  playBtn.title = transportLabel;
+  for (const button of [playBtn, arrange]) {
+    const preparing = sequencerView && pendingSeqTransport === button;
+    button.classList.toggle("preparing-at-source", preparing);
+    if (preparing) button.setAttribute("aria-busy", "true");
+    else button.removeAttribute("aria-busy");
+  }
+  arrange.disabled = sequencerView && isLoadingAudio;
+  const announcement = document.getElementById("transportAnnouncement");
+  const message = sequencerView && pendingSeqTransport ? t("transportPreparing") : "";
+  if (announcement.textContent !== message) announcement.textContent = message;
+}
 const clearBtn = document.getElementById("clearBtn");
 const recordBtn = document.getElementById("recordBtn");
 const recordTimer = document.getElementById("recordTimer");
@@ -1670,6 +1697,7 @@ function setAudioLoading(loading) {
   playBtn.classList.toggle("loading", loading);
   playBtn.disabled = loading;
   sampleLoadRetry.disabled = loading;
+  refreshSeqTransport();
 }
 
 function selectRhythmChip(name) {
@@ -3821,7 +3849,7 @@ function drawLoop(frameTime) {
 }
 
 let transportVersion = 0;
-async function start() {
+async function start(initiator = playBtn) {
   if (isPlaying || (isLoadingAudio && !dpPadModeActive)) return;
   // 打击模式与音序完全隔离：free 尚无任何 loop 时，不发出音序节奏——提示先录制。
   // locked 允许无层启动（空跑固定网格 + 数拍，供边听边 punch）。
@@ -3831,6 +3859,10 @@ async function start() {
   }
   const requestedView = metro.viewVersion;
   const request = ++transportVersion;
+  if (!metro.active && !dpPadModeActive) {
+    pendingSeqTransport = initiator;
+    refreshSeqTransport();
+  }
   try {
     await ensureAudio();
     if (request !== transportVersion || requestedView !== metro.viewVersion) return;
@@ -3841,6 +3873,11 @@ async function start() {
     stop();
     dpShowHint(t("offlineAudioMissing"));
     return;
+  } finally {
+    if (request === transportVersion && requestedView === metro.viewVersion && pendingSeqTransport) {
+      pendingSeqTransport = null;
+      refreshSeqTransport();
+    }
   }
   if (request !== transportVersion || requestedView !== metro.viewVersion || isPlaying || isLoadingAudio) return;
   if (!metro.active && !dpPadModeActive && !Object.keys(sampleBuffers).length) return;
@@ -3875,6 +3912,10 @@ async function start() {
 
 function stop() {
   ++transportVersion; // 取消等待解码或解锁 AudioContext 的起播请求
+  if (pendingSeqTransport) {
+    pendingSeqTransport = null;
+    refreshSeqTransport();
+  }
   if (metro.active) resetMetro();
   isPlaying = false;
   dpRefreshBeatNumbers();
@@ -5832,6 +5873,7 @@ function renderBankList() {
   const play = document.getElementById("dpArrangePlayBtn");
   play.title = t(dpPadModeActive ? "dpArrangePlay" : "songPlay");
   play.setAttribute("aria-label", play.title);
+  refreshSeqTransport();
   if (dpPadModeActive) { renderDpBankList(); return; }
   const rail = makeSongRail(bankListEl, "rowBank", bankCount);
   for (let b = 0; b < bankCount; b++) {
@@ -6615,6 +6657,7 @@ function switchView(mode){
   if (entering === metro.active && (mode==="pad") === !!dpPadModeActive) return;
   if (_circleDragState) _circleDragCleanup(_circleDragState);
   metro.viewVersion++;
+  pendingSeqTransport = null;
   if (isPlaying || dpLoopRecording || activeSources.size) stop();
   seqPlayArrangement = dpPlayArrangement = false;
   dpPickingSlot = pickingSlot = -1;
@@ -6630,6 +6673,7 @@ function switchView(mode){
     resetMetro();
   }
   setPadWorkspace(mode==="pad");
+  refreshSeqTransport();
   modeSwitchEl.querySelectorAll(".mode-btn").forEach(btn=>{
     const on=btn.dataset.mode===mode;
     btn.classList.toggle("active",on);
@@ -8495,7 +8539,7 @@ if (dpArrangePlayBtnEl) {
     if (isPlaying) stop(); // 正以主播放循环单 Bank：先停再起接龙
     dpPlayArrangement = false;
     seqPlayArrangement = true;
-    start();
+    start(dpArrangePlayBtnEl);
   });
 }
 
